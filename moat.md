@@ -9,5 +9,4 @@
 | Proprietary dataset | Cleaned menus (5,821 dishes) and dish mentions matched to real menu items |
 | LLM validation and guardrails | US-09 to US-12: real dishes, real prices, exact quotes, exact counts, 3 retries, plain fallback |
 | Audit trails and human-in-the-loop | Every pick links to its menu price and source quotes; allergy wording sends people to "ask your server" |
-| Endorsements | Respected local restaurants placing our QR codes |
 | Speed to market | Live, validated pipeline in Charlottesville |
