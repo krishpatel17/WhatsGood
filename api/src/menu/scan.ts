@@ -47,16 +47,25 @@ export async function scanMenu(
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const res = await deps.llm.json({ task: "menu_scan", system: MENU_SCAN_SYSTEM, messages, schema: ScanSchema, effort: "medium" });
     const scan = ScanSchema.safeParse(res.data);
-    if (scan.success && (!scan.data.is_menu || !scan.data.legible || scan.data.dishes.length === 0)) {
+    // Red-team finding 2: output that fails the scan schema (bad or missing is_menu/legible, malformed JSON) is
+    // retried and then held for review. It is never re-checked with the menu-only validator, which ignores the flags.
+    if (!scan.success) {
+      const errors = res.data === null ? ["output is not valid JSON"] : scan.error.issues.map((i) => `${i.path.join(".") || "scan"}: ${i.message}`);
+      await log(attempt, errors);
+      messages.push({ role: "assistant", content: res.raw }, { role: "user", content: retryMessage(attempt, errors) });
+      continue;
+    }
+    if (!scan.data.is_menu || !scan.data.legible || scan.data.dishes.length === 0) {
       return { status: "retake", message: RETAKE_MESSAGE };
     }
-    const { menu, errors } = validate(scan.success ? { dishes: scan.data.dishes } : res.data);
+    const { menu, errors } = validate({ dishes: scan.data.dishes });
     await log(attempt, errors);
     if (menu && errors.length === 0) {
       return { ...(await save(deps, input, "active", attempt, menu.dishes)), attempts: attempt };
     }
     messages.push({ role: "assistant", content: res.raw }, { role: "user", content: retryMessage(attempt, errors) });
   }
+  // A needs_review menu is stored without dishes and never replaces the active one (see storeMenu).
   return { ...(await save(deps, input, "needs_review", MAX_ATTEMPTS, [])), attempts: MAX_ATTEMPTS };
 }
 

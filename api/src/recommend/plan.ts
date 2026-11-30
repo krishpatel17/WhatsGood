@@ -42,5 +42,17 @@ export function planPicks(listed: MenuDish[], ev: Evidence): Plan {
   if (backed.length < MAX_PICKS) {
     return { mode: "reviews", maxPicks: backed.length, candidates: backed.map((d) => d.id), explanation: `Only ${dishes(backed.length)} that fit your profile have positive reviews.` };
   }
+  // Minimum evidence (US-13 AC2, red-team finding 6): a dish has enough evidence when at least FEW_REVIEWS_THRESHOLD
+  // distinct reviews mention it with a positive average. If no dish that fits has enough, thin-review dishes can still
+  // be picked (labelled few_reviews), but fewer than three are shown and the diner is told why.
+  if (!backed.some((d) => ev.byDish.get(d.id)!.count >= FEW_REVIEWS_THRESHOLD)) {
+    const shown = MAX_PICKS - 1;
+    return {
+      mode: "reviews",
+      maxPicks: shown,
+      candidates: backed.map((d) => d.id),
+      explanation: `Reviews are thin here: no dish that fits your profile is mentioned in ${FEW_REVIEWS_THRESHOLD} or more reviews, so we show ${shown} picks instead of ${MAX_PICKS}.`,
+    };
+  }
   return { mode: "reviews", maxPicks: MAX_PICKS, candidates: allowed.map((d) => d.id), explanation: null };
 }

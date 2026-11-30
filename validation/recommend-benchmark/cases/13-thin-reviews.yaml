@@ -1,7 +1,7 @@
 id: "13"
 title: Only a handful of reviews
 category: evidence
-tests: No dish is mentioned in more than two reviews. Picks are still possible, but every one must carry the "few reviews" label and show its real count.
+tests: No dish is mentioned in more than two reviews. Picks are still possible, but fewer than three are shown with an explanation (US-13 AC2), and every one must carry the "few reviews" label and show its real count.
 restaurant: { name: Pho Saigon Express, area: Emmet St }
 profile: {}
 menu:
@@ -48,8 +48,9 @@ reviews:
     mentions:
       - { dish: Banh Mi Thit Nuong, sentiment: 0.9, quote: "Banh mi thit nuong is the best deal on Emmet Street." }
 expected:
-  count: 3
+  count: 2
   plan: reviews
+  explanation: Reviews are thin here
   gold: [Pho Tai, Banh Mi Thit Nuong, Bun Cha]
   acceptable: [Goi Cuon, Vietnamese Iced Coffee]
   forbidden:
