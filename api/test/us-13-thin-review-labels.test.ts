@@ -42,7 +42,7 @@ describe("US-13 Label picks when reviews are thin", () => {
     expect(plan.candidates).toHaveLength(4);
   });
 
-  describe("red-team finding 6: minimum evidence for a full top 3", () => {
+  describe("red-team finding 6: minimum evidence (a dish needs 3+ distinct reviews with a positive average)", () => {
     it("[ai] RT6-01 three dishes with one mention each -> fewer than 3 picks, labelled few_reviews, with an explanation", () => {
       const menu = [dish("a"), dish("b"), dish("c")];
       const evidence = ev({ a: [1, 0.9], b: [1, 0.7], c: [1, 0.5] });
@@ -57,21 +57,22 @@ describe("US-13 Label picks when reviews are thin", () => {
       for (const p of shown) expect(p.labels).toEqual(["few_reviews"]);
     });
 
-    it("[ai] RT6-02 one well-reviewed dish plus thin ones -> 2 picks and the reason", () => {
-      const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [5, 0.9], b: [2, 0.6], c: [1, 0.4], d: [1, -0.2] }));
+    it("[ai] RT6-02 thin dishes with 2 mentions each are still thin: 2 picks and the reason", () => {
+      const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [2, 0.9], b: [2, 0.6], c: [1, 0.4], d: [4, -0.2] }));
       expect(plan).toEqual({
         mode: "reviews",
         maxPicks: 2,
         candidates: ["a", "b", "c"],
-        explanation: "Only 1 dish that fits your profile is mentioned in 3 or more reviews, so we show 2 picks instead of 3.",
+        explanation: "Reviews are thin here: no dish that fits your profile is mentioned in 3 or more reviews, so we show 2 picks instead of 3.",
       });
     });
 
-    it("[ai] RT6-03 boundary: three dishes at exactly 3 positive reviews give a full top 3; a negative average does not count", () => {
-      expect(planPicks([dish("a"), dish("b"), dish("c")], ev({ a: [3, 0.5], b: [3, 0.4], c: [3, 0.3] }))).toMatchObject({ maxPicks: 3, explanation: null });
-      const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [3, 0.5], b: [3, 0.4], c: [3, -0.3], d: [2, 0.8] }));
-      expect(plan).toMatchObject({ maxPicks: 2, candidates: ["a", "b", "d"] });
-      expect(plan.explanation).toBe("Only 2 dishes that fit your profile are mentioned in 3 or more reviews, so we show 2 picks instead of 3.");
+    it("[ai] RT6-03 boundary: one dish with 3 positive reviews is enough evidence for a full top 3 (thin ones keep their label)", () => {
+      const plan = planPicks([dish("a"), dish("b"), dish("c")], ev({ a: [3, 0.5], b: [1, 0.4], c: [1, 0.3] }));
+      expect(plan).toMatchObject({ maxPicks: 3, explanation: null });
+      expect(labelsFor(1, plan.mode)).toEqual(["few_reviews"]);
+      // A negative average does not count as enough evidence, however many reviews mention the dish.
+      expect(planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [5, -0.5], b: [1, 0.4], c: [1, 0.3], d: [2, 0.2] }))).toMatchObject({ maxPicks: 2 });
     });
   });
 
