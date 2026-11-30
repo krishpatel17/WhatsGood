@@ -126,13 +126,15 @@ export function ProfileForm({ onSaved }: { onSaved?: () => void }) {
     setState("saving");
     try {
       let savedId = id;
+      let token: string | undefined;
       if (id) await api.updateProfile(id, p);
       else {
         const created = await api.createProfile(p);
         savedId = created.id;
+        token = created.token;
         setId(created.id);
       }
-      if (!profileStore.set(savedId!)) {
+      if (!profileStore.set(savedId!, token)) {
         setSaveError("Your profile reached the server, but this browser could not remember it. Allow browser storage and try again.");
         setState("error");
         return;

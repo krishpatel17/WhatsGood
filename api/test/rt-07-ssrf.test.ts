@@ -9,6 +9,7 @@ import { memoryBlobs } from "./helpers/blobs";
 import { testDb } from "./helpers/db";
 import { mockLlm } from "./helpers/llm";
 import { PUBLIC_TEST_IP } from "./helpers/public-dns";
+import { asAdmin, authDeps } from "./helpers/auth";
 
 const page = (body = "<p>Menu</p>") => new Response(body, { headers: { "content-type": "text/html" } });
 const redirect = (location: string) => new Response(null, { status: 302, headers: { location } });
@@ -107,9 +108,9 @@ describe("RT-07 DNS check on every hop", () => {
     await createRestaurant(db, { id: "r1", name: "Food", address: "Main" });
     const network = vi.fn();
     const llm = mockLlm([]);
-    const res = await createApp({ db, llm, blobs: memoryBlobs(), fetch: network }).request("/restaurants/r1/menu", {
+    const res = await createApp({ ...authDeps, db, llm, blobs: memoryBlobs(), fetch: network }).request("/restaurants/r1/menu", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: asAdmin({ "content-type": "application/json" }),
       body: JSON.stringify({ url: "https://intranet.example/menu" }),
     });
     expect(res.status).toBe(400);

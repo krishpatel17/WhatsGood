@@ -8,9 +8,10 @@ import { isHttpUrl } from "../src/http/url";
 import { memoryBlobs } from "./helpers/blobs";
 import { testDb } from "./helpers/db";
 import { mockLlm } from "./helpers/llm";
+import { asAdmin, authDeps } from "./helpers/auth";
 
 const NON_WEB = ["javascript:alert(document.cookie)", "JaVaScRiPt:alert(1)", "data:text/html,<script>alert(1)</script>", "file:///etc/passwd", "intent://maps#Intent;end", "comgooglemaps://?q=pho", "maps:?q=pho", "ftp://maps.example/", "//maps.google.com/x", "maps.google.com/?q=pho", "not a url"];
-const json = (body: unknown) => ({ method: "POST", headers: { "content-type": "application/json" }, body: typeof body === "string" ? body : JSON.stringify(body) });
+const json = (body: unknown) => ({ method: "POST", headers: asAdmin({ "content-type": "application/json" }), body: typeof body === "string" ? body : JSON.stringify(body) });
 const errorOf = async (res: Response) => ((await res.json()) as { error: string }).error;
 
 describe("RT-08 only web links are stored", () => {
@@ -21,7 +22,7 @@ describe("RT-08 only web links are stored", () => {
 
   it("[ai] POST /restaurants rejects every non-web mapsUrl with a 400 naming the field, and stores nothing", async () => {
     const db = testDb();
-    const app = createApp({ db });
+    const app = createApp({ ...authDeps, db });
     for (const mapsUrl of NON_WEB) {
       const res = await app.request("/restaurants", json({ name: "Pho 79", address: "1 Main", mapsUrl }));
       expect(res.status, mapsUrl).toBe(400);
@@ -55,7 +56,7 @@ describe("RT-08 request bodies are validated with clear 4xx answers", () => {
     await createRestaurant(db, { id: "r1", name: "Food", address: "Main" });
     const llm = mockLlm([]);
     const network = vi.fn();
-    return { db, llm, network, app: createApp({ db, llm, blobs: memoryBlobs(), fetch: network }) };
+    return { db, llm, network, app: createApp({ ...authDeps, db, llm, blobs: memoryBlobs(), fetch: network }) };
   };
 
   it.each([
@@ -105,7 +106,7 @@ describe("RT-08 request bodies are validated with clear 4xx answers", () => {
       const db = testDb();
       await createRestaurant(db, { id: "r1", name: "Food", address: "Main" });
       const llm = mockLlm([]);
-      const app = createApp({ db, llm, blobs: memoryBlobs(), fetch: vi.fn().mockResolvedValue(response) });
+      const app = createApp({ ...authDeps, db, llm, blobs: memoryBlobs(), fetch: vi.fn().mockResolvedValue(response) });
       const res = await app.request("/restaurants/r1/menu", json({ url: "https://menu.example/" }));
       expect(res.status).toBe(status);
       expect(await errorOf(res)).toMatch(message);
@@ -120,7 +121,7 @@ describe("RT-08 request bodies are validated with clear 4xx answers", () => {
     ["a null address", { name: "Food", address: null }],
     ["a blank name", { name: "  ", address: "Main" }],
   ])("[ai] POST /restaurants with %s is a 400 with a readable error string", async (_name, body) => {
-    const res = await createApp({ db: testDb() }).request("/restaurants", json(body));
+    const res = await createApp({ ...authDeps, db: testDb() }).request("/restaurants", json(body));
     expect(res.status).toBe(400);
     const parsed = (await res.json()) as { error: unknown; issues: unknown[] };
     expect(typeof parsed.error).toBe("string");

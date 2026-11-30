@@ -44,7 +44,7 @@ it('[manual] DIALOG-R03 keyboard boundary wrap excludes hidden and disabled cont
   expect(fireEvent.keyDown(input,{key:'ArrowRight'})).toBe(true);
 });
 it('[manual] SHELL-R01 profile save closes its dialog and refreshes the shared profile indicator',async()=>{
-  localStorage.setItem('wg.profileId','p1');
+  localStorage.setItem('wg.profileId','p1');localStorage.setItem('wg.profileToken','p1.sig');
   const load=vi.spyOn(api,'getProfile').mockResolvedValue(saved);
   const update=vi.spyOn(api,'updateProfile').mockResolvedValue(saved);
   vi.spyOn(api,'restaurant').mockResolvedValue({id:'r1',name:'Cafe',address:'Main St',has_menu:true,has_reviews:true});
@@ -74,7 +74,7 @@ it.each([{path:'/setup/',name:/My profile/},{path:'/scan/',name:'Scan Menu'}])('
   expect(screen.queryByRole('dialog')).toBeNull();expect(document.activeElement).toBe(screen.getByRole('textbox'));
 });
 it('[manual] SHELL-R04 pending profile/restaurant responses and profile events do not update an unmounted shell',async()=>{
-  localStorage.setItem('wg.profileId','p1');let profileDone!:(p:typeof saved)=>void;let restaurantDone!:(r:Restaurant)=>void;
+  localStorage.setItem('wg.profileId','p1');localStorage.setItem('wg.profileToken','p1.sig');let profileDone!:(p:typeof saved)=>void;let restaurantDone!:(r:Restaurant)=>void;
   const load=vi.spyOn(api,'getProfile').mockReturnValue(new Promise(resolve=>{profileDone=resolve;}));
   vi.spyOn(api,'restaurant').mockReturnValue(new Promise(resolve=>{restaurantDone=resolve;}));
   const {unmount,container}=render(<AppShell><p>Results</p></AppShell>);unmount();
@@ -82,7 +82,7 @@ it('[manual] SHELL-R04 pending profile/restaurant responses and profile events d
   expect(container.childElementCount).toBe(0);expect(load).toHaveBeenCalledTimes(1);
 });
 it('[manual] SHELL-R05 metadata failures leave navigation and recovery dialogs usable',async()=>{
-  localStorage.setItem('wg.profileId','p1');vi.spyOn(api,'getProfile').mockRejectedValue(new Error('offline'));vi.spyOn(api,'restaurant').mockRejectedValue(new Error('offline'));
+  localStorage.setItem('wg.profileId','p1');localStorage.setItem('wg.profileToken','p1.sig');vi.spyOn(api,'getProfile').mockRejectedValue(new Error('offline'));vi.spyOn(api,'restaurant').mockRejectedValue(new Error('offline'));
   render(<AppShell><p>Results</p></AppShell>);await act(async()=>{});
   expect(screen.queryByLabelText('Profile set')).toBeNull();fireEvent.click(screen.getByRole('button',{name:/My profile/}));
   expect((await screen.findByRole('alert')).textContent).toContain('Couldn’t load');

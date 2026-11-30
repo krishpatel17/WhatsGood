@@ -4,6 +4,7 @@ import { listEvents } from "../src/events/log";
 import { createApp } from "../src/app";
 import { testDb } from "./helpers/db";
 import { seedRecommendation } from "./helpers/recommendation";
+import { asProfile, authDeps } from "./helpers/auth";
 
 describe("US-15 Rate my meal", () => {
   it("[ai] T1 unit: rating outside 1-5 is rejected", () => {
@@ -24,9 +25,9 @@ describe("US-15 Rate my meal", () => {
     beforeEach(async () => {
       db = testDb();
       s = await seedRecommendation(db);
-      app = createApp({ db });
+      app = createApp({ ...authDeps, db });
     });
-    const rate = (id: string, body: object) => app.request(`/recommendations/${id}/rating`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const rate = async (id: string, body: object) => app.request(`/recommendations/${id}/rating`, { method: "POST", headers: await asProfile(s.profileId, { "content-type": "application/json" }), body: JSON.stringify(body) });
 
     it("[ai] T2 integration: the rating row links to the recommendation, dish, user and timestamp", async () => {
       const res = await rate(s.recommendationId, { dishId: s.dishId("Dan Dan Noodles"), rating: 5 });
@@ -52,7 +53,7 @@ describe("US-15 Rate my meal", () => {
     });
 
     it("[ai] AC2 integration: GET /recommendations/:id returns the picks to choose from", async () => {
-      const res = await app.request(`/recommendations/${s.recommendationId}`);
+      const res = await app.request(`/recommendations/${s.recommendationId}`, { headers: await asProfile(s.profileId) });
       const body = (await res.json()) as { picks: { name: string }[]; rated: boolean };
       expect(body.picks.map((p) => p.name)).toEqual(["Dan Dan Noodles", "Cumin Lamb Noodles (Spicy)"]);
       expect(body.rated).toBe(false);

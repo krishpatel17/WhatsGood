@@ -35,7 +35,7 @@ npm run e2e -w web               # Builds the web app; runs Edge browser tests
 <details>
 <summary>Run the live app with your own keys</summary>
 
-Set `ANTHROPIC_API_KEY` and `APIFY_TOKEN` in the copied, git-ignored file:
+Set `ANTHROPIC_API_KEY`, `APIFY_TOKEN`, `PROFILE_TOKEN_SECRET` and `ADMIN_TOKEN` in the copied, git-ignored file (the last two are any random 16+ character strings):
 
 ```bash
 cp api/.dev.vars.example api/.dev.vars
@@ -47,7 +47,7 @@ npm run dev
 
 ```bash
 # Terminal 2, from the repository root:
-node scripts/seed-demo.mjs http://localhost:8787  # Fetches real data; uses your service limits
+ADMIN_TOKEN=<same as api/.dev.vars> node scripts/seed-demo.mjs http://localhost:8787  # Fetches real data; uses your service limits
 NEXT_PUBLIC_API_URL=http://localhost:8787 npm run dev -w web
 ```
 
@@ -155,8 +155,16 @@ npx wrangler r2 bucket create whats-good-menus
 npx wrangler d1 migrations apply whats-good --remote
 npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler secret put APIFY_TOKEN
+npx wrangler secret put PROFILE_TOKEN_SECRET   # e.g. openssl rand -base64 32
+npx wrangler secret put ADMIN_TOKEN            # e.g. openssl rand -base64 32
 npm run deploy
 ```
+
+Access and cost limits (red-team findings 1 and 4):
+
+- Creating a profile returns a key (`<profileId>.<HMAC signature>` under `PROFILE_TOKEN_SECRET`). The web app keeps it in the browser and sends it as `Authorization: Bearer …`. Profiles, ratings, dismissals, pending ratings and picks need the owner's key; profile IDs are never put in URLs. Without `PROFILE_TOKEN_SECRET` no profile can be created; rotating it signs every diner out.
+- `X-Admin-Token: $ADMIN_TOKEN` is required to replace a restaurant's live menu (unless you added that restaurant), fetch or extract reviews, and read `/admin/audit`. With `ADMIN_TOKEN` unset those routes stay closed. `scripts/seed-demo.mjs` reads it from the `ADMIN_TOKEN` env var.
+- Paid routes (picks, menu import/scan, review extraction) allow 20 requests per profile per hour and 60 per minute app-wide, and stop at a daily cap of 1,500 model calls and 25 Apify runs (override with the `DAILY_MODEL_CALL_CAP` / `DAILY_APIFY_RUN_CAP` vars). Each request has its own retry budget. PDFs must be real PDFs of at most 30 pages; review fetches ask Apify for at most 100 reviews. Over-limit requests get a 429 before any model or Apify call.
 
 From the repository root, replace the API URL with your deployed Worker URL:
 

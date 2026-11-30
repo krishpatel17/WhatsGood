@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { mockApi } from "./mock-api";
+import { mockApi, TOKEN } from "./mock-api";
 
 test.describe("US-14 Results screen", () => {
   test("[ai] T2 e2e: the results page has no horizontal scroll at 375 px", async ({ page }) => {
@@ -45,5 +45,19 @@ test.describe("US-15 Rate my meal", () => {
     await page.getByRole("button", { name: "Submit" }).click(); // tap 3: submit
     await expect(page.getByText("Thanks! Your rating helps the next diner.")).toBeVisible();
     expect(rating).toEqual({ dishId: "d1", rating: 4 });
+  });
+});
+
+test.describe("RT-01 profile key", () => {
+  test("[ai] e2e: every call sends the profile key and no URL carries the profile ID", async ({ page }) => {
+    const seen: { path: string; search: string; auth: string | undefined }[] = [];
+    await mockApi(page, { onRequest: (url, auth) => seen.push({ path: url.pathname, search: url.search, auth }) });
+    await page.goto("/results/?r=r1");
+    await expect(page.getByTestId("results")).toHaveAttribute("data-mode", "llm");
+    expect(seen.map((r) => r.path)).toEqual(expect.arrayContaining(["/profiles/p1", "/restaurants/r1/fallback", "/restaurants/r1/recommend"]));
+    for (const r of seen) {
+      expect(r.auth).toBe(`Bearer ${TOKEN}`);
+      expect(r.search).not.toContain("profileId");
+    }
   });
 });

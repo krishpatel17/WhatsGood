@@ -22,7 +22,7 @@ export function ResultsView({
     setError(null);
     setGenerating(true);
     api
-      .fallback(restaurantId, profileId)
+      .fallback(restaurantId)
       .then((fb) => {
         if (live) setPicks((cur) => cur ?? fb);
       })

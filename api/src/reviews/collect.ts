@@ -6,7 +6,8 @@ export type ReviewRow = { source_id: string; text: string; rating: number | null
 
 // Apify actor that scrapes Google Maps reviews for a place URL.
 export const APIFY_ACTOR = "compass~google-maps-reviews-scraper";
-export const MAX_REVIEWS = 300;
+// Was 300 (red-team finding 4): each run is paid, and older reviews add little to dish picks.
+export const MAX_REVIEWS = 100;
 
 /** One Apify dataset item to a review row, or null if it has no text we could quote. */
 export function mapApifyItem(item: Record<string, unknown>): ReviewRow | null {

@@ -37,7 +37,7 @@ describe('US-14 recommendation request lifecycle', () => {
     fireEvent.click(screen.getByRole('button',{name:'Try again'}));
     await screen.findByText('Recovered');
     expect(screen.queryByRole('alert')).toBeNull();
-    expect(fb).toHaveBeenNthCalledWith(2,'r1','p1'); expect(model).toHaveBeenNthCalledWith(2,'r1','p1');
+    expect(fb).toHaveBeenNthCalledWith(2,'r1'); expect(model).toHaveBeenNthCalledWith(2,'r1','p1');
     expect(document.querySelector('[aria-busy="true"]')).toBeNull();
   });
   it('[manual] US14-R04 late fallback cannot replace already-rendered model picks', async () => {
@@ -62,7 +62,7 @@ describe('US-14 recommendation request lifecycle', () => {
     rerender(<ResultsView restaurantId={r} profileId={p} />); await screen.findByText('Current');
     await act(async () => {oldFb.resolve(result('Obsolete','fallback'));oldModel.reject(new Error('old error'));});
     expect(screen.queryByText('Obsolete')).toBeNull(); expect(screen.queryByRole('alert')).toBeNull();
-    expect(fb).toHaveBeenLastCalledWith(r,p); expect(model).toHaveBeenLastCalledWith(r,p);
+    expect(fb).toHaveBeenLastCalledWith(r); expect(model).toHaveBeenLastCalledWith(r,p);
   });
   it('[manual] US14-R07 unmount ignores pending completion', async () => {
     const fb = deferred<Picks>(); const model = deferred<Picks>();
@@ -92,7 +92,7 @@ describe('US-14 client and browser storage contracts', () => {
     expect(profileStore.get()).toBeNull();
   });
   it('[manual] US14-C04 blocked setItem does not throw or overwrite persisted ID', () => {
-    localStorage.setItem('wg.profileId','old');
+    localStorage.setItem('wg.profileId','old');localStorage.setItem('wg.profileToken','old.sig');
     const write = vi.spyOn(Storage.prototype,'setItem').mockImplementation(() => {throw new Error('blocked write');});
     expect(() => profileStore.set('new')).not.toThrow(); expect(write).toHaveBeenCalledWith('wg.profileId','new');
     expect(profileStore.get()).toBe('old');

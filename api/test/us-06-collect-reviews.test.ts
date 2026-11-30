@@ -4,6 +4,7 @@ import { createRestaurant, getRestaurant } from "../src/restaurants/repo";
 import { createApp } from "../src/app";
 import { testDb } from "./helpers/db";
 import { apifyItems } from "./fixtures/apify-reviews";
+import { asAdmin, asProfile, authDeps } from "./helpers/auth";
 
 const count = (db: ReturnType<typeof testDb>) => (db.raw.prepare("SELECT COUNT(*) AS n FROM reviews").get() as { n: number }).n;
 
@@ -65,8 +66,8 @@ describe("US-06 Collect a restaurant's reviews", () => {
   });
 
   it("[ai] AC1 integration: POST /restaurants/:id/reviews/fetch runs the collector", async () => {
-    const app = createApp({ db, fetch: apifyFetch(apifyItems), apifyToken: "t" });
-    const res = await app.request("/restaurants/r1/reviews/fetch", { method: "POST" });
+    const app = createApp({ ...authDeps, db, fetch: apifyFetch(apifyItems), apifyToken: "t" });
+    const res = await app.request("/restaurants/r1/reviews/fetch", { method: "POST", headers: asAdmin() });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ fetched: 4, stored: 3, total: 3 });
   });

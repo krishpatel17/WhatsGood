@@ -8,6 +8,7 @@ import { createApp } from '../src/app';
 import { pendingRating } from '../src/feedback/prompt';
 import { listEvents } from '../src/events/log';
 import type { MenuDish } from '../src/recommend/types';
+import { asAdmin, asProfile, authDeps } from "./helpers/auth";
 
 const dbs: ReturnType<typeof testDb>[] = [];
 afterEach(() => { for (const db of dbs.splice(0)) db.raw.close(); });
@@ -44,8 +45,9 @@ it('[manual] INGREDIENT-R02 plant substitutions suppress implied meat but preser
 it('[manual] CONCURRENT-R01 concurrent rating requests create one rating and one event of each type', async () => {
   const db = testDb(); dbs.push(db);
   const seed = await seedRecommendation(db);
-  const app = createApp({ db });
-  const request = () => app.request(`/recommendations/${seed.recommendationId}/rating`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dishId: seed.dishId('Dan Dan Noodles'), rating: 4 }) });
+  const app = createApp({ ...authDeps, db });
+  const headers = await asProfile(seed.profileId, { 'content-type': 'application/json' });
+  const request = () => app.request(`/recommendations/${seed.recommendationId}/rating`, { method: 'POST', headers, body: JSON.stringify({ dishId: seed.dishId('Dan Dan Noodles'), rating: 4 }) });
   const results = await Promise.all([request(), request()]);
   expect(results.map(r => r.status).sort()).toEqual([201, 409]);
   expect(db.raw.prepare('SELECT COUNT(*) AS n FROM ratings').get()).toEqual({ n: 1 });

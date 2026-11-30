@@ -8,6 +8,8 @@ import { profileRoutes } from "./profile/routes";
 import { restaurantRoutes } from "./restaurants/routes";
 import { recommendationRoutes } from "./feedback/routes";
 import { auditPicks } from "./audit/audit";
+import { adminOnly, type Auth, readAuth } from "./auth/access";
+import { DEFAULT_LIMITS, type Limits } from "./limits/limits";
 import { requestSizeLimit } from "./http/input";
 
 export type Env = {
@@ -15,6 +17,13 @@ export type Env = {
   BUCKET: R2Bucket;
   ANTHROPIC_API_KEY?: string;
   APIFY_TOKEN?: string;
+  /** Signs profile tokens (at least 16 characters). Without it no profile can be created or used. */
+  PROFILE_TOKEN_SECRET?: string;
+  /** Sent as X-Admin-Token by admins (at least 16 characters). Without it every admin route is closed. */
+  ADMIN_TOKEN?: string;
+  /** Optional overrides for the daily caps on paid calls. */
+  DAILY_MODEL_CALL_CAP?: string;
+  DAILY_APIFY_RUN_CAP?: string;
   /** Local development only: see scripts/subscription-bridge.ts. */
   LLM_BRIDGE_URL?: string;
   LLM_BRIDGE_PROVIDER?: string;
@@ -27,14 +36,28 @@ export type Deps = {
   llm: Llm;
   fetch: typeof fetch;
   apifyToken?: string;
+  authSecret?: string;
+  adminToken?: string;
+  /** Rate limits and caps; DEFAULT_LIMITS when unset. */
+  limits?: Limits;
 };
 
-export type AppEnv = { Bindings: Env; Variables: { deps: Deps } };
+export type AppEnv = { Bindings: Env; Variables: { deps: Deps; auth: Auth } };
+
+const capOverride = (v: string | undefined) => (v && /^\d+$/.test(v) ? Number(v) : undefined);
 
 export function depsFromEnv(env: Env | undefined): Partial<Deps> {
   if (!env) return {};
   const llm = selectLlm({ apiKey: env.ANTHROPIC_API_KEY, bridgeUrl: env.LLM_BRIDGE_URL, bridgeProvider: env.LLM_BRIDGE_PROVIDER, bridgeModel: env.LLM_BRIDGE_MODEL });
-  return { db: env.DB, blobs: env.BUCKET, llm, fetch: (input, init) => fetch(input, init), apifyToken: env.APIFY_TOKEN };
+  const models = capOverride(env.DAILY_MODEL_CALL_CAP);
+  const apify = capOverride(env.DAILY_APIFY_RUN_CAP);
+  const limits = models !== undefined || apify !== undefined
+    ? { ...DEFAULT_LIMITS, dailyModelCalls: models ?? DEFAULT_LIMITS.dailyModelCalls, dailyApifyRuns: apify ?? DEFAULT_LIMITS.dailyApifyRuns }
+    : undefined;
+  return {
+    db: env.DB, blobs: env.BUCKET, llm, fetch: (input, init) => fetch(input, init), apifyToken: env.APIFY_TOKEN,
+    authSecret: env.PROFILE_TOKEN_SECRET, adminToken: env.ADMIN_TOKEN, ...(limits ? { limits } : {}),
+  };
 }
 
 /** Builds the API. Tests pass in-memory dependencies; production builds them from the Worker env. */
@@ -46,11 +69,12 @@ export function createApp(override: Partial<Deps> = {}) {
     c.set("deps", { ...depsFromEnv(c.env), ...override } as Deps);
     await next();
   });
+  app.use("*", readAuth);
 
   app.get("/health", (c) => c.json({ ok: true }));
   app.route("/profiles", profileRoutes);
   app.route("/restaurants", restaurantRoutes);
   app.route("/recommendations", recommendationRoutes);
-  app.get("/admin/audit", async (c) => c.json(await auditPicks(c.get("deps").db)));
+  app.get("/admin/audit", adminOnly, async (c) => c.json(await auditPicks(c.get("deps").db)));
   return app;
 }

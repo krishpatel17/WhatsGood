@@ -6,7 +6,7 @@ import { ProfileForm } from '../components/ProfileForm';
 import { api, type Profile } from '../lib/api';
 afterEach(() => {cleanup();vi.restoreAllMocks();localStorage.clear();});
 it('[manual] PROFILE-R01 first save retains every preference and persists the created ID', async () => {
-  const create = vi.spyOn(api,'createProfile').mockResolvedValue({id:'new-profile'});
+  const create = vi.spyOn(api,'createProfile').mockResolvedValue({id:'new-profile',token:'new-profile.sig'});
   const update = vi.spyOn(api,'updateProfile');
   render(<ProfileForm />);
   fireEvent.click(screen.getByRole('checkbox',{name:'peanut'}));
@@ -19,7 +19,7 @@ it('[manual] PROFILE-R01 first save retains every preference and persists the cr
   expect(localStorage.getItem('wg.profileId')).toBe('new-profile'); expect(update).not.toHaveBeenCalled();
 });
 it('[manual] PROFILE-R02 failed save retains entered preferences for retry', async () => {
-  const create = vi.spyOn(api,'createProfile').mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({id:'p1'});
+  const create = vi.spyOn(api,'createProfile').mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({id:'p1',token:'p1.sig'});
   render(<ProfileForm />);
   fireEvent.click(screen.getByRole('checkbox',{name:'soy'}));
   fireEvent.change(screen.getByRole('textbox'),{target:{value:'Keep this note'}});
@@ -31,7 +31,7 @@ it('[manual] PROFILE-R02 failed save retains entered preferences for retry', asy
   expect(create.mock.calls[0][0]).toEqual(create.mock.calls[1][0]); expect(screen.queryByRole('alert')).toBeNull();
 });
 it('[manual] PROFILE-R03 stale stored ID shows load error without silently saving blank defaults', async () => {
-  localStorage.setItem('wg.profileId','stale');
+  localStorage.setItem('wg.profileId','stale');localStorage.setItem('wg.profileToken','stale.sig');
   vi.spyOn(api,'getProfile').mockRejectedValue(new Error('not found'));
   const create=vi.spyOn(api,'createProfile'); const update=vi.spyOn(api,'updateProfile');
   render(<ProfileForm />); expect((await screen.findByRole('alert')).textContent).toContain('Couldn’t load');
@@ -40,15 +40,15 @@ it('[manual] PROFILE-R03 stale stored ID shows load error without silently savin
   expect(create).not.toHaveBeenCalled();expect(update).not.toHaveBeenCalled();expect(localStorage.getItem('wg.profileId')).toBe('stale');
 });
 it('[manual] PROFILE-R04 in-flight save disables repeated button submissions', async () => {
-  let finish!: (v:{id:string})=>void;
+  let finish!: (v:{id:string;token:string})=>void;
   const create=vi.spyOn(api,'createProfile').mockReturnValue(new Promise(r=>{finish=r;}));
   render(<ProfileForm />);fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
   const button=screen.getByRole('button',{name:/Saving/}) as HTMLButtonElement;
   expect(button.disabled).toBe(true);fireEvent.click(button);expect(create).toHaveBeenCalledTimes(1);
-  await act(async()=>finish({id:'p1'}));await screen.findByRole('status');
+  await act(async()=>finish({id:'p1',token:'p1.sig'}));await screen.findByRole('status');
 });
 it('[manual] PROFILE-R05 blocked storage warns instead of claiming the profile was saved', async () => {
-  vi.spyOn(api,'createProfile').mockResolvedValue({id:'p1'});
+  vi.spyOn(api,'createProfile').mockResolvedValue({id:'p1',token:'p1.sig'});
   vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('storage denied');});
   render(<ProfileForm />);fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
   await waitFor(()=>expect(screen.queryByRole('button',{name:/Saving/})).toBeNull());
@@ -57,7 +57,7 @@ it('[manual] PROFILE-R05 blocked storage warns instead of claiming the profile w
 });
 
 it('[manual] PROFILE-R06 load failure retries the existing ID and restores preferences', async () => {
-  localStorage.setItem('wg.profileId','p1');
+  localStorage.setItem('wg.profileId','p1');localStorage.setItem('wg.profileToken','p1.sig');
   const profile={id:'p1',allergies:['soy'],diets:['vegan'],tastes:['spicy'],budget:19,notes:'Retain all preferences'};
   const load=vi.spyOn(api,'getProfile').mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(profile);
   render(<ProfileForm />);await screen.findByRole('alert');
@@ -68,7 +68,7 @@ it('[manual] PROFILE-R06 load failure retries the existing ID and restores prefe
   expect(load).toHaveBeenNthCalledWith(2,'p1');expect(screen.queryByRole('alert')).toBeNull();
 });
 it('[manual] PROFILE-R07 storage recovery reuses the created profile instead of creating duplicates', async () => {
-  const create=vi.spyOn(api,'createProfile').mockResolvedValue({id:'p1'});
+  const create=vi.spyOn(api,'createProfile').mockResolvedValue({id:'p1',token:'p1.sig'});
   const update=vi.spyOn(api,'updateProfile').mockResolvedValue({allergies:[],diets:[],tastes:[],budget:null,notes:'Keep'});
   const write=vi.spyOn(Storage.prototype,'setItem').mockImplementation(()=>{throw new Error('blocked');});
   render(<ProfileForm />);fireEvent.change(screen.getByRole('textbox'),{target:{value:'Keep'}});
@@ -78,7 +78,7 @@ it('[manual] PROFILE-R07 storage recovery reuses the created profile instead of 
   expect(localStorage.getItem('wg.profileId')).toBe('p1');
 });
 it('[manual] PROFILE-R08 loading a saved profile prevents blank writes; failed update preserves values', async () => {
-  localStorage.setItem('wg.profileId','p1');let finish!:(profile:Profile & {id:string})=>void;
+  localStorage.setItem('wg.profileId','p1');localStorage.setItem('wg.profileToken','p1.sig');let finish!:(profile:Profile & {id:string})=>void;
   vi.spyOn(api,'getProfile').mockReturnValue(new Promise(resolve=>{finish=resolve;}));
   const update=vi.spyOn(api,'updateProfile').mockRejectedValue(new Error('offline'));
   render(<ProfileForm />);

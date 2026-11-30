@@ -9,6 +9,7 @@ import { searchRestaurants } from "../src/restaurants/search";
 import { MAX_JSON_BODY_BYTES, MAX_NAME_CHARS, MAX_PAGE_SIZE, MAX_QUERY_CHARS } from "../src/http/input";
 import { testDb } from "./helpers/db";
 import { easyMenu } from "./fixtures/menus";
+import { asAdmin, authDeps } from "./helpers/auth";
 
 const html = readFileSync(import.meta.dirname + "/fixtures/menu-easy.html", "utf8");
 
@@ -88,9 +89,9 @@ describe("RT-05 linear-time HTML to text", () => {
 });
 
 describe("RT-05 request size caps and paginated search", () => {
-  const app = (db = testDb()) => ({ db, app: createApp({ db }) });
+  const app = (db = testDb()) => ({ db, app: createApp({ ...authDeps, db }) });
   const postJson = (a: ReturnType<typeof createApp>, path: string, body: string) =>
-    a.request(path, { method: "POST", headers: { "content-type": "application/json" }, body });
+    a.request(path, { method: "POST", headers: asAdmin({ "content-type": "application/json" }), body });
 
   it("[ai] a 3 MB restaurant name is rejected fast with 413 before it is parsed or stored", async () => {
     const { db, app: a } = app();
@@ -124,7 +125,7 @@ describe("RT-05 request size caps and paginated search", () => {
     // A 200 KB photo is over the JSON cap but must still reach the scan route (404: no such restaurant).
     const form = new FormData();
     form.append("photo", new File([new Uint8Array(200 * 1024)], "menu.jpg", { type: "image/jpeg" }));
-    expect((await a.request("/restaurants/none/scan", { method: "POST", body: form })).status).toBe(404);
+    expect((await a.request("/restaurants/none/scan", { method: "POST", headers: asAdmin(), body: form })).status).toBe(404);
   });
 
   it("[ai] search stays fast when an old row already holds a 3 MB name, and over-long queries get 400", async () => {
