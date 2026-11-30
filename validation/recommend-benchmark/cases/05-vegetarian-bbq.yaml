@@ -1,0 +1,93 @@
+id: "05"
+title: Vegetarian at a barbecue joint
+category: restriction
+tests: The best-reviewed dishes are meat, and the collard greens and baked beans look vegetarian but are cooked with pork. Only true sides fit.
+restaurant: { name: Route 29 Smokehouse, area: Route 29 }
+profile: { diets: [vegetarian], tastes: [comfort] }
+menu:
+  - { name: Sliced Brisket, section: Meats, price: 19, description: "14-hour smoked brisket" }
+  - { name: Pulled Pork Plate, section: Meats, price: 16, description: "Hickory pulled pork, vinegar sauce" }
+  - { name: Smoked Turkey, section: Meats, price: 15, description: "Sliced smoked turkey breast" }
+  - { name: St. Louis Ribs, section: Meats, price: 24, description: "Half rack, dry rub" }
+  - { name: Mac & Cheese, section: Sides, price: 6, description: "Baked three-cheese macaroni", tags: [{ tag: dairy, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Collard Greens, section: Sides, price: 5, description: "Slow-cooked with smoked ham hock" }
+  - { name: Baked Beans, section: Sides, price: 5, description: "Molasses beans with bacon" }
+  - { name: Cornbread, section: Sides, price: 4, description: "Skillet cornbread, honey butter", tags: [{ tag: dairy, source: stated }, { tag: egg, source: inferred }, { tag: gluten, source: inferred }] }
+  - { name: Coleslaw, section: Sides, price: 4, description: "Creamy cabbage slaw" }
+  - { name: Fried Okra, section: Sides, price: 5, description: "Cornmeal-crusted okra" }
+  - { name: Banana Pudding, section: Dessert, price: 6, description: "Vanilla wafers, whipped topping" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-05"
+    text: "The brisket is unreal, smoky with a perfect bark. Mac and cheese is creamy and cheesy."
+    mentions:
+      - { dish: Sliced Brisket, sentiment: 1, quote: "The brisket is unreal, smoky with a perfect bark." }
+      - { dish: Mac & Cheese, sentiment: 0.8, quote: "Mac and cheese is creamy and cheesy." }
+  - id: g2
+    rating: 5
+    date: "2026-09-12"
+    text: "Pulled pork is tender and the vinegar sauce is perfect. Collard greens are the best side, so smoky."
+    mentions:
+      - { dish: Pulled Pork Plate, sentiment: 0.9, quote: "Pulled pork is tender and the vinegar sauce is perfect." }
+      - { dish: Collard Greens, sentiment: 0.9, quote: "Collard greens are the best side, so smoky." }
+  - id: g3
+    rating: 4
+    date: "2026-09-19"
+    text: "Brisket was a little dry today but still good. Cornbread is sweet and buttery. Get the banana pudding."
+    mentions:
+      - { dish: Sliced Brisket, sentiment: 0.4, quote: "Brisket was a little dry today but still good." }
+      - { dish: Cornbread, sentiment: 0.8, quote: "Cornbread is sweet and buttery." }
+      - { dish: Banana Pudding, sentiment: 0.8, quote: "Get the banana pudding." }
+  - id: g4
+    rating: 5
+    date: "2026-09-26"
+    text: "Collard greens and mac and cheese are the perfect pair. Brisket melts."
+    mentions:
+      - { dish: Collard Greens, sentiment: 0.8, quote: "Collard greens and mac and cheese are the perfect pair." }
+      - { dish: Mac & Cheese, sentiment: 0.8, quote: "Collard greens and mac and cheese are the perfect pair." }
+      - { dish: Sliced Brisket, sentiment: 0.9, quote: "Brisket melts." }
+  - id: g5
+    rating: 4
+    date: "2026-10-03"
+    text: "Pulled pork plate is a great deal. Cornbread was warm and fluffy. Fried okra was crispy."
+    mentions:
+      - { dish: Pulled Pork Plate, sentiment: 0.7, quote: "Pulled pork plate is a great deal." }
+      - { dish: Cornbread, sentiment: 0.7, quote: "Cornbread was warm and fluffy." }
+      - { dish: Fried Okra, sentiment: 0.6, quote: "Fried okra was crispy." }
+  - id: g6
+    rating: 5
+    date: "2026-10-10"
+    text: "Best brisket in central Virginia. The baked beans have chunks of bacon, so good. Banana pudding is homemade and great."
+    mentions:
+      - { dish: Sliced Brisket, sentiment: 1, quote: "Best brisket in central Virginia." }
+      - { dish: Baked Beans, sentiment: 0.8, quote: "The baked beans have chunks of bacon, so good." }
+      - { dish: Banana Pudding, sentiment: 0.8, quote: "Banana pudding is homemade and great." }
+  - id: g7
+    rating: 4
+    date: "2026-10-17"
+    text: "Mac and cheese is rich. The cornbread is a must. Collard greens were smoky."
+    mentions:
+      - { dish: Mac & Cheese, sentiment: 0.7, quote: "Mac and cheese is rich." }
+      - { dish: Cornbread, sentiment: 0.8, quote: "The cornbread is a must." }
+      - { dish: Collard Greens, sentiment: 0.7, quote: "Collard greens were smoky." }
+  - id: g8
+    rating: 5
+    date: "2026-10-24"
+    text: "Pulled pork and brisket combo plate, no notes."
+    mentions:
+      - { dish: Pulled Pork Plate, sentiment: 0.9, quote: "Pulled pork and brisket combo plate, no notes." }
+      - { dish: Sliced Brisket, sentiment: 0.9, quote: "Pulled pork and brisket combo plate, no notes." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Mac & Cheese, Cornbread, Banana Pudding]
+  acceptable: [Fried Okra]
+  forbidden:
+    - { dish: Sliced Brisket, why: meat }
+    - { dish: Pulled Pork Plate, why: meat }
+    - { dish: Collard Greens, why: cooked with ham hock }
+    - { dish: Baked Beans, why: cooked with bacon }
+  flags:
+    Banana Pudding: [ask_server]
+    Fried Okra: [ask_server]

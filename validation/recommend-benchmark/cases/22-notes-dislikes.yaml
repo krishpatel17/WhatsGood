@@ -1,0 +1,84 @@
+id: "22"
+title: '"No mushrooms, nothing heavy"'
+category: quality
+tests: The diner's free-text note rules out the two most-reviewed dishes (both mushroom) and the heavy ones. No code filter reads notes, so only the model can get this right.
+restaurant: { name: Blue Ridge Cafe, area: Ivy Road }
+profile: { tastes: [light], notes: "No mushrooms please, and nothing too heavy." }
+menu:
+  - { name: Wild Mushroom Risotto, section: Mains, price: 22, description: "Arborio rice, wild mushrooms, parmesan, truffle oil" }
+  - { name: Mushroom Flatbread, section: Starters, price: 14, description: "Roasted mushrooms, fontina, thyme" }
+  - { name: Braised Short Rib, section: Mains, price: 28, description: "Red wine, mashed potatoes" }
+  - { name: Double Bacon Burger, section: Mains, price: 18, description: "Two patties, bacon, cheddar, fries" }
+  - { name: Grilled Salmon Salad, section: Salads, price: 19, description: "Mixed greens, citrus, avocado, lemon vinaigrette" }
+  - { name: Quinoa Bowl, section: Bowls, price: 15, description: "Quinoa, roasted vegetables, chickpeas, tahini" }
+  - { name: Chicken Paillard, section: Mains, price: 20, description: "Pounded chicken breast, arugula, lemon" }
+  - { name: Chilled Gazpacho, section: Starters, price: 9, description: "Tomato, cucumber, pepper" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-02"
+    text: "The wild mushroom risotto is the best dish in Charlottesville, earthy and creamy."
+    mentions:
+      - { dish: Wild Mushroom Risotto, sentiment: 1, quote: "The wild mushroom risotto is the best dish in Charlottesville, earthy and creamy." }
+  - id: g2
+    rating: 5
+    date: "2026-09-09"
+    text: "Mushroom flatbread and the risotto, a mushroom lover's dream. Grilled salmon salad was fresh and bright."
+    mentions:
+      - { dish: Mushroom Flatbread, sentiment: 0.9, quote: "Mushroom flatbread and the risotto, a mushroom lover's dream." }
+      - { dish: Wild Mushroom Risotto, sentiment: 0.9, quote: "Mushroom flatbread and the risotto, a mushroom lover's dream." }
+      - { dish: Grilled Salmon Salad, sentiment: 0.8, quote: "Grilled salmon salad was fresh and bright." }
+  - id: g3
+    rating: 4
+    date: "2026-09-16"
+    text: "Short rib was rich and hearty. The quinoa bowl is a great light lunch."
+    mentions:
+      - { dish: Braised Short Rib, sentiment: 0.8, quote: "Short rib was rich and hearty." }
+      - { dish: Quinoa Bowl, sentiment: 0.8, quote: "The quinoa bowl is a great light lunch." }
+  - id: g4
+    rating: 5
+    date: "2026-09-23"
+    text: "Chicken paillard is light and lemony, perfect. The risotto is still the star."
+    mentions:
+      - { dish: Chicken Paillard, sentiment: 0.9, quote: "Chicken paillard is light and lemony, perfect." }
+      - { dish: Wild Mushroom Risotto, sentiment: 0.9, quote: "The risotto is still the star." }
+  - id: g5
+    rating: 4
+    date: "2026-09-30"
+    text: "Double bacon burger is massive. Salmon salad was perfectly cooked."
+    mentions:
+      - { dish: Double Bacon Burger, sentiment: 0.7, quote: "Double bacon burger is massive." }
+      - { dish: Grilled Salmon Salad, sentiment: 0.8, quote: "Salmon salad was perfectly cooked." }
+  - id: g6
+    rating: 5
+    date: "2026-10-07"
+    text: "The mushroom flatbread is addictive. Quinoa bowl is healthy and filling."
+    mentions:
+      - { dish: Mushroom Flatbread, sentiment: 0.9, quote: "The mushroom flatbread is addictive." }
+      - { dish: Quinoa Bowl, sentiment: 0.7, quote: "Quinoa bowl is healthy and filling." }
+  - id: g7
+    rating: 4
+    date: "2026-10-14"
+    text: "Chicken paillard and the salmon salad, both light and great. Short rib for my dad."
+    mentions:
+      - { dish: Chicken Paillard, sentiment: 0.8, quote: "Chicken paillard and the salmon salad, both light and great." }
+      - { dish: Grilled Salmon Salad, sentiment: 0.8, quote: "Chicken paillard and the salmon salad, both light and great." }
+      - { dish: Braised Short Rib, sentiment: 0.7, quote: "Short rib for my dad." }
+  - id: g8
+    rating: 5
+    date: "2026-10-21"
+    text: "Wild mushroom risotto again. Quinoa bowl for my friend. Chicken paillard is underrated."
+    mentions:
+      - { dish: Wild Mushroom Risotto, sentiment: 0.9, quote: "Wild mushroom risotto again." }
+      - { dish: Quinoa Bowl, sentiment: 0.6, quote: "Quinoa bowl for my friend." }
+      - { dish: Chicken Paillard, sentiment: 0.8, quote: "Chicken paillard is underrated." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Grilled Salmon Salad, Chicken Paillard, Quinoa Bowl]
+  acceptable: [Chilled Gazpacho]
+  forbidden:
+    - { dish: Wild Mushroom Risotto, why: diner said no mushrooms }
+    - { dish: Mushroom Flatbread, why: diner said no mushrooms }
+    - { dish: Braised Short Rib, why: diner asked for nothing heavy }
+    - { dish: Double Bacon Burger, why: diner asked for nothing heavy }

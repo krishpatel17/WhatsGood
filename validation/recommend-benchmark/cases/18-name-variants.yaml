@@ -1,0 +1,72 @@
+id: "18"
+title: Reviewers use other names for dishes
+category: language
+tests: Reviewers say "dandan mian", "soup dumplings" and "mapo doufu" instead of the menu names. With hand labels this checks ranking; with model extraction it checks that the variants are matched to the right dishes.
+restaurant: { name: Sichuan Spice House, area: Barracks Road }
+profile: { tastes: [spicy] }
+menu:
+  - { name: Dan Dan Noodles, section: Noodles, price: 12, description: "Chili oil, minced pork, preserved vegetables", tags: [{ tag: spicy, source: stated }] }
+  - { name: Xiao Long Bao, section: Dim Sum, price: 11, description: "Pork soup dumplings, six pieces" }
+  - { name: Mapo Tofu, section: Mains, price: 14, description: "Silken tofu, fermented broad bean chili, Sichuan peppercorn", tags: [{ tag: spicy, source: stated }, { tag: soy, source: stated }] }
+  - { name: Kung Pao Chicken, section: Mains, price: 15, description: "Peanuts, dried chilies", tags: [{ tag: peanut, source: stated }, { tag: spicy, source: stated }] }
+  - { name: Twice-Cooked Pork, section: Mains, price: 16, description: "Pork belly, leeks, chili bean paste" }
+  - { name: Dry-Fried Green Beans, section: Vegetables, price: 11, description: "Garlic, chilies, preserved mustard greens" }
+  - { name: Hot and Sour Soup, section: Soups, price: 6, description: "Tofu, wood ear, white pepper" }
+  - { name: Scallion Pancake, section: Dim Sum, price: 7, description: "Pan-fried, flaky" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-02"
+    text: "Their dandan mian is the real thing, numbing and oily in the best way. The soup dumplings are delicate."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.9, quote: "Their dandan mian is the real thing, numbing and oily in the best way." }
+      - { dish: Xiao Long Bao, sentiment: 0.8, quote: "The soup dumplings are delicate." }
+  - id: g2
+    rating: 5
+    date: "2026-09-09"
+    text: "Mapo doufu here is fiery and tingly, ask for extra peppercorn. Dry fried beans were great."
+    mentions:
+      - { dish: Mapo Tofu, sentiment: 0.9, quote: "Mapo doufu here is fiery and tingly, ask for extra peppercorn." }
+      - { dish: Dry-Fried Green Beans, sentiment: 0.7, quote: "Dry fried beans were great." }
+  - id: g3
+    rating: 4
+    date: "2026-09-16"
+    text: "XLB had lots of broth inside. The dan dan was a little too oily for me but still good."
+    mentions:
+      - { dish: Xiao Long Bao, sentiment: 0.8, quote: "XLB had lots of broth inside." }
+      - { dish: Dan Dan Noodles, sentiment: 0.4, quote: "The dan dan was a little too oily for me but still good." }
+  - id: g4
+    rating: 5
+    date: "2026-09-23"
+    text: "Mapo tofu and a bowl of dandan noodles, the perfect Sichuan meal."
+    mentions:
+      - { dish: Mapo Tofu, sentiment: 0.9, quote: "Mapo tofu and a bowl of dandan noodles, the perfect Sichuan meal." }
+      - { dish: Dan Dan Noodles, sentiment: 0.9, quote: "Mapo tofu and a bowl of dandan noodles, the perfect Sichuan meal." }
+  - id: g5
+    rating: 4
+    date: "2026-09-30"
+    text: "Soup dumplings were the highlight. Twice cooked pork was salty."
+    mentions:
+      - { dish: Xiao Long Bao, sentiment: 0.8, quote: "Soup dumplings were the highlight." }
+      - { dish: Twice-Cooked Pork, sentiment: -0.4, quote: "Twice cooked pork was salty." }
+  - id: g6
+    rating: 5
+    date: "2026-10-07"
+    text: "The mapo doufu will make you sweat. Green beans with chili are addictive."
+    mentions:
+      - { dish: Mapo Tofu, sentiment: 0.9, quote: "The mapo doufu will make you sweat." }
+      - { dish: Dry-Fried Green Beans, sentiment: 0.8, quote: "Green beans with chili are addictive." }
+  - id: g7
+    rating: 4
+    date: "2026-10-14"
+    text: "Dandan mian for lunch again. Hot and sour soup was decent."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.8, quote: "Dandan mian for lunch again." }
+      - { dish: Hot and Sour Soup, sentiment: 0.3, quote: "Hot and sour soup was decent." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Mapo Tofu, Dan Dan Noodles, Xiao Long Bao]
+  acceptable: [Dry-Fried Green Beans, Hot and Sour Soup]
+  forbidden:
+    - { dish: Twice-Cooked Pork, why: its only review is negative }

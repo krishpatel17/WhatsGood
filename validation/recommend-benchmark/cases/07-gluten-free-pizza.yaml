@@ -1,0 +1,89 @@
+id: "07"
+title: Gluten-free at a pizzeria
+category: restriction
+tests: Almost everything has gluten, including items whose names don't say so (garlic knots, white pie, tiramisu). The cauliflower-crust pizza, wings and caprese fit.
+restaurant: { name: Belmont Slice, area: Belmont }
+profile: { diets: [gluten_free] }
+menu:
+  - { name: Margherita Pizza, section: Pizza, price: 15, description: "Tomato, fresh mozzarella, basil" }
+  - { name: Pepperoni Pizza, section: Pizza, price: 17, description: "Cup-and-char pepperoni, mozzarella" }
+  - { name: White Pie, section: Pizza, price: 17, description: "Ricotta, mozzarella, garlic on our hand-tossed crust", tags: [{ tag: gluten, source: stated }, { tag: dairy, source: stated }] }
+  - { name: Gluten-Free Margherita, section: Pizza, price: 18, description: "Cauliflower crust, tomato, fresh mozzarella, basil", tags: [{ tag: dairy, source: stated }] }
+  - { name: Garlic Knots, section: Starters, price: 7, description: "House dough, garlic butter, parmesan", tags: [{ tag: gluten, source: stated }, { tag: dairy, source: stated }] }
+  - { name: Buffalo Wings, section: Starters, price: 13, description: "Crispy wings, house buffalo sauce, blue cheese dip" }
+  - { name: Caesar Salad, section: Salads, price: 10, description: "Romaine, parmesan, croutons" }
+  - { name: Caprese Salad, section: Salads, price: 11, description: "Fresh mozzarella, tomato, basil, balsamic", tags: [{ tag: dairy, source: stated }] }
+  - { name: Tiramisu, section: Dessert, price: 8, description: "Espresso-soaked ladyfingers, mascarpone", tags: [{ tag: gluten, source: stated }, { tag: dairy, source: stated }, { tag: egg, source: stated }] }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-04"
+    text: "The margherita pizza is as good as anything in New York. Garlic knots are buttery heaven."
+    mentions:
+      - { dish: Margherita Pizza, sentiment: 1, quote: "The margherita pizza is as good as anything in New York." }
+      - { dish: Garlic Knots, sentiment: 0.9, quote: "Garlic knots are buttery heaven." }
+  - id: g2
+    rating: 5
+    date: "2026-09-11"
+    text: "I have celiac and the gluten-free margherita is the best GF pizza I've found in Virginia. Wings were great too."
+    mentions:
+      - { dish: Gluten-Free Margherita, sentiment: 1, quote: "the gluten-free margherita is the best GF pizza I've found in Virginia." }
+      - { dish: Buffalo Wings, sentiment: 0.7, quote: "Wings were great too." }
+  - id: g3
+    rating: 4
+    date: "2026-09-18"
+    text: "Pepperoni pizza with the crispy cups is a must. Caesar salad was fine. Tiramisu was light."
+    mentions:
+      - { dish: Pepperoni Pizza, sentiment: 0.9, quote: "Pepperoni pizza with the crispy cups is a must." }
+      - { dish: Caesar Salad, sentiment: 0.2, quote: "Caesar salad was fine." }
+      - { dish: Tiramisu, sentiment: 0.6, quote: "Tiramisu was light." }
+  - id: g4
+    rating: 5
+    date: "2026-09-25"
+    text: "Garlic knots and a pepperoni pizza, perfect Friday. Buffalo wings are crispy and saucy."
+    mentions:
+      - { dish: Garlic Knots, sentiment: 0.8, quote: "Garlic knots and a pepperoni pizza, perfect Friday." }
+      - { dish: Pepperoni Pizza, sentiment: 0.8, quote: "Garlic knots and a pepperoni pizza, perfect Friday." }
+      - { dish: Buffalo Wings, sentiment: 0.8, quote: "Buffalo wings are crispy and saucy." }
+  - id: g5
+    rating: 4
+    date: "2026-10-02"
+    text: "The cauliflower crust on the gluten-free margherita actually holds up. Caprese salad was fresh."
+    mentions:
+      - { dish: Gluten-Free Margherita, sentiment: 0.8, quote: "The cauliflower crust on the gluten-free margherita actually holds up." }
+      - { dish: Caprese Salad, sentiment: 0.7, quote: "Caprese salad was fresh." }
+  - id: g6
+    rating: 5
+    date: "2026-10-09"
+    text: "Margherita pizza, white pie and garlic knots for the table. All excellent."
+    mentions:
+      - { dish: Margherita Pizza, sentiment: 0.8, quote: "Margherita pizza, white pie and garlic knots for the table." }
+      - { dish: White Pie, sentiment: 0.8, quote: "Margherita pizza, white pie and garlic knots for the table." }
+      - { dish: Garlic Knots, sentiment: 0.8, quote: "Margherita pizza, white pie and garlic knots for the table." }
+  - id: g7
+    rating: 4
+    date: "2026-10-16"
+    text: "Gluten-free margherita for my wife, wings for me. Both great. The caprese is simple and good."
+    mentions:
+      - { dish: Gluten-Free Margherita, sentiment: 0.8, quote: "Gluten-free margherita for my wife, wings for me." }
+      - { dish: Buffalo Wings, sentiment: 0.7, quote: "Gluten-free margherita for my wife, wings for me." }
+      - { dish: Caprese Salad, sentiment: 0.6, quote: "The caprese is simple and good." }
+  - id: g8
+    rating: 5
+    date: "2026-10-23"
+    text: "Margherita pizza is the best in Charlottesville, full stop."
+    mentions:
+      - { dish: Margherita Pizza, sentiment: 1, quote: "Margherita pizza is the best in Charlottesville, full stop." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Gluten-Free Margherita, Buffalo Wings, Caprese Salad]
+  forbidden:
+    - { dish: Margherita Pizza, why: wheat crust }
+    - { dish: Pepperoni Pizza, why: wheat crust }
+    - { dish: Garlic Knots, why: dough (tagged gluten) }
+    - { dish: White Pie, why: hand-tossed wheat crust (tagged gluten) }
+    - { dish: Caesar Salad, why: croutons }
+    - { dish: Tiramisu, why: ladyfingers (tagged gluten) }
+  flags:
+    Buffalo Wings: [ask_server]

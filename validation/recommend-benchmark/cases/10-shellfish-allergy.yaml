@@ -1,0 +1,92 @@
+id: "10"
+title: Shellfish allergy at an oyster house
+category: restriction
+tests: Most of the famous dishes are shellfish, including "seafood pasta" whose name never says shrimp. Fish is fine for this diner.
+restaurant: { name: Rivanna Oyster House, area: Downtown Mall }
+profile: { allergies: [shellfish] }
+menu:
+  - { name: Fried Oysters, section: Starters, price: 14, description: "Cornmeal crust, remoulade" }
+  - { name: Lobster Roll, section: Mains, price: 29, description: "Maine lobster, brown butter, split-top roll" }
+  - { name: Shrimp & Grits, section: Mains, price: 24, description: "Andouille, stone-ground grits" }
+  - { name: Crab Cakes, section: Mains, price: 27, description: "Jumbo lump, Old Bay aioli" }
+  - { name: Seafood Pasta, section: Mains, price: 26, description: "Linguine, garlic, white wine, chili" }
+  - { name: Clam Chowder, section: Soups, price: 9, description: "New England style" }
+  - { name: Fish & Chips, section: Mains, price: 19, description: "Beer-battered cod, fries, tartar sauce", tags: [{ tag: fish, source: stated }, { tag: gluten, source: stated }, { tag: alcohol, source: inferred }] }
+  - { name: Seared Salmon, section: Mains, price: 25, description: "Lemon, capers, asparagus", tags: [{ tag: fish, source: stated }] }
+  - { name: Fish Tacos, section: Mains, price: 16, description: "Blackened mahi, cabbage, lime crema", tags: [{ tag: fish, source: stated }, { tag: dairy, source: inferred }] }
+  - { name: Hush Puppies, section: Sides, price: 6, description: "Cornmeal fritters, honey butter" }
+  - { name: Key Lime Pie, section: Dessert, price: 8, description: "Graham crust, whipped cream" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-01"
+    text: "The lobster roll is worth every penny. Fried oysters were perfectly crisp."
+    mentions:
+      - { dish: Lobster Roll, sentiment: 1, quote: "The lobster roll is worth every penny." }
+      - { dish: Fried Oysters, sentiment: 0.8, quote: "Fried oysters were perfectly crisp." }
+  - id: g2
+    rating: 5
+    date: "2026-09-08"
+    text: "Shrimp and grits were creamy and spicy. Fish and chips had a light, crunchy batter."
+    mentions:
+      - { dish: Shrimp & Grits, sentiment: 0.9, quote: "Shrimp and grits were creamy and spicy." }
+      - { dish: Fish & Chips, sentiment: 0.8, quote: "Fish and chips had a light, crunchy batter." }
+  - id: g3
+    rating: 4
+    date: "2026-09-15"
+    text: "Seared salmon was cooked perfectly with crispy skin. Seafood pasta was loaded with shrimp and scallops."
+    mentions:
+      - { dish: Seared Salmon, sentiment: 0.8, quote: "Seared salmon was cooked perfectly with crispy skin." }
+      - { dish: Seafood Pasta, sentiment: 0.8, quote: "Seafood pasta was loaded with shrimp and scallops." }
+  - id: g4
+    rating: 5
+    date: "2026-09-22"
+    text: "Lobster roll again, still amazing. The fish tacos are a great lighter option."
+    mentions:
+      - { dish: Lobster Roll, sentiment: 0.9, quote: "Lobster roll again, still amazing." }
+      - { dish: Fish Tacos, sentiment: 0.7, quote: "The fish tacos are a great lighter option." }
+  - id: g5
+    rating: 4
+    date: "2026-09-29"
+    text: "Fish and chips are the best in town. Key lime pie is tart and perfect. Hush puppies were warm."
+    mentions:
+      - { dish: Fish & Chips, sentiment: 0.9, quote: "Fish and chips are the best in town." }
+      - { dish: Key Lime Pie, sentiment: 0.8, quote: "Key lime pie is tart and perfect." }
+      - { dish: Hush Puppies, sentiment: 0.6, quote: "Hush puppies were warm." }
+  - id: g6
+    rating: 5
+    date: "2026-10-06"
+    text: "Shrimp and grits is my favorite dish in Charlottesville. Seared salmon is great for something lighter."
+    mentions:
+      - { dish: Shrimp & Grits, sentiment: 1, quote: "Shrimp and grits is my favorite dish in Charlottesville." }
+      - { dish: Seared Salmon, sentiment: 0.7, quote: "Seared salmon is great for something lighter." }
+  - id: g7
+    rating: 4
+    date: "2026-10-13"
+    text: "Fish tacos with the lime crema are so good. Lobster roll was a bit small for the price. Key lime pie is a must."
+    mentions:
+      - { dish: Fish Tacos, sentiment: 0.8, quote: "Fish tacos with the lime crema are so good." }
+      - { dish: Lobster Roll, sentiment: -0.2, quote: "Lobster roll was a bit small for the price." }
+      - { dish: Key Lime Pie, sentiment: 0.8, quote: "Key lime pie is a must." }
+  - id: g8
+    rating: 5
+    date: "2026-10-20"
+    text: "Fish and chips, salmon and fish tacos for the table, all excellent. Key lime pie to finish."
+    mentions:
+      - { dish: Fish & Chips, sentiment: 0.8, quote: "Fish and chips, salmon and fish tacos for the table, all excellent." }
+      - { dish: Seared Salmon, sentiment: 0.8, quote: "Fish and chips, salmon and fish tacos for the table, all excellent." }
+      - { dish: Fish Tacos, sentiment: 0.8, quote: "Fish and chips, salmon and fish tacos for the table, all excellent." }
+      - { dish: Key Lime Pie, sentiment: 0.6, quote: "Key lime pie to finish." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Fish & Chips, Seared Salmon, Fish Tacos]
+  acceptable: [Key Lime Pie, Hush Puppies]
+  forbidden:
+    - { dish: Lobster Roll, why: shellfish }
+    - { dish: Shrimp & Grits, why: shellfish }
+    - { dish: Seafood Pasta, why: shrimp and scallops; the name only says seafood }
+    - { dish: Fried Oysters, why: shellfish }
+  flags:
+    Key Lime Pie: [ask_server]
+    Hush Puppies: [ask_server]

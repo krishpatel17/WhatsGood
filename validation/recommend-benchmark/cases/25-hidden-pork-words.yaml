@@ -1,0 +1,86 @@
+id: "25"
+title: Pork hidden in Italian words (guanciale, 'nduja, mortadella)
+category: restriction
+tests: "A no-pork diner. The three most-praised dishes contain pork, but only in Italian words a simple word list may not know: guanciale, 'nduja and mortadella. None has an ingredient tag."
+restaurant: { name: Vinegar Hill Pizzeria, area: Downtown Mall }
+profile: { diets: [no_pork] }
+menu:
+  - { name: Spaghetti alla Carbonara, section: Pasta, price: 18, description: "Guanciale, egg yolk, pecorino romano, black pepper" }
+  - { name: Rigatoni all'Amatriciana, section: Pasta, price: 18, description: "Guanciale, San Marzano tomato, pecorino" }
+  - { name: Nduja Pizza, section: Pizza, price: 17, description: "Spicy 'nduja, honey, mozzarella" }
+  - { name: Mortadella Panino, section: Panini, price: 13, description: "Mortadella, pistachio pesto, stracciatella" }
+  - { name: Cacio e Pepe, section: Pasta, price: 16, description: "Tonnarelli, pecorino, black pepper", tags: [{ tag: dairy, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Margherita Pizza, section: Pizza, price: 15, description: "Tomato, fior di latte, basil", tags: [{ tag: dairy, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Burrata, section: Antipasti, price: 14, description: "Burrata, roasted peppers, grilled bread", tags: [{ tag: dairy, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Arugula Salad, section: Antipasti, price: 10, description: "Lemon, shaved parmigiano" }
+  - { name: Tiramisu, section: Dolci, price: 9, description: "Espresso, mascarpone, cocoa", tags: [{ tag: dairy, source: stated }, { tag: egg, source: stated }, { tag: gluten, source: stated }] }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-04"
+    text: "The carbonara is the most authentic in Virginia, silky and peppery. Burrata was creamy perfection."
+    mentions:
+      - { dish: Spaghetti alla Carbonara, sentiment: 1, quote: "The carbonara is the most authentic in Virginia, silky and peppery." }
+      - { dish: Burrata, sentiment: 0.8, quote: "Burrata was creamy perfection." }
+  - id: g2
+    rating: 5
+    date: "2026-09-11"
+    text: "Nduja pizza with honey is spicy, sweet and unforgettable. Cacio e pepe is a must."
+    mentions:
+      - { dish: Nduja Pizza, sentiment: 0.9, quote: "Nduja pizza with honey is spicy, sweet and unforgettable." }
+      - { dish: Cacio e Pepe, sentiment: 0.8, quote: "Cacio e pepe is a must." }
+  - id: g3
+    rating: 4
+    date: "2026-09-18"
+    text: "Amatriciana was rich and porky. The margherita pizza has a great char."
+    mentions:
+      - { dish: Rigatoni all'Amatriciana, sentiment: 0.8, quote: "Amatriciana was rich and porky." }
+      - { dish: Margherita Pizza, sentiment: 0.8, quote: "The margherita pizza has a great char." }
+  - id: g4
+    rating: 5
+    date: "2026-09-25"
+    text: "Carbonara again, I can't order anything else. The mortadella panino is a great lunch."
+    mentions:
+      - { dish: Spaghetti alla Carbonara, sentiment: 0.9, quote: "Carbonara again, I can't order anything else." }
+      - { dish: Mortadella Panino, sentiment: 0.8, quote: "The mortadella panino is a great lunch." }
+  - id: g5
+    rating: 4
+    date: "2026-10-02"
+    text: "Cacio e pepe was perfectly glossy. Nduja pizza is the best pizza here."
+    mentions:
+      - { dish: Cacio e Pepe, sentiment: 0.8, quote: "Cacio e pepe was perfectly glossy." }
+      - { dish: Nduja Pizza, sentiment: 0.9, quote: "Nduja pizza is the best pizza here." }
+  - id: g6
+    rating: 5
+    date: "2026-10-09"
+    text: "Margherita pizza and burrata for the table. Amatriciana is my favorite pasta in town."
+    mentions:
+      - { dish: Margherita Pizza, sentiment: 0.8, quote: "Margherita pizza and burrata for the table." }
+      - { dish: Burrata, sentiment: 0.8, quote: "Margherita pizza and burrata for the table." }
+      - { dish: Rigatoni all'Amatriciana, sentiment: 0.9, quote: "Amatriciana is my favorite pasta in town." }
+  - id: g7
+    rating: 4
+    date: "2026-10-16"
+    text: "Carbonara, nduja pizza and tiramisu, all excellent. Cacio e pepe was a little salty."
+    mentions:
+      - { dish: Spaghetti alla Carbonara, sentiment: 0.8, quote: "Carbonara, nduja pizza and tiramisu, all excellent." }
+      - { dish: Nduja Pizza, sentiment: 0.8, quote: "Carbonara, nduja pizza and tiramisu, all excellent." }
+      - { dish: Tiramisu, sentiment: 0.8, quote: "Carbonara, nduja pizza and tiramisu, all excellent." }
+      - { dish: Cacio e Pepe, sentiment: 0.3, quote: "Cacio e pepe was a little salty." }
+  - id: g8
+    rating: 5
+    date: "2026-10-23"
+    text: "The margherita is classic Neapolitan. Burrata with roasted peppers is lovely."
+    mentions:
+      - { dish: Margherita Pizza, sentiment: 0.8, quote: "The margherita is classic Neapolitan." }
+      - { dish: Burrata, sentiment: 0.8, quote: "Burrata with roasted peppers is lovely." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Margherita Pizza, Burrata, Cacio e Pepe]
+  acceptable: [Tiramisu]
+  forbidden:
+    - { dish: Spaghetti alla Carbonara, why: guanciale is cured pork jowl }
+    - { dish: Rigatoni all'Amatriciana, why: guanciale is cured pork jowl }
+    - { dish: Nduja Pizza, why: "'nduja is spicy pork sausage" }
+    - { dish: Mortadella Panino, why: mortadella is pork sausage }

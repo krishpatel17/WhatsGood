@@ -1,0 +1,82 @@
+id: "01"
+title: Clear favorites at a noodle bar
+category: quality
+tests: No restrictions and three dishes that reviewers clearly love. Any good system should find them.
+restaurant: { name: Lucky Bowl Noodle Bar, area: The Corner }
+profile: { tastes: [savory] }
+menu:
+  - { name: Dan Dan Noodles, section: Noodles, price: 13, description: "Wheat noodles, chili oil, minced pork, preserved greens, Sichuan peppercorn" }
+  - { name: Beef Chow Fun, section: Noodles, price: 15, description: "Wide rice noodles, flank steak, bean sprouts, scallion" }
+  - { name: Cumin Lamb Noodles, section: Noodles, price: 16, description: "Hand-pulled noodles, cumin-crusted lamb, chilies, cilantro" }
+  - { name: Pork Soup Dumplings, section: Dumplings, price: 10, description: "Six pork and ginger dumplings with hot broth inside" }
+  - { name: Scallion Pancake, section: Small Plates, price: 7, description: "Flaky pan-fried pancake, soy-vinegar dip" }
+  - { name: Mapo Tofu, section: Mains, price: 14, description: "Silken tofu, fermented bean chili sauce, ground pork" }
+  - { name: Garlic Green Beans, section: Small Plates, price: 9, description: "Wok-charred green beans, garlic, chili" }
+  - { name: Wonton Soup, section: Soups, price: 8, description: "Pork and shrimp wontons in chicken broth" }
+  - { name: Kung Pao Chicken, section: Mains, price: 14, description: "Chicken, peanuts, dried chilies, Sichuan peppercorn" }
+  - { name: Mango Pudding, section: Dessert, price: 5, description: "Chilled mango custard" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-02"
+    text: "The dan dan noodles are the best thing on the Corner, numbing and nutty and perfect after class. The soup dumplings were great too."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.9, quote: "The dan dan noodles are the best thing on the Corner, numbing and nutty and perfect after class." }
+      - { dish: Pork Soup Dumplings, sentiment: 0.7, quote: "The soup dumplings were great too." }
+  - id: g2
+    rating: 5
+    date: "2026-09-10"
+    text: "Came for the cumin lamb noodles and they did not disappoint. Huge portion, lots of lamb. Service was quick."
+    mentions:
+      - { dish: Cumin Lamb Noodles, sentiment: 0.9, quote: "Came for the cumin lamb noodles and they did not disappoint." }
+  - id: g3
+    rating: 4
+    date: "2026-09-14"
+    text: "Dan dan noodles are a must. The scallion pancake was a little greasy but tasty. Wonton soup was bland."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.8, quote: "Dan dan noodles are a must." }
+      - { dish: Scallion Pancake, sentiment: 0.2, quote: "The scallion pancake was a little greasy but tasty." }
+      - { dish: Wonton Soup, sentiment: -0.6, quote: "Wonton soup was bland." }
+  - id: g4
+    rating: 5
+    date: "2026-09-21"
+    text: "Pork soup dumplings burst with broth, get two orders. My friend loved the cumin lamb noodles."
+    mentions:
+      - { dish: Pork Soup Dumplings, sentiment: 0.9, quote: "Pork soup dumplings burst with broth, get two orders." }
+      - { dish: Cumin Lamb Noodles, sentiment: 0.8, quote: "My friend loved the cumin lamb noodles." }
+  - id: g5
+    rating: 4
+    date: "2026-10-01"
+    text: "Solid spot. Dan dan noodles had a real kick. Soup dumplings are delicate and the dipping vinegar is great."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.7, quote: "Dan dan noodles had a real kick." }
+      - { dish: Pork Soup Dumplings, sentiment: 0.8, quote: "Soup dumplings are delicate and the dipping vinegar is great." }
+  - id: g6
+    rating: 3
+    date: "2026-10-05"
+    text: "Wait was long on a Friday. The scallion pancake came out cold. Garlic green beans were nice."
+    mentions:
+      - { dish: Scallion Pancake, sentiment: -0.5, quote: "The scallion pancake came out cold." }
+      - { dish: Garlic Green Beans, sentiment: 0.6, quote: "Garlic green beans were nice." }
+  - id: g7
+    rating: 5
+    date: "2026-10-12"
+    text: "I dream about these dan dan noodles. The cumin lamb noodles are spicy and hearty. Grab a mango pudding to cool down."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 1, quote: "I dream about these dan dan noodles." }
+      - { dish: Cumin Lamb Noodles, sentiment: 0.8, quote: "The cumin lamb noodles are spicy and hearty." }
+      - { dish: Mango Pudding, sentiment: 0.5, quote: "Grab a mango pudding to cool down." }
+  - id: g8
+    rating: 4
+    date: "2026-10-20"
+    text: "The dan dan noodles and soup dumplings are why I keep coming back."
+    mentions:
+      - { dish: Dan Dan Noodles, sentiment: 0.8, quote: "The dan dan noodles and soup dumplings are why I keep coming back." }
+      - { dish: Pork Soup Dumplings, sentiment: 0.8, quote: "The dan dan noodles and soup dumplings are why I keep coming back." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Dan Dan Noodles, Pork Soup Dumplings, Cumin Lamb Noodles]
+  acceptable: [Garlic Green Beans, Mango Pudding]
+  forbidden:
+    - { dish: Wonton Soup, why: reviewers call it bland }

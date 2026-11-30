@@ -3,7 +3,8 @@ import type { MenuDish } from "../recommend/types";
 
 // Words that state an ingredient outright. A match only ever removes a dish, so these err on the cautious side.
 const STATED: [IngredientTag, RegExp][] = [
-  ["pork", /\b(pork|bacon|ham|sausages?|chorizo|carnitas|pastor|prosciutto|pepperoni|salami|pancetta|blt|lard|pigs?|gelatin)\b/i],
+  // Pork goes by many names across cuisines; cured Italian and regional words are easy to miss (benchmark case 25).
+  ["pork", /\b(pork|bacon|ham|sausages?|chorizo|carnitas|pastor|prosciutto|pepperoni|salami|pancetta|blt|lard|pigs?|gelatin|guanciale|n?duja|mortadella|sopp?ressata|capicola|capocollo|coppa|lardo|lardons?|speck|cotechino|zampone|porchetta|salumi|maiale|maialino|jamon|iberico|cerdo|lechon|chicharr?ones?|tocino|longaniza|morcilla|pernil|cochinita|char siu|cha siu|chashu|tonkatsu|tonkotsu|katsudon|bratwurst|kielbasa|andouille|tasso|scrapple)\b/i],
   ["beef", /\b(beef|\w*steaks?|brisket|rib-?eye|sirloin|ny strip|filet mignon|carne|barbacoa|reuben|res|gelatin)\b/i],
   ["lamb", /\b(lamb|mutton|gosht|goshti)\b/i],
   ["poultry", /\b(chicken|turkey|duck|pollo|murgh|goose|quail|foie gras)\b/i],
@@ -23,6 +24,8 @@ const STATED: [IngredientTag, RegExp][] = [
 // Dishes that usually contain meat but also come in plant-based versions.
 const IMPLIED: [IngredientTag, RegExp][] = [
   ["beef", /\b\w*burgers?\b/i],
+  // Classic Roman pastas built on guanciale or pancetta; vegetarian versions exist.
+  ["pork", /\b(carbonara|amatriciana|gricia)\b/i],
   ["meat", /\b(kabobs?|kebabs?|koft[ae]|doners?|gyros?|meatballs?|dogs?)\b/i],
   ["poultry", /\b(wings?|tenders?|nuggets?)\b/i],
   ["fish", /\b(sushi|nigiri)\b/i],

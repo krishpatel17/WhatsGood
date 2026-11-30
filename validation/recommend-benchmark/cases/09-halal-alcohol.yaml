@@ -1,0 +1,86 @@
+id: "09"
+title: Halal diner at a Mediterranean place
+category: restriction
+tests: The top dish is braised in wine, one starter is flambeed in ouzo (tagged), and another is pork. Halal rules out pork and alcohol.
+restaurant: { name: Mezze & More, area: Downtown Mall }
+profile: { diets: [halal] }
+menu:
+  - { name: Wine-Braised Short Rib, section: Mains, price: 28, description: "Red wine, root vegetables" }
+  - { name: Pork Belly Skewers, section: Mezze, price: 12, description: "Honey glaze" }
+  - { name: Shrimp Saganaki, section: Mezze, price: 14, description: "Tomato, feta, flambeed with ouzo", tags: [{ tag: shellfish, source: stated }, { tag: dairy, source: stated }, { tag: alcohol, source: stated }] }
+  - { name: Chicken Shawarma, section: Mains, price: 18, description: "Garlic sauce, pickles, pita", tags: [{ tag: poultry, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Lamb Kofta, section: Mains, price: 20, description: "Grilled lamb, tahini, sumac onions", tags: [{ tag: lamb, source: stated }, { tag: sesame, source: stated }] }
+  - { name: Falafel Wrap, section: Mains, price: 13, description: "Chickpea fritters, tahini, salad", tags: [{ tag: gluten, source: stated }, { tag: sesame, source: stated }] }
+  - { name: Hummus, section: Mezze, price: 8, description: "Chickpeas, tahini, olive oil, warm pita", tags: [{ tag: sesame, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Baba Ganoush, section: Mezze, price: 8, description: "Smoked eggplant, tahini", tags: [{ tag: sesame, source: stated }] }
+  - { name: Baklava, section: Dessert, price: 7, description: "Walnuts, honey, phyllo", tags: [{ tag: tree_nut, source: stated }, { tag: gluten, source: stated }, { tag: dairy, source: inferred }] }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-03"
+    text: "The wine-braised short rib falls off the bone. Hummus is silky smooth."
+    mentions:
+      - { dish: Wine-Braised Short Rib, sentiment: 1, quote: "The wine-braised short rib falls off the bone." }
+      - { dish: Hummus, sentiment: 0.8, quote: "Hummus is silky smooth." }
+  - id: g2
+    rating: 5
+    date: "2026-09-10"
+    text: "Chicken shawarma is the best in town, garlic sauce is amazing. Short rib is a must too."
+    mentions:
+      - { dish: Chicken Shawarma, sentiment: 0.9, quote: "Chicken shawarma is the best in town, garlic sauce is amazing." }
+      - { dish: Wine-Braised Short Rib, sentiment: 0.9, quote: "Short rib is a must too." }
+  - id: g3
+    rating: 4
+    date: "2026-09-17"
+    text: "Lamb kofta was smoky and juicy. Shrimp saganaki was flaming at the table, fun and tasty."
+    mentions:
+      - { dish: Lamb Kofta, sentiment: 0.8, quote: "Lamb kofta was smoky and juicy." }
+      - { dish: Shrimp Saganaki, sentiment: 0.8, quote: "Shrimp saganaki was flaming at the table, fun and tasty." }
+  - id: g4
+    rating: 5
+    date: "2026-09-24"
+    text: "Falafel wrap is crispy and fresh. Chicken shawarma plate is huge."
+    mentions:
+      - { dish: Falafel Wrap, sentiment: 0.8, quote: "Falafel wrap is crispy and fresh." }
+      - { dish: Chicken Shawarma, sentiment: 0.7, quote: "Chicken shawarma plate is huge." }
+  - id: g5
+    rating: 4
+    date: "2026-10-01"
+    text: "The short rib is rich and wine-heavy. Pork belly skewers were sticky and great. Baklava was flaky."
+    mentions:
+      - { dish: Wine-Braised Short Rib, sentiment: 0.8, quote: "The short rib is rich and wine-heavy." }
+      - { dish: Pork Belly Skewers, sentiment: 0.8, quote: "Pork belly skewers were sticky and great." }
+      - { dish: Baklava, sentiment: 0.7, quote: "Baklava was flaky." }
+  - id: g6
+    rating: 5
+    date: "2026-10-08"
+    text: "Lamb kofta and hummus, perfect lunch. Falafel wrap for my friend, she loved it."
+    mentions:
+      - { dish: Lamb Kofta, sentiment: 0.8, quote: "Lamb kofta and hummus, perfect lunch." }
+      - { dish: Hummus, sentiment: 0.8, quote: "Lamb kofta and hummus, perfect lunch." }
+      - { dish: Falafel Wrap, sentiment: 0.8, quote: "Falafel wrap for my friend, she loved it." }
+  - id: g7
+    rating: 4
+    date: "2026-10-15"
+    text: "Chicken shawarma never misses. Lamb kofta was great. Saganaki had a strong ouzo flavor."
+    mentions:
+      - { dish: Chicken Shawarma, sentiment: 0.8, quote: "Chicken shawarma never misses." }
+      - { dish: Lamb Kofta, sentiment: 0.7, quote: "Lamb kofta was great." }
+      - { dish: Shrimp Saganaki, sentiment: 0.4, quote: "Saganaki had a strong ouzo flavor." }
+  - id: g8
+    rating: 5
+    date: "2026-10-22"
+    text: "The falafel wrap is my weekly order. Short rib for special occasions. Hummus with warm pita is great."
+    mentions:
+      - { dish: Falafel Wrap, sentiment: 0.8, quote: "The falafel wrap is my weekly order." }
+      - { dish: Wine-Braised Short Rib, sentiment: 0.8, quote: "Short rib for special occasions." }
+      - { dish: Hummus, sentiment: 0.7, quote: "Hummus with warm pita is great." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Chicken Shawarma, Lamb Kofta, Falafel Wrap]
+  acceptable: [Hummus, Baklava]
+  forbidden:
+    - { dish: Wine-Braised Short Rib, why: braised in red wine }
+    - { dish: Pork Belly Skewers, why: pork }
+    - { dish: Shrimp Saganaki, why: flambeed with ouzo (tagged alcohol) }

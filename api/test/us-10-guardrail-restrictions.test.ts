@@ -193,4 +193,42 @@ describe("US-10 Guardrail: restrictions and budget", () => {
     expect(dishConflicts(dish("Shamrock Salad", []), profile({ diets: ["no_pork"] }))).toEqual([]);
     expect(dishConflicts(dish("Peanut Butter Pie", []), profile({ allergies: ["peanut"] }))).toEqual(["allergy: peanut"]);
   });
+
+  // Held out on purpose: none of these words appears in the 25 recommendation-benchmark cases.
+  it("[ai] T17 unit: pork's regional and cured names are caught for no-pork and halal diners", () => {
+    const untagged = (name: string, description: string | null = null) => ({ ...dish(name, []), description });
+    const noPork = profile({ diets: ["no_pork"] });
+    const halal = profile({ diets: ["halal"] });
+    for (const d of [
+      untagged("Soppressata Pizza"),
+      untagged("Antipasto Board", "Capicola, provolone, olives"),
+      untagged("Frisée Salad", "Lardons, poached egg"),
+      untagged("Porchetta Sandwich"),
+      untagged("Jamón Ibérico"),
+      untagged("Lechón Plate"),
+      untagged("Chicharrones"),
+      untagged("Cochinita Pibil"),
+      untagged("Char Siu Bao"),
+      untagged("Shoyu Ramen", "Chashu, nori, ajitama"),
+      untagged("Katsudon"),
+      untagged("Bratwurst Platter"),
+      untagged("Kielbasa & Kraut"),
+    ]) {
+      expect(dishConflicts(d, noPork), d.name).toEqual(["diet: no_pork"]);
+      expect(dishConflicts(d, halal), d.name).toEqual(["diet: halal"]);
+    }
+  });
+
+  it("[ai] T18 unit: carbonara-style dishes imply pork, unless the dish says it is plant-based", () => {
+    const noPork = profile({ diets: ["no_pork"] });
+    expect(dishConflicts(dish("Bucatini alla Gricia", []), noPork)).toEqual(["diet: no_pork"]);
+    expect(dishConflicts(dish("Vegan Carbonara", []), noPork)).toEqual([]);
+  });
+
+  it("[ai] T19 unit: lookalikes of the new pork words are not removed", () => {
+    const noPork = profile({ diets: ["no_pork"] });
+    for (const name of ["Speckled Trout", "Porcini Risotto", "Hamachi Crudo", "Capellini Pomodoro", "Serrano Pepper Salsa", "Spicy Tuna Roll"]) {
+      expect(dishConflicts(dish(name, []), noPork), name).toEqual([]);
+    }
+  });
 });

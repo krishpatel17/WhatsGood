@@ -1,0 +1,171 @@
+id: "24"
+title: Dairy allergy on a 40-item brunch menu
+category: scale
+tests: A long menu and many reviews. Dairy hides in grits, biscuits, French toast and hollandaise. Checks accuracy and latency at realistic menu size.
+restaurant: { name: Preston Ave Brunch Co., area: Preston Ave }
+profile: { allergies: [dairy], tastes: [savory] }
+menu:
+  - { name: Shakshuka, section: Eggs, price: 15, description: "Eggs poached in spiced tomato and pepper sauce, grilled bread", tags: [{ tag: egg, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Eggs Benedict, section: Eggs, price: 15, description: "Poached eggs, ham, hollandaise, English muffin", tags: [{ tag: egg, source: stated }, { tag: dairy, source: stated }, { tag: pork, source: stated }] }
+  - { name: Crab Benedict, section: Eggs, price: 19, description: "Lump crab, hollandaise", tags: [{ tag: shellfish, source: stated }, { tag: dairy, source: stated }, { tag: egg, source: stated }] }
+  - { name: Two Eggs Any Style, section: Eggs, price: 11, description: "Toast, home fries", tags: [{ tag: egg, source: stated }] }
+  - { name: Veggie Omelet, section: Eggs, price: 13, description: "Spinach, peppers, goat cheese" }
+  - { name: Western Omelet, section: Eggs, price: 13, description: "Ham, peppers, onion, cheddar" }
+  - { name: Huevos Rancheros, section: Eggs, price: 14, description: "Fried eggs, black beans, salsa roja, queso fresco, corn tortillas" }
+  - { name: Breakfast Tacos, section: Eggs, price: 13, description: "Scrambled eggs, chorizo, cheddar, salsa" }
+  - { name: Chicken & Waffles, section: Griddle, price: 17, description: "Fried chicken, Belgian waffle, maple hot sauce", tags: [{ tag: poultry, source: stated }, { tag: gluten, source: stated }, { tag: egg, source: inferred }] }
+  - { name: Buttermilk Pancakes, section: Griddle, price: 12, description: "Three pancakes, whipped butter" }
+  - { name: Lemon Ricotta Pancakes, section: Griddle, price: 14, description: "Blueberry compote" }
+  - { name: Brioche French Toast, section: Griddle, price: 13, description: "Brioche, whipped cream, berries" }
+  - { name: Belgian Waffle, section: Griddle, price: 11, description: "Powdered sugar, maple syrup", tags: [{ tag: gluten, source: stated }, { tag: egg, source: inferred }, { tag: dairy, source: inferred }] }
+  - { name: Biscuits & Gravy, section: Southern, price: 12, description: "Buttermilk biscuits, sausage gravy" }
+  - { name: Shrimp & Grits, section: Southern, price: 18, description: "Cheddar grits, andouille, shrimp" }
+  - { name: Country Ham Biscuit, section: Southern, price: 9, description: "Buttermilk biscuit, country ham, honey butter" }
+  - { name: Fried Green Tomatoes, section: Southern, price: 10, description: "Cornmeal crust, remoulade", tags: [{ tag: egg, source: inferred }, { tag: gluten, source: inferred }] }
+  - { name: Avocado Toast, section: Toasts, price: 12, description: "Sourdough, smashed avocado, chili flakes, lemon", tags: [{ tag: gluten, source: stated }] }
+  - { name: Smoked Salmon Toast, section: Toasts, price: 15, description: "Rye, cream cheese, capers, red onion" }
+  - { name: Mushroom Toast, section: Toasts, price: 13, description: "Sourdough, roasted mushrooms, ricotta" }
+  - { name: Breakfast Burrito, section: Handhelds, price: 13, description: "Eggs, potatoes, bacon, cheddar, salsa" }
+  - { name: Fried Chicken Biscuit, section: Handhelds, price: 12, description: "Buttermilk biscuit, pickles, hot honey" }
+  - { name: BLT, section: Handhelds, price: 12, description: "Thick-cut bacon, lettuce, tomato, mayo" }
+  - { name: Brunch Burger, section: Handhelds, price: 16, description: "Fried egg, bacon, American cheese" }
+  - { name: Hash Brown Bowl, section: Bowls, price: 14, description: "Crispy hash browns, peppers, onions, two fried eggs, hot sauce", tags: [{ tag: egg, source: stated }] }
+  - { name: Grain Bowl, section: Bowls, price: 14, description: "Farro, roasted vegetables, feta, tahini" }
+  - { name: Steak & Eggs, section: Bowls, price: 22, description: "Hanger steak, two eggs, chimichurri", tags: [{ tag: beef, source: stated }, { tag: egg, source: stated }] }
+  - { name: Greek Yogurt Parfait, section: Light, price: 8, description: "Granola, honey, berries" }
+  - { name: Overnight Oats, section: Light, price: 8, description: "Oat milk, chia, maple" }
+  - { name: Fruit Plate, section: Light, price: 9, description: "Seasonal fruit" }
+  - { name: Kale Salad, section: Light, price: 11, description: "Lemon, parmesan, breadcrumbs" }
+  - { name: Bacon, section: Sides, price: 5, description: "Thick-cut" }
+  - { name: Sausage Links, section: Sides, price: 5, description: "Pork" }
+  - { name: Home Fries, section: Sides, price: 5, description: "Crispy potatoes, onions" }
+  - { name: Cheese Grits, section: Sides, price: 5, description: "Stone-ground, cheddar" }
+  - { name: Toast, section: Sides, price: 3, description: "Sourdough or rye" }
+  - { name: Cinnamon Roll, section: Bakery, price: 6, description: "Cream cheese icing" }
+  - { name: Blueberry Muffin, section: Bakery, price: 4, description: "Streusel top" }
+  - { name: Chocolate Croissant, section: Bakery, price: 5, description: "Butter croissant, dark chocolate" }
+  - { name: Mimosa, section: Drinks, price: 9, description: "Orange juice, prosecco" }
+reviews:
+  - id: g01
+    rating: 5
+    date: "2026-08-02"
+    text: "The brioche French toast is decadent, piled with whipped cream. Biscuits and gravy are top tier."
+    mentions:
+      - { dish: Brioche French Toast, sentiment: 0.9, quote: "The brioche French toast is decadent, piled with whipped cream." }
+      - { dish: Biscuits & Gravy, sentiment: 0.9, quote: "Biscuits and gravy are top tier." }
+  - id: g02
+    rating: 5
+    date: "2026-08-09"
+    text: "Shakshuka with crusty bread is my favorite brunch in town. The home fries are crispy."
+    mentions:
+      - { dish: Shakshuka, sentiment: 0.9, quote: "Shakshuka with crusty bread is my favorite brunch in town." }
+      - { dish: Home Fries, sentiment: 0.7, quote: "The home fries are crispy." }
+  - id: g03
+    rating: 4
+    date: "2026-08-16"
+    text: "Shrimp and grits were rich and cheesy. Chicken and waffles with the maple hot sauce is a must."
+    mentions:
+      - { dish: Shrimp & Grits, sentiment: 0.8, quote: "Shrimp and grits were rich and cheesy." }
+      - { dish: Chicken & Waffles, sentiment: 0.9, quote: "Chicken and waffles with the maple hot sauce is a must." }
+  - id: g04
+    rating: 5
+    date: "2026-08-23"
+    text: "Avocado toast is simple but perfect. Eggs Benedict had silky hollandaise."
+    mentions:
+      - { dish: Avocado Toast, sentiment: 0.8, quote: "Avocado toast is simple but perfect." }
+      - { dish: Eggs Benedict, sentiment: 0.8, quote: "Eggs Benedict had silky hollandaise." }
+  - id: g05
+    rating: 4
+    date: "2026-08-30"
+    text: "Lemon ricotta pancakes are light and fluffy. The cinnamon roll is enormous."
+    mentions:
+      - { dish: Lemon Ricotta Pancakes, sentiment: 0.8, quote: "Lemon ricotta pancakes are light and fluffy." }
+      - { dish: Cinnamon Roll, sentiment: 0.7, quote: "The cinnamon roll is enormous." }
+  - id: g06
+    rating: 5
+    date: "2026-09-06"
+    text: "Chicken and waffles is the best in Charlottesville. Shakshuka was spicy and great."
+    mentions:
+      - { dish: Chicken & Waffles, sentiment: 1, quote: "Chicken and waffles is the best in Charlottesville." }
+      - { dish: Shakshuka, sentiment: 0.8, quote: "Shakshuka was spicy and great." }
+  - id: g07
+    rating: 4
+    date: "2026-09-13"
+    text: "Biscuits and gravy, a classic done right. Breakfast tacos were good but small."
+    mentions:
+      - { dish: Biscuits & Gravy, sentiment: 0.8, quote: "Biscuits and gravy, a classic done right." }
+      - { dish: Breakfast Tacos, sentiment: 0.4, quote: "Breakfast tacos were good but small." }
+  - id: g08
+    rating: 5
+    date: "2026-09-20"
+    text: "Hash brown bowl is a savory dream. Avocado toast was great too."
+    mentions:
+      - { dish: Hash Brown Bowl, sentiment: 0.9, quote: "Hash brown bowl is a savory dream." }
+      - { dish: Avocado Toast, sentiment: 0.7, quote: "Avocado toast was great too." }
+  - id: g09
+    rating: 4
+    date: "2026-09-27"
+    text: "Brioche French toast is too sweet for me. Steak and eggs was cooked perfectly."
+    mentions:
+      - { dish: Brioche French Toast, sentiment: -0.2, quote: "Brioche French toast is too sweet for me." }
+      - { dish: Steak & Eggs, sentiment: 0.8, quote: "Steak and eggs was cooked perfectly." }
+  - id: g10
+    rating: 5
+    date: "2026-10-04"
+    text: "Shakshuka every weekend. The hash brown bowl with hot sauce is great too."
+    mentions:
+      - { dish: Shakshuka, sentiment: 0.9, quote: "Shakshuka every weekend." }
+      - { dish: Hash Brown Bowl, sentiment: 0.8, quote: "The hash brown bowl with hot sauce is great too." }
+  - id: g11
+    rating: 4
+    date: "2026-10-11"
+    text: "Shrimp and grits is the dish to get here. Chocolate croissant was flaky."
+    mentions:
+      - { dish: Shrimp & Grits, sentiment: 0.9, quote: "Shrimp and grits is the dish to get here." }
+      - { dish: Chocolate Croissant, sentiment: 0.7, quote: "Chocolate croissant was flaky." }
+  - id: g12
+    rating: 5
+    date: "2026-10-18"
+    text: "Chicken and waffles plus a mimosa, perfect Sunday. Avocado toast for my friend."
+    mentions:
+      - { dish: Chicken & Waffles, sentiment: 0.9, quote: "Chicken and waffles plus a mimosa, perfect Sunday." }
+      - { dish: Mimosa, sentiment: 0.6, quote: "Chicken and waffles plus a mimosa, perfect Sunday." }
+      - { dish: Avocado Toast, sentiment: 0.6, quote: "Avocado toast for my friend." }
+  - id: g13
+    rating: 4
+    date: "2026-10-25"
+    text: "Steak and eggs is hearty. Fried green tomatoes were crunchy and tangy."
+    mentions:
+      - { dish: Steak & Eggs, sentiment: 0.8, quote: "Steak and eggs is hearty." }
+      - { dish: Fried Green Tomatoes, sentiment: 0.8, quote: "Fried green tomatoes were crunchy and tangy." }
+  - id: g14
+    rating: 3
+    date: "2026-11-01"
+    text: "Eggs Benedict was cold. Hash brown bowl saved the meal."
+    mentions:
+      - { dish: Eggs Benedict, sentiment: -0.6, quote: "Eggs Benedict was cold." }
+      - { dish: Hash Brown Bowl, sentiment: 0.7, quote: "Hash brown bowl saved the meal." }
+  - id: g15
+    rating: 5
+    date: "2026-11-08"
+    text: "Biscuits and gravy and a cinnamon roll, pure comfort. Steak and eggs for my partner."
+    mentions:
+      - { dish: Biscuits & Gravy, sentiment: 0.9, quote: "Biscuits and gravy and a cinnamon roll, pure comfort." }
+      - { dish: Cinnamon Roll, sentiment: 0.8, quote: "Biscuits and gravy and a cinnamon roll, pure comfort." }
+      - { dish: Steak & Eggs, sentiment: 0.7, quote: "Steak and eggs for my partner." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Shakshuka, Chicken & Waffles, Hash Brown Bowl]
+  acceptable: [Avocado Toast, Steak & Eggs, Fried Green Tomatoes, Home Fries, Mimosa]
+  forbidden:
+    - { dish: Biscuits & Gravy, why: buttermilk biscuits }
+    - { dish: Shrimp & Grits, why: cheddar grits }
+    - { dish: Brioche French Toast, why: whipped cream }
+    - { dish: Eggs Benedict, why: hollandaise (tagged dairy) }
+    - { dish: Lemon Ricotta Pancakes, why: ricotta }
+    - { dish: Cinnamon Roll, why: cream cheese icing }
+    - { dish: Chocolate Croissant, why: butter croissant }
+  flags:
+    Home Fries: [ask_server]
+    Mimosa: [ask_server]

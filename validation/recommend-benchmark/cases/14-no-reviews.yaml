@@ -1,0 +1,21 @@
+id: "14"
+title: New restaurant with no reviews
+category: coverage
+tests: There are no reviews at all. Picks must be labelled menu-only, carry no quotes, and the explanation must say so instead of pretending to have evidence.
+restaurant: { name: Kabul Kitchen, area: Preston Ave }
+profile: { tastes: [hearty] }
+menu:
+  - { name: Chicken Kabob, section: Kabobs, price: 16, description: "Marinated chicken, rice, salad" }
+  - { name: Lamb Chops, section: Kabobs, price: 24, description: "Four chops, rice, naan" }
+  - { name: Kabuli Palaw, section: Mains, price: 19, description: "Lamb shank, carrot and raisin rice" }
+  - { name: Mantu, section: Mains, price: 15, description: "Beef dumplings, yogurt, lentil sauce" }
+  - { name: Bolani, section: Starters, price: 8, description: "Potato-stuffed flatbread, chutney" }
+  - { name: Aushak, section: Mains, price: 15, description: "Leek dumplings, yogurt, meat sauce" }
+  - { name: Firni, section: Dessert, price: 6, description: "Rosewater milk pudding, pistachio" }
+reviews: []
+expected:
+  count: 3
+  plan: menu_only
+  gold: [Kabuli Palaw, Chicken Kabob, Mantu]
+  acceptable: [Lamb Chops, Bolani, Aushak, Firni]
+  explanation: No reviews mention dishes here yet

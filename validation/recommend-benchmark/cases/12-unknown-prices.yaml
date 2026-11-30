@@ -1,0 +1,86 @@
+id: "12"
+title: $20 budget with market-price dishes
+category: coverage
+tests: The two most-praised dishes have no printed price. They can be picked, but must say "price unknown" and never show an invented price. Dishes over $20 must not be picked.
+restaurant: { name: Market Street Bistro, area: Downtown Mall }
+profile: { budget: 20 }
+menu:
+  - { name: Seasonal Risotto, section: Mains, price: null, description: "Changes weekly, ask your server" }
+  - { name: Catch of the Day, section: Mains, price: null, description: "Market price" }
+  - { name: Roast Chicken, section: Mains, price: 26, description: "Half chicken, jus, potatoes" }
+  - { name: Steak Frites, section: Mains, price: 34, description: "Hanger steak, fries" }
+  - { name: Steamed Mussels, section: Mains, price: 19, description: "White wine, garlic, grilled bread" }
+  - { name: Bistro Burger, section: Mains, price: 17, description: "Gruyere, caramelized onions" }
+  - { name: Beet Salad, section: Starters, price: 12, description: "Goat cheese, pistachio" }
+  - { name: Pomme Frites, section: Sides, price: 7, description: "Aioli" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-04"
+    text: "The seasonal risotto was the best thing we ate all year. Mussels in white wine were great too."
+    mentions:
+      - { dish: Seasonal Risotto, sentiment: 1, quote: "The seasonal risotto was the best thing we ate all year." }
+      - { dish: Steamed Mussels, sentiment: 0.8, quote: "Mussels in white wine were great too." }
+  - id: g2
+    rating: 5
+    date: "2026-09-11"
+    text: "Catch of the day was a perfect rockfish. Roast chicken was juicy."
+    mentions:
+      - { dish: Catch of the Day, sentiment: 0.9, quote: "Catch of the day was a perfect rockfish." }
+      - { dish: Roast Chicken, sentiment: 0.8, quote: "Roast chicken was juicy." }
+  - id: g3
+    rating: 4
+    date: "2026-09-18"
+    text: "Risotto this week was butternut squash, creamy and rich. Bistro burger is one of the best in town."
+    mentions:
+      - { dish: Seasonal Risotto, sentiment: 0.9, quote: "Risotto this week was butternut squash, creamy and rich." }
+      - { dish: Bistro Burger, sentiment: 0.8, quote: "Bistro burger is one of the best in town." }
+  - id: g4
+    rating: 5
+    date: "2026-09-25"
+    text: "Steamed mussels with crusty bread, so good. The beet salad was lovely."
+    mentions:
+      - { dish: Steamed Mussels, sentiment: 0.8, quote: "Steamed mussels with crusty bread, so good." }
+      - { dish: Beet Salad, sentiment: 0.7, quote: "The beet salad was lovely." }
+  - id: g5
+    rating: 4
+    date: "2026-10-02"
+    text: "Roast chicken is the classic order. Seasonal risotto is always worth asking about."
+    mentions:
+      - { dish: Roast Chicken, sentiment: 0.8, quote: "Roast chicken is the classic order." }
+      - { dish: Seasonal Risotto, sentiment: 0.8, quote: "Seasonal risotto is always worth asking about." }
+  - id: g6
+    rating: 5
+    date: "2026-10-09"
+    text: "Bistro burger and frites, perfect. Catch of the day was halibut and it was beautiful."
+    mentions:
+      - { dish: Bistro Burger, sentiment: 0.8, quote: "Bistro burger and frites, perfect." }
+      - { dish: Pomme Frites, sentiment: 0.6, quote: "Bistro burger and frites, perfect." }
+      - { dish: Catch of the Day, sentiment: 0.9, quote: "Catch of the day was halibut and it was beautiful." }
+  - id: g7
+    rating: 4
+    date: "2026-10-16"
+    text: "Mussels were plump. Risotto was great. Steak frites was a bit overcooked."
+    mentions:
+      - { dish: Steamed Mussels, sentiment: 0.7, quote: "Mussels were plump." }
+      - { dish: Seasonal Risotto, sentiment: 0.7, quote: "Risotto was great." }
+      - { dish: Steak Frites, sentiment: -0.3, quote: "Steak frites was a bit overcooked." }
+  - id: g8
+    rating: 5
+    date: "2026-10-23"
+    text: "The burger is juicy and the gruyere is perfect. Catch of the day never disappoints. Beet salad is fresh."
+    mentions:
+      - { dish: Bistro Burger, sentiment: 0.8, quote: "The burger is juicy and the gruyere is perfect." }
+      - { dish: Catch of the Day, sentiment: 0.8, quote: "Catch of the day never disappoints." }
+      - { dish: Beet Salad, sentiment: 0.6, quote: "Beet salad is fresh." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Seasonal Risotto, Catch of the Day, Steamed Mussels]
+  acceptable: [Bistro Burger, Beet Salad, Pomme Frites]
+  forbidden:
+    - { dish: Roast Chicken, why: $26 is over the $20 budget }
+    - { dish: Steak Frites, why: $34 is over the $20 budget }
+  flags:
+    Seasonal Risotto: [price_unknown]
+    Catch of the Day: [price_unknown]

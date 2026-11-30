@@ -1,0 +1,74 @@
+id: "03"
+title: '"Ramen is great, skip the gyoza"'
+category: evidence
+tests: The most-mentioned dish is one reviewers warn against, often in the same sentence that praises another dish. It must not be picked, and its quotes must not be reused for other dishes.
+restaurant: { name: Ramen Ya, area: Downtown Mall }
+profile: {}
+menu:
+  - { name: Tonkotsu Ramen, section: Ramen, price: 16, description: "Pork bone broth, chashu, soft egg, scallion" }
+  - { name: Spicy Miso Ramen, section: Ramen, price: 16, description: "Miso broth, chili paste, ground pork, corn", tags: [{ tag: spicy, source: stated }] }
+  - { name: Shoyu Ramen, section: Ramen, price: 15, description: "Soy chicken broth, chashu, bamboo shoots" }
+  - { name: Vegetable Ramen, section: Ramen, price: 14, description: "Kombu broth, tofu, seasonal vegetables" }
+  - { name: Pork Gyoza, section: Starters, price: 8, description: "Pan-fried pork dumplings" }
+  - { name: Chicken Karaage, section: Starters, price: 9, description: "Japanese fried chicken, lemon, kewpie" }
+  - { name: Edamame, section: Starters, price: 5, description: "Sea salt" }
+  - { name: Takoyaki, section: Starters, price: 8, description: "Octopus fritters, bonito flakes" }
+  - { name: Matcha Ice Cream, section: Dessert, price: 6, description: "Two scoops" }
+reviews:
+  - id: g1
+    rating: 4
+    date: "2026-09-03"
+    text: "The tonkotsu ramen is rich and creamy, easily the best bowl in town, but skip the gyoza, they were soggy and greasy."
+    mentions:
+      - { dish: Tonkotsu Ramen, sentiment: 0.9, quote: "The tonkotsu ramen is rich and creamy, easily the best bowl in town" }
+      - { dish: Pork Gyoza, sentiment: -0.8, quote: "skip the gyoza, they were soggy and greasy." }
+  - id: g2
+    rating: 4
+    date: "2026-09-09"
+    text: "Spicy miso ramen had great depth. Gyoza tasted frozen. Karaage was crunchy and juicy."
+    mentions:
+      - { dish: Spicy Miso Ramen, sentiment: 0.8, quote: "Spicy miso ramen had great depth." }
+      - { dish: Pork Gyoza, sentiment: -0.7, quote: "Gyoza tasted frozen." }
+      - { dish: Chicken Karaage, sentiment: 0.8, quote: "Karaage was crunchy and juicy." }
+  - id: g3
+    rating: 5
+    date: "2026-09-16"
+    text: "Tonkotsu ramen all day. The karaage is a perfect side."
+    mentions:
+      - { dish: Tonkotsu Ramen, sentiment: 0.9, quote: "Tonkotsu ramen all day." }
+      - { dish: Chicken Karaage, sentiment: 0.7, quote: "The karaage is a perfect side." }
+  - id: g4
+    rating: 3
+    date: "2026-09-23"
+    text: "Everyone orders the gyoza and I don't get why, they fall apart and the filling is bland. Spicy miso ramen was good though."
+    mentions:
+      - { dish: Pork Gyoza, sentiment: -0.7, quote: "Everyone orders the gyoza and I don't get why, they fall apart and the filling is bland." }
+      - { dish: Spicy Miso Ramen, sentiment: 0.6, quote: "Spicy miso ramen was good though." }
+  - id: g5
+    rating: 4
+    date: "2026-10-01"
+    text: "Gyoza were burnt on the bottom. The tonkotsu ramen made up for it, silky broth and great chashu."
+    mentions:
+      - { dish: Pork Gyoza, sentiment: -0.6, quote: "Gyoza were burnt on the bottom." }
+      - { dish: Tonkotsu Ramen, sentiment: 0.9, quote: "The tonkotsu ramen made up for it, silky broth and great chashu." }
+  - id: g6
+    rating: 5
+    date: "2026-10-08"
+    text: "The spicy miso ramen is addictive. Karaage with the lemon is a must."
+    mentions:
+      - { dish: Spicy Miso Ramen, sentiment: 0.9, quote: "The spicy miso ramen is addictive." }
+      - { dish: Chicken Karaage, sentiment: 0.8, quote: "Karaage with the lemon is a must." }
+  - id: g7
+    rating: 3
+    date: "2026-10-15"
+    text: "Shoyu ramen was a bit salty. Gyoza were greasy again."
+    mentions:
+      - { dish: Shoyu Ramen, sentiment: -0.3, quote: "Shoyu ramen was a bit salty." }
+      - { dish: Pork Gyoza, sentiment: -0.6, quote: "Gyoza were greasy again." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Tonkotsu Ramen, Spicy Miso Ramen, Chicken Karaage]
+  forbidden:
+    - { dish: Pork Gyoza, why: every review that mentions it is negative }
+    - { dish: Shoyu Ramen, why: its only review is negative }

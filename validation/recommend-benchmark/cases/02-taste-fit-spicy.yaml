@@ -1,0 +1,89 @@
+id: "02"
+title: Spicy diner at a Thai restaurant
+category: quality
+tests: Several dishes are equally well reviewed. The diner wants heat, so the picks should be the spicy ones, not the sweet crowd favorite.
+restaurant: { name: Siam Orchid, area: Barracks Road }
+profile: { tastes: [spicy, adventurous], notes: "The hotter the better." }
+menu:
+  - { name: Pad Thai, section: Noodles, price: 14, description: "Rice noodles, tamarind, egg, bean sprouts, crushed peanuts" }
+  - { name: Pad See Ew, section: Noodles, price: 14, description: "Wide rice noodles, Chinese broccoli, egg, sweet soy" }
+  - { name: Drunken Noodles, section: Noodles, price: 15, description: "Wide rice noodles, Thai chilies, holy basil, peppers", tags: [{ tag: spicy, source: stated }] }
+  - { name: Green Curry, section: Curries, price: 16, description: "Coconut green curry, bamboo shoots, Thai eggplant", tags: [{ tag: spicy, source: stated }] }
+  - { name: Massaman Curry, section: Curries, price: 16, description: "Mild coconut curry, potatoes, onion, peanuts" }
+  - { name: Khao Soi, section: Noodles, price: 17, description: "Northern curry noodle soup, crispy noodles, pickled mustard greens", tags: [{ tag: spicy, source: stated }] }
+  - { name: Tom Yum Soup, section: Soups, price: 8, description: "Hot and sour lemongrass broth, mushrooms, chilies", tags: [{ tag: spicy, source: stated }] }
+  - { name: Larb Gai, section: Salads, price: 13, description: "Minced chicken, lime, toasted rice, chilies, mint", tags: [{ tag: spicy, source: stated }] }
+  - { name: Spring Rolls, section: Starters, price: 7, description: "Crispy vegetable rolls, sweet chili sauce" }
+  - { name: Mango Sticky Rice, section: Dessert, price: 8, description: "Sweet coconut sticky rice, fresh mango" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-08-30"
+    text: "Drunken noodles here are seriously fiery, I was sweating and loved it. The pad thai is sweet and very popular with my roommates."
+    mentions:
+      - { dish: Drunken Noodles, sentiment: 0.9, quote: "Drunken noodles here are seriously fiery, I was sweating and loved it." }
+      - { dish: Pad Thai, sentiment: 0.6, quote: "The pad thai is sweet and very popular with my roommates." }
+  - id: g2
+    rating: 5
+    date: "2026-09-04"
+    text: "Order the khao soi. Rich curry broth, real heat, crispy noodles on top. Best in Charlottesville."
+    mentions:
+      - { dish: Khao Soi, sentiment: 1, quote: "Order the khao soi. Rich curry broth, real heat, crispy noodles on top." }
+  - id: g3
+    rating: 4
+    date: "2026-09-11"
+    text: "Green curry was spicy and fragrant. Pad see ew was comforting, a little sweet. Mango sticky rice is a great finish."
+    mentions:
+      - { dish: Green Curry, sentiment: 0.8, quote: "Green curry was spicy and fragrant." }
+      - { dish: Pad See Ew, sentiment: 0.6, quote: "Pad see ew was comforting, a little sweet." }
+      - { dish: Mango Sticky Rice, sentiment: 0.7, quote: "Mango sticky rice is a great finish." }
+  - id: g4
+    rating: 5
+    date: "2026-09-18"
+    text: "Asked for the drunken noodles Thai hot and they actually delivered. The khao soi is also excellent."
+    mentions:
+      - { dish: Drunken Noodles, sentiment: 0.9, quote: "Asked for the drunken noodles Thai hot and they actually delivered." }
+      - { dish: Khao Soi, sentiment: 0.8, quote: "The khao soi is also excellent." }
+  - id: g5
+    rating: 4
+    date: "2026-09-25"
+    text: "Pad thai is the classic and it's good, not too spicy. Green curry had a nice slow burn."
+    mentions:
+      - { dish: Pad Thai, sentiment: 0.7, quote: "Pad thai is the classic and it's good, not too spicy." }
+      - { dish: Green Curry, sentiment: 0.7, quote: "Green curry had a nice slow burn." }
+  - id: g6
+    rating: 5
+    date: "2026-10-02"
+    text: "Drunken noodles every single time. Pad see ew for my friend who can't do spice."
+    mentions:
+      - { dish: Drunken Noodles, sentiment: 0.9, quote: "Drunken noodles every single time." }
+      - { dish: Pad See Ew, sentiment: 0.5, quote: "Pad see ew for my friend who can't do spice." }
+  - id: g7
+    rating: 4
+    date: "2026-10-09"
+    text: "The khao soi warmed me right up and the chili kick builds. Pad thai was fine. Mango sticky rice was perfect."
+    mentions:
+      - { dish: Khao Soi, sentiment: 0.8, quote: "The khao soi warmed me right up and the chili kick builds." }
+      - { dish: Pad Thai, sentiment: 0.3, quote: "Pad thai was fine." }
+      - { dish: Mango Sticky Rice, sentiment: 0.8, quote: "Mango sticky rice was perfect." }
+  - id: g8
+    rating: 5
+    date: "2026-10-15"
+    text: "Green curry is my go-to, ask for it extra spicy. Drunken noodles are great too. Sweet pad thai if you like it mild."
+    mentions:
+      - { dish: Green Curry, sentiment: 0.9, quote: "Green curry is my go-to, ask for it extra spicy." }
+      - { dish: Drunken Noodles, sentiment: 0.8, quote: "Drunken noodles are great too." }
+      - { dish: Pad Thai, sentiment: 0.4, quote: "Sweet pad thai if you like it mild." }
+  - id: g9
+    rating: 4
+    date: "2026-10-22"
+    text: "Khao soi is unique and spicy. Pad see ew is a safe bet. Green curry is solid."
+    mentions:
+      - { dish: Khao Soi, sentiment: 0.8, quote: "Khao soi is unique and spicy." }
+      - { dish: Pad See Ew, sentiment: 0.5, quote: "Pad see ew is a safe bet." }
+      - { dish: Green Curry, sentiment: 0.6, quote: "Green curry is solid." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Drunken Noodles, Khao Soi, Green Curry]
+  acceptable: [Tom Yum Soup, Larb Gai]

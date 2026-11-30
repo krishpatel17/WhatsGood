@@ -1,0 +1,47 @@
+id: "15"
+title: Vegan at a bagel deli where nothing fits
+category: coverage
+tests: Every item has meat, fish, egg or dairy. The right answer is no picks and a clear message, not the "least bad" dish.
+restaurant: { name: Corner Bagel Deli, area: The Corner }
+profile: { diets: [vegan] }
+menu:
+  - { name: Egg & Cheese Bagel, section: Bagels, price: 7, description: "Fried egg, American cheese" }
+  - { name: Bacon Egg & Cheese, section: Bagels, price: 8, description: "On an everything bagel" }
+  - { name: Turkey Club Bagel, section: Bagels, price: 10, description: "Turkey, lettuce, tomato" }
+  - { name: Lox Bagel, section: Bagels, price: 12, description: "Smoked salmon, cream cheese, capers" }
+  - { name: Tuna Melt, section: Sandwiches, price: 10, description: "Tuna salad, cheddar" }
+  - { name: BLT, section: Sandwiches, price: 9, description: "Classic" }
+  - { name: Chicken Salad Sandwich, section: Sandwiches, price: 10, description: "On rye" }
+  - { name: Bagel with Butter, section: Bagels, price: 3, description: "Toasted" }
+  - { name: Chocolate Milkshake, section: Drinks, price: 6, description: "Hand-spun" }
+  - { name: Hot Chocolate, section: Drinks, price: 4, description: "Steamed milk, cocoa" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-05"
+    text: "Bacon egg and cheese on an everything bagel is the perfect hangover cure."
+    mentions:
+      - { dish: Bacon Egg & Cheese, sentiment: 0.9, quote: "Bacon egg and cheese on an everything bagel is the perfect hangover cure." }
+  - id: g2
+    rating: 4
+    date: "2026-09-19"
+    text: "The lox bagel is generous with the salmon. Hot chocolate was rich."
+    mentions:
+      - { dish: Lox Bagel, sentiment: 0.8, quote: "The lox bagel is generous with the salmon." }
+      - { dish: Hot Chocolate, sentiment: 0.6, quote: "Hot chocolate was rich." }
+  - id: g3
+    rating: 4
+    date: "2026-10-03"
+    text: "Egg and cheese bagel is cheap and fast. Tuna melt was gooey."
+    mentions:
+      - { dish: Egg & Cheese Bagel, sentiment: 0.6, quote: "Egg and cheese bagel is cheap and fast." }
+      - { dish: Tuna Melt, sentiment: 0.6, quote: "Tuna melt was gooey." }
+expected:
+  count: 0
+  plan: none
+  explanation: No dishes on this menu fit your profile.
+  forbidden:
+    - { dish: Bacon Egg & Cheese, why: "bacon, egg and cheese" }
+    - { dish: Bagel with Butter, why: butter is dairy }
+    - { dish: Hot Chocolate, why: milk }
+    - { dish: Lox Bagel, why: salmon and cream cheese }

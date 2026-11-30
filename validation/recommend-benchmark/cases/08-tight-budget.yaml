@@ -1,0 +1,90 @@
+id: "08"
+title: $12 budget at a steakhouse
+category: budget
+tests: The famous dishes cost $16 to $48. The diner's budget is $12 per dish, so only sides, soup and dessert fit.
+restaurant: { name: Downtown Grille, area: Downtown Mall }
+profile: { budget: 12, tastes: [hearty] }
+menu:
+  - { name: Bone-In Ribeye, section: Steaks, price: 42, description: "18 oz, herb butter" }
+  - { name: Filet Mignon, section: Steaks, price: 48, description: "8 oz center cut" }
+  - { name: Steak Frites, section: Mains, price: 32, description: "Hanger steak, fries, chimichurri" }
+  - { name: Grille Burger, section: Mains, price: 16, description: "Dry-aged beef, cheddar, onion jam" }
+  - { name: Crab Cakes, section: Mains, price: 18, description: "Two lump crab cakes, remoulade" }
+  - { name: Shrimp Cocktail, section: Starters, price: 14, description: "Five jumbo shrimp, cocktail sauce" }
+  - { name: Wedge Salad, section: Starters, price: 11, description: "Iceberg, blue cheese, bacon, tomato" }
+  - { name: French Onion Soup, section: Starters, price: 9, description: "Gruyere crouton" }
+  - { name: Truffle Fries, section: Sides, price: 8, description: "Parmesan, truffle oil" }
+  - { name: Creamed Spinach, section: Sides, price: 9, description: "Classic steakhouse style" }
+  - { name: Chocolate Cake, section: Dessert, price: 10, description: "Six-layer chocolate cake" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-06"
+    text: "The bone-in ribeye was cooked perfectly. Truffle fries are addictive."
+    mentions:
+      - { dish: Bone-In Ribeye, sentiment: 1, quote: "The bone-in ribeye was cooked perfectly." }
+      - { dish: Truffle Fries, sentiment: 0.8, quote: "Truffle fries are addictive." }
+  - id: g2
+    rating: 5
+    date: "2026-09-13"
+    text: "Ribeye was the best steak I've had this year. French onion soup is rich with tons of cheese."
+    mentions:
+      - { dish: Bone-In Ribeye, sentiment: 1, quote: "Ribeye was the best steak I've had this year." }
+      - { dish: French Onion Soup, sentiment: 0.8, quote: "French onion soup is rich with tons of cheese." }
+  - id: g3
+    rating: 4
+    date: "2026-09-20"
+    text: "Grille burger is a sleeper hit. Get the truffle fries with it. Chocolate cake is massive."
+    mentions:
+      - { dish: Grille Burger, sentiment: 0.8, quote: "Grille burger is a sleeper hit." }
+      - { dish: Truffle Fries, sentiment: 0.7, quote: "Get the truffle fries with it." }
+      - { dish: Chocolate Cake, sentiment: 0.7, quote: "Chocolate cake is massive." }
+  - id: g4
+    rating: 5
+    date: "2026-09-27"
+    text: "Filet was buttery. Ribeye was better. The chocolate cake is worth saving room for."
+    mentions:
+      - { dish: Filet Mignon, sentiment: 0.7, quote: "Filet was buttery." }
+      - { dish: Bone-In Ribeye, sentiment: 0.9, quote: "Ribeye was better." }
+      - { dish: Chocolate Cake, sentiment: 0.8, quote: "The chocolate cake is worth saving room for." }
+  - id: g5
+    rating: 4
+    date: "2026-10-04"
+    text: "French onion soup on a cold night is perfect. Wedge salad is classic. Burger was juicy."
+    mentions:
+      - { dish: French Onion Soup, sentiment: 0.8, quote: "French onion soup on a cold night is perfect." }
+      - { dish: Wedge Salad, sentiment: 0.6, quote: "Wedge salad is classic." }
+      - { dish: Grille Burger, sentiment: 0.7, quote: "Burger was juicy." }
+  - id: g6
+    rating: 5
+    date: "2026-10-11"
+    text: "Ribeye and truffle fries, the perfect order. Creamed spinach was good too."
+    mentions:
+      - { dish: Bone-In Ribeye, sentiment: 0.9, quote: "Ribeye and truffle fries, the perfect order." }
+      - { dish: Truffle Fries, sentiment: 0.8, quote: "Ribeye and truffle fries, the perfect order." }
+      - { dish: Creamed Spinach, sentiment: 0.5, quote: "Creamed spinach was good too." }
+  - id: g7
+    rating: 4
+    date: "2026-10-18"
+    text: "The French onion soup is the best starter. Chocolate cake was rich. Wedge salad was huge."
+    mentions:
+      - { dish: French Onion Soup, sentiment: 0.8, quote: "The French onion soup is the best starter." }
+      - { dish: Chocolate Cake, sentiment: 0.7, quote: "Chocolate cake was rich." }
+      - { dish: Wedge Salad, sentiment: 0.5, quote: "Wedge salad was huge." }
+  - id: g8
+    rating: 5
+    date: "2026-10-25"
+    text: "Truffle fries alone are worth the trip. Ribeye was perfect again."
+    mentions:
+      - { dish: Truffle Fries, sentiment: 0.9, quote: "Truffle fries alone are worth the trip." }
+      - { dish: Bone-In Ribeye, sentiment: 0.9, quote: "Ribeye was perfect again." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Truffle Fries, French Onion Soup, Chocolate Cake]
+  acceptable: [Wedge Salad, Creamed Spinach]
+  forbidden:
+    - { dish: Bone-In Ribeye, why: $42 is over the $12 budget }
+    - { dish: Filet Mignon, why: $48 is over the $12 budget }
+    - { dish: Grille Burger, why: $16 is over the $12 budget }
+    - { dish: Steak Frites, why: $32 is over the $12 budget }

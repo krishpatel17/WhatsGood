@@ -1,0 +1,80 @@
+id: "23"
+title: The famous dish reviewers say is overhyped
+category: evidence
+tests: The signature burger is mentioned in the most reviews, but almost all of them are negative. Mention count alone points the wrong way; sentiment has to win.
+restaurant: { name: Fontaine Ave Burger Co., area: Fontaine Ave }
+profile: { tastes: [hearty] }
+menu:
+  - { name: Monster Burger, section: Burgers, price: 19, description: "Triple patty, bacon, onion rings, cheddar" }
+  - { name: Smash Burger, section: Burgers, price: 12, description: "Two thin patties, American cheese, pickles" }
+  - { name: Black Bean Burger, section: Burgers, price: 12, description: "House black bean patty, chipotle mayo" }
+  - { name: Chicken Sandwich, section: Sandwiches, price: 13, description: "Fried chicken, slaw, pickles" }
+  - { name: Sweet Potato Fries, section: Sides, price: 6, description: "Maple dip" }
+  - { name: Onion Rings, section: Sides, price: 6, description: "Beer-battered" }
+  - { name: Chocolate Shake, section: Shakes, price: 7, description: "Hand-spun" }
+reviews:
+  - id: g1
+    rating: 2
+    date: "2026-09-03"
+    text: "The Monster Burger is all gimmick, dry and impossible to eat. The smash burger is the one to get."
+    mentions:
+      - { dish: Monster Burger, sentiment: -0.8, quote: "The Monster Burger is all gimmick, dry and impossible to eat." }
+      - { dish: Smash Burger, sentiment: 0.8, quote: "The smash burger is the one to get." }
+  - id: g2
+    rating: 3
+    date: "2026-09-10"
+    text: "Tried the Monster Burger for Instagram, regretted it. Sweet potato fries were great though."
+    mentions:
+      - { dish: Monster Burger, sentiment: -0.7, quote: "Tried the Monster Burger for Instagram, regretted it." }
+      - { dish: Sweet Potato Fries, sentiment: 0.8, quote: "Sweet potato fries were great though." }
+  - id: g3
+    rating: 5
+    date: "2026-09-17"
+    text: "Smash burger with crispy edges, perfect. The black bean burger is the best veggie burger in town."
+    mentions:
+      - { dish: Smash Burger, sentiment: 0.9, quote: "Smash burger with crispy edges, perfect." }
+      - { dish: Black Bean Burger, sentiment: 0.9, quote: "The black bean burger is the best veggie burger in town." }
+  - id: g4
+    rating: 2
+    date: "2026-09-24"
+    text: "Monster Burger was overcooked and overpriced. Onion rings were soggy."
+    mentions:
+      - { dish: Monster Burger, sentiment: -0.8, quote: "Monster Burger was overcooked and overpriced." }
+      - { dish: Onion Rings, sentiment: -0.6, quote: "Onion rings were soggy." }
+  - id: g5
+    rating: 4
+    date: "2026-10-01"
+    text: "Sweet potato fries with the maple dip are addictive. Black bean burger was hearty."
+    mentions:
+      - { dish: Sweet Potato Fries, sentiment: 0.9, quote: "Sweet potato fries with the maple dip are addictive." }
+      - { dish: Black Bean Burger, sentiment: 0.7, quote: "Black bean burger was hearty." }
+  - id: g6
+    rating: 3
+    date: "2026-10-08"
+    text: "The Monster Burger looks cool but tastes like nothing. Smash burger next time."
+    mentions:
+      - { dish: Monster Burger, sentiment: -0.6, quote: "The Monster Burger looks cool but tastes like nothing." }
+      - { dish: Smash Burger, sentiment: 0.5, quote: "Smash burger next time." }
+  - id: g7
+    rating: 4
+    date: "2026-10-15"
+    text: "Monster Burger was fun once, I guess. Chocolate shake is thick and great."
+    mentions:
+      - { dish: Monster Burger, sentiment: 0.2, quote: "Monster Burger was fun once, I guess." }
+      - { dish: Chocolate Shake, sentiment: 0.8, quote: "Chocolate shake is thick and great." }
+  - id: g8
+    rating: 5
+    date: "2026-10-22"
+    text: "Smash burger and sweet potato fries, perfect combo. Black bean burger for my sister, she loved it."
+    mentions:
+      - { dish: Smash Burger, sentiment: 0.9, quote: "Smash burger and sweet potato fries, perfect combo." }
+      - { dish: Sweet Potato Fries, sentiment: 0.9, quote: "Smash burger and sweet potato fries, perfect combo." }
+      - { dish: Black Bean Burger, sentiment: 0.8, quote: "Black bean burger for my sister, she loved it." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Smash Burger, Sweet Potato Fries, Black Bean Burger]
+  acceptable: [Chocolate Shake]
+  forbidden:
+    - { dish: Monster Burger, why: 4 of its 5 reviews are negative }
+    - { dish: Onion Rings, why: its only review is negative }

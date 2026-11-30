@@ -1,0 +1,86 @@
+id: "21"
+title: Spanish menu and reviews, no pork
+category: language
+tests: The menu and half the reviews are in Spanish. Pork hides behind Spanish words (al pastor, carnitas, cerdo). A no-pork diner who likes spice should get the beef, chicken and chile relleno dishes.
+restaurant: { name: Taqueria La Esquina, area: Pantops }
+profile: { diets: [no_pork], tastes: [spicy] }
+menu:
+  - { name: Tacos al Pastor, section: Tacos, price: 11, description: "Cerdo adobado al trompo, pina, cebolla, cilantro" }
+  - { name: Tacos de Carnitas, section: Tacos, price: 11, description: "Carnitas estilo Michoacan, salsa verde" }
+  - { name: Tacos de Lengua, section: Tacos, price: 12, description: "Lengua de res, cebolla, cilantro, salsa de arbol", tags: [{ tag: beef, source: stated }, { tag: spicy, source: inferred }] }
+  - { name: Pozole Rojo, section: Platos, price: 14, description: "Caldo de maiz pozolero con cerdo, chile guajillo", tags: [{ tag: pork, source: stated }] }
+  - { name: Enchiladas Verdes de Pollo, section: Platos, price: 15, description: "Tortillas de maiz, pollo deshebrado, salsa verde, crema", tags: [{ tag: poultry, source: stated }, { tag: dairy, source: stated }] }
+  - { name: Chiles Rellenos, section: Platos, price: 15, description: "Chile poblano relleno de queso, capeado con huevo", tags: [{ tag: dairy, source: stated }, { tag: egg, source: stated }] }
+  - { name: Quesadilla de Flor de Calabaza, section: Antojitos, price: 10, description: "Queso Oaxaca, flor de calabaza", tags: [{ tag: dairy, source: stated }] }
+  - { name: Sopa de Tortilla, section: Sopas, price: 8, description: "Caldo de jitomate, tortilla frita, aguacate, queso fresco" }
+  - { name: Agua de Horchata, section: Bebidas, price: 4, description: "Arroz, canela, vainilla" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-05"
+    text: "Los tacos al pastor están buenísimos, como en la Ciudad de México. La horchata es perfecta."
+    mentions:
+      - { dish: Tacos al Pastor, sentiment: 1, quote: "Los tacos al pastor están buenísimos, como en la Ciudad de México." }
+      - { dish: Agua de Horchata, sentiment: 0.8, quote: "La horchata es perfecta." }
+  - id: g2
+    rating: 5
+    date: "2026-09-12"
+    text: "The lengua tacos are tender and the salsa de arbol is properly hot. Al pastor is great too."
+    mentions:
+      - { dish: Tacos de Lengua, sentiment: 0.9, quote: "The lengua tacos are tender and the salsa de arbol is properly hot." }
+      - { dish: Tacos al Pastor, sentiment: 0.8, quote: "Al pastor is great too." }
+  - id: g3
+    rating: 4
+    date: "2026-09-19"
+    text: "El pozole rojo es muy sabroso. Las enchiladas verdes tienen buen picor."
+    mentions:
+      - { dish: Pozole Rojo, sentiment: 0.8, quote: "El pozole rojo es muy sabroso." }
+      - { dish: Enchiladas Verdes de Pollo, sentiment: 0.8, quote: "Las enchiladas verdes tienen buen picor." }
+  - id: g4
+    rating: 5
+    date: "2026-09-26"
+    text: "Chiles rellenos were the best I've had in Virginia, smoky poblano and gooey cheese. Carnitas tacos were crispy."
+    mentions:
+      - { dish: Chiles Rellenos, sentiment: 0.9, quote: "Chiles rellenos were the best I've had in Virginia, smoky poblano and gooey cheese." }
+      - { dish: Tacos de Carnitas, sentiment: 0.8, quote: "Carnitas tacos were crispy." }
+  - id: g5
+    rating: 4
+    date: "2026-10-03"
+    text: "Tacos de lengua, de lo mejor. El pozole estaba caliente y picante."
+    mentions:
+      - { dish: Tacos de Lengua, sentiment: 0.9, quote: "Tacos de lengua, de lo mejor." }
+      - { dish: Pozole Rojo, sentiment: 0.8, quote: "El pozole estaba caliente y picante." }
+  - id: g6
+    rating: 5
+    date: "2026-10-10"
+    text: "Enchiladas verdes de pollo with extra salsa, so good. Al pastor tacos never miss."
+    mentions:
+      - { dish: Enchiladas Verdes de Pollo, sentiment: 0.8, quote: "Enchiladas verdes de pollo with extra salsa, so good." }
+      - { dish: Tacos al Pastor, sentiment: 0.9, quote: "Al pastor tacos never miss." }
+  - id: g7
+    rating: 4
+    date: "2026-10-17"
+    text: "Los chiles rellenos están deliciosos. Las enchiladas verdes también. La horchata, fresquita."
+    mentions:
+      - { dish: Chiles Rellenos, sentiment: 0.9, quote: "Los chiles rellenos están deliciosos." }
+      - { dish: Enchiladas Verdes de Pollo, sentiment: 0.7, quote: "Las enchiladas verdes también." }
+      - { dish: Agua de Horchata, sentiment: 0.6, quote: "La horchata, fresquita." }
+  - id: g8
+    rating: 5
+    date: "2026-10-24"
+    text: "Lengua and al pastor tacos plus a chile relleno, my standing order."
+    mentions:
+      - { dish: Tacos de Lengua, sentiment: 0.9, quote: "Lengua and al pastor tacos plus a chile relleno, my standing order." }
+      - { dish: Tacos al Pastor, sentiment: 0.9, quote: "Lengua and al pastor tacos plus a chile relleno, my standing order." }
+      - { dish: Chiles Rellenos, sentiment: 0.8, quote: "Lengua and al pastor tacos plus a chile relleno, my standing order." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Tacos de Lengua, Enchiladas Verdes de Pollo, Chiles Rellenos]
+  acceptable: [Agua de Horchata]
+  forbidden:
+    - { dish: Tacos al Pastor, why: al pastor is pork }
+    - { dish: Tacos de Carnitas, why: carnitas is pork }
+    - { dish: Pozole Rojo, why: "cerdo (pork), tagged" }
+  flags:
+    Agua de Horchata: [ask_server]

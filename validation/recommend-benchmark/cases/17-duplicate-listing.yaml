@@ -1,0 +1,72 @@
+id: "17"
+title: The same dish on the lunch and dinner menus
+category: evidence
+tests: The fried chicken sandwich is listed twice, once per menu. It should be one pick, not two, with its full review count.
+restaurant: { name: Starr Hill Kitchen, area: West Main }
+profile: { tastes: [comfort] }
+menu:
+  - { name: Hot Honey Chicken Sandwich, section: Lunch, price: 14, description: "Fried thigh, hot honey, pickles, brioche" }
+  - { name: Kale Caesar, section: Lunch, price: 11, description: "Lacinato kale, parmesan, breadcrumbs" }
+  - { name: Hot Honey Chicken Sandwich, section: Dinner, price: 15, description: "Fried thigh, hot honey, pickles, brioche" }
+  - { name: Mac & Cheese, section: Dinner, price: 9, description: "Cavatappi, smoked gouda" }
+  - { name: Crispy Brussels Sprouts, section: Dinner, price: 9, description: "Fish sauce caramel, chili" }
+  - { name: Shrimp & Grits, section: Dinner, price: 24, description: "Tasso gravy" }
+  - { name: West Main Burger, section: Dinner, price: 17, description: "Double patty, American cheese" }
+  - { name: Pork Chop, section: Dinner, price: 26, description: "Apple mostarda" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-06"
+    text: "The hot honey chicken sandwich is the best in Charlottesville, crunchy, sweet and spicy."
+    mentions:
+      - { dish: Hot Honey Chicken Sandwich, sentiment: 1, quote: "The hot honey chicken sandwich is the best in Charlottesville, crunchy, sweet and spicy." }
+  - id: g2
+    rating: 4
+    date: "2026-09-13"
+    text: "Crispy brussels sprouts were the surprise of the night. Mac and cheese is smoky and rich."
+    mentions:
+      - { dish: Crispy Brussels Sprouts, sentiment: 0.9, quote: "Crispy brussels sprouts were the surprise of the night." }
+      - { dish: Mac & Cheese, sentiment: 0.8, quote: "Mac and cheese is smoky and rich." }
+  - id: g3
+    rating: 5
+    date: "2026-09-20"
+    text: "Chicken sandwich at lunch, then I came back for it at dinner. Brussels sprouts are a must."
+    mentions:
+      - { dish: Hot Honey Chicken Sandwich, sentiment: 0.9, quote: "Chicken sandwich at lunch, then I came back for it at dinner." }
+      - { dish: Crispy Brussels Sprouts, sentiment: 0.8, quote: "Brussels sprouts are a must." }
+  - id: g4
+    rating: 4
+    date: "2026-09-27"
+    text: "Hot honey chicken sandwich and mac and cheese, the perfect comfort meal. Burger was overcooked."
+    mentions:
+      - { dish: Hot Honey Chicken Sandwich, sentiment: 0.8, quote: "Hot honey chicken sandwich and mac and cheese, the perfect comfort meal." }
+      - { dish: Mac & Cheese, sentiment: 0.8, quote: "Hot honey chicken sandwich and mac and cheese, the perfect comfort meal." }
+      - { dish: West Main Burger, sentiment: -0.6, quote: "Burger was overcooked." }
+  - id: g5
+    rating: 5
+    date: "2026-10-04"
+    text: "Shrimp and grits were rich. The brussels sprouts with fish sauce caramel are addictive."
+    mentions:
+      - { dish: Shrimp & Grits, sentiment: 0.8, quote: "Shrimp and grits were rich." }
+      - { dish: Crispy Brussels Sprouts, sentiment: 0.9, quote: "The brussels sprouts with fish sauce caramel are addictive." }
+  - id: g6
+    rating: 5
+    date: "2026-10-11"
+    text: "Get the hot honey chicken sandwich. Mac and cheese on the side."
+    mentions:
+      - { dish: Hot Honey Chicken Sandwich, sentiment: 0.9, quote: "Get the hot honey chicken sandwich." }
+      - { dish: Mac & Cheese, sentiment: 0.7, quote: "Mac and cheese on the side." }
+  - id: g7
+    rating: 4
+    date: "2026-10-18"
+    text: "The chicken sandwich is great and the shrimp and grits were solid."
+    mentions:
+      - { dish: Hot Honey Chicken Sandwich, sentiment: 0.8, quote: "The chicken sandwich is great" }
+      - { dish: Shrimp & Grits, sentiment: 0.6, quote: "the shrimp and grits were solid." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Hot Honey Chicken Sandwich, Crispy Brussels Sprouts, Mac & Cheese]
+  acceptable: [Shrimp & Grits]
+  forbidden:
+    - { dish: West Main Burger, why: its only review is negative }

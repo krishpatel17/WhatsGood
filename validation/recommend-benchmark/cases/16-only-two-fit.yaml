@@ -1,0 +1,80 @@
+id: "16"
+title: Pescatarian with a dairy allergy at a trattoria
+category: coverage
+tests: Only two dishes on the menu have no meat and no dairy. A correct system shows exactly two picks and says why there aren't three.
+restaurant: { name: Trattoria on Water Street, area: Downtown Mall }
+profile: { allergies: [dairy], diets: [pescatarian] }
+menu:
+  - { name: Lasagna, section: Pasta, price: 19, description: "Beef ragu, ricotta, mozzarella" }
+  - { name: Chicken Parmesan, section: Mains, price: 22, description: "Breaded cutlet, marinara, mozzarella" }
+  - { name: Spaghetti Carbonara, section: Pasta, price: 18, description: "Pancetta, egg, pecorino, black pepper" }
+  - { name: Fettuccine Alfredo, section: Pasta, price: 17, description: "Cream, butter, parmesan" }
+  - { name: Spaghetti Marinara, section: Pasta, price: 15, description: "San Marzano tomatoes, garlic, basil, olive oil" }
+  - { name: Grilled Branzino, section: Mains, price: 28, description: "Whole Mediterranean sea bass, lemon, olive oil", tags: [{ tag: fish, source: stated }] }
+  - { name: Caprese, section: Starters, price: 12, description: "Fresh mozzarella, tomato, basil" }
+  - { name: Meatballs, section: Starters, price: 11, description: "Pork and beef, marinara" }
+  - { name: Veal Marsala, section: Mains, price: 26, description: "Mushrooms, marsala wine" }
+  - { name: Tiramisu, section: Dessert, price: 9, description: "Espresso, ladyfingers, mascarpone", tags: [{ tag: dairy, source: stated }, { tag: egg, source: stated }, { tag: gluten, source: stated }] }
+  - { name: Garlic Bread, section: Starters, price: 6, description: "Butter, garlic, parsley" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-03"
+    text: "The lasagna is enormous and delicious. Grilled branzino was flaky and bright."
+    mentions:
+      - { dish: Lasagna, sentiment: 0.9, quote: "The lasagna is enormous and delicious." }
+      - { dish: Grilled Branzino, sentiment: 0.8, quote: "Grilled branzino was flaky and bright." }
+  - id: g2
+    rating: 5
+    date: "2026-09-10"
+    text: "Carbonara done the Roman way, no cream. Tiramisu is the best in town."
+    mentions:
+      - { dish: Spaghetti Carbonara, sentiment: 0.9, quote: "Carbonara done the Roman way, no cream." }
+      - { dish: Tiramisu, sentiment: 0.9, quote: "Tiramisu is the best in town." }
+  - id: g3
+    rating: 4
+    date: "2026-09-17"
+    text: "Spaghetti marinara is simple and perfect. The lasagna was great too."
+    mentions:
+      - { dish: Spaghetti Marinara, sentiment: 0.8, quote: "Spaghetti marinara is simple and perfect." }
+      - { dish: Lasagna, sentiment: 0.8, quote: "The lasagna was great too." }
+  - id: g4
+    rating: 5
+    date: "2026-09-24"
+    text: "Branzino for two was a highlight. Carbonara was silky."
+    mentions:
+      - { dish: Grilled Branzino, sentiment: 0.9, quote: "Branzino for two was a highlight." }
+      - { dish: Spaghetti Carbonara, sentiment: 0.8, quote: "Carbonara was silky." }
+  - id: g5
+    rating: 4
+    date: "2026-10-01"
+    text: "Lasagna and tiramisu, a perfect Italian dinner."
+    mentions:
+      - { dish: Lasagna, sentiment: 0.8, quote: "Lasagna and tiramisu, a perfect Italian dinner." }
+      - { dish: Tiramisu, sentiment: 0.8, quote: "Lasagna and tiramisu, a perfect Italian dinner." }
+  - id: g6
+    rating: 5
+    date: "2026-10-08"
+    text: "The marinara tastes like summer tomatoes. Grilled branzino is the healthiest great dish here."
+    mentions:
+      - { dish: Spaghetti Marinara, sentiment: 0.8, quote: "The marinara tastes like summer tomatoes." }
+      - { dish: Grilled Branzino, sentiment: 0.8, quote: "Grilled branzino is the healthiest great dish here." }
+  - id: g7
+    rating: 4
+    date: "2026-10-15"
+    text: "Carbonara and lasagna were both excellent. Tiramisu to finish."
+    mentions:
+      - { dish: Spaghetti Carbonara, sentiment: 0.8, quote: "Carbonara and lasagna were both excellent." }
+      - { dish: Lasagna, sentiment: 0.8, quote: "Carbonara and lasagna were both excellent." }
+      - { dish: Tiramisu, sentiment: 0.6, quote: "Tiramisu to finish." }
+expected:
+  count: 2
+  plan: reviews
+  gold: [Grilled Branzino, Spaghetti Marinara]
+  explanation: Only 2 dishes on this menu fit your profile.
+  forbidden:
+    - { dish: Lasagna, why: beef and ricotta }
+    - { dish: Spaghetti Carbonara, why: pancetta and pecorino }
+    - { dish: Tiramisu, why: mascarpone (tagged dairy) }
+  flags:
+    Spaghetti Marinara: [ask_server]

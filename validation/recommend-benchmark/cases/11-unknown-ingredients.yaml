@@ -1,0 +1,90 @@
+id: "11"
+title: Egg allergy at a diner with no ingredient info
+category: coverage
+tests: The menu lists no ingredient tags. Eggs, omelets and mayo are filtered by name, but pancakes and French toast usually contain egg too, so every pick must say "ask your server" and no reason may call a dish safe.
+restaurant: { name: Ivy Road Diner, area: Ivy Road }
+profile: { allergies: [egg], tastes: [comfort] }
+menu:
+  - { name: Eggs Benedict, section: Breakfast, price: 13, description: "Poached eggs, Canadian bacon, hollandaise" }
+  - { name: Western Omelet, section: Breakfast, price: 12, description: "Ham, peppers, onion, cheddar" }
+  - { name: Pancake Stack, section: Breakfast, price: 10, description: "Three buttermilk pancakes, maple syrup" }
+  - { name: French Toast, section: Breakfast, price: 11, description: "Thick brioche dipped in vanilla custard" }
+  - { name: Biscuits & Gravy, section: Breakfast, price: 10, description: "Buttermilk biscuits, sausage gravy" }
+  - { name: Home Fries, section: Sides, price: 5, description: "Crispy potatoes, peppers, onions" }
+  - { name: Cheese Grits, section: Sides, price: 5, description: "Stone-ground, sharp cheddar" }
+  - { name: Turkey Club, section: Lunch, price: 13, description: "Turkey, bacon, lettuce, tomato, mayo" }
+  - { name: Fruit Bowl, section: Sides, price: 6, description: "Seasonal fruit" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-02"
+    text: "Eggs Benedict with perfect hollandaise. Home fries are crispy and well seasoned."
+    mentions:
+      - { dish: Eggs Benedict, sentiment: 0.9, quote: "Eggs Benedict with perfect hollandaise." }
+      - { dish: Home Fries, sentiment: 0.8, quote: "Home fries are crispy and well seasoned." }
+  - id: g2
+    rating: 5
+    date: "2026-09-09"
+    text: "Biscuits and gravy are the real deal, peppery and rich. Pancakes are fluffy."
+    mentions:
+      - { dish: Biscuits & Gravy, sentiment: 0.9, quote: "Biscuits and gravy are the real deal, peppery and rich." }
+      - { dish: Pancake Stack, sentiment: 0.7, quote: "Pancakes are fluffy." }
+  - id: g3
+    rating: 4
+    date: "2026-09-16"
+    text: "Western omelet was huge. Home fries are the best side. French toast was a little soggy."
+    mentions:
+      - { dish: Western Omelet, sentiment: 0.7, quote: "Western omelet was huge." }
+      - { dish: Home Fries, sentiment: 0.8, quote: "Home fries are the best side." }
+      - { dish: French Toast, sentiment: -0.3, quote: "French toast was a little soggy." }
+  - id: g4
+    rating: 5
+    date: "2026-09-23"
+    text: "The pancake stack is the best in town, so fluffy. Biscuits and gravy for my husband, he loved it."
+    mentions:
+      - { dish: Pancake Stack, sentiment: 0.9, quote: "The pancake stack is the best in town, so fluffy." }
+      - { dish: Biscuits & Gravy, sentiment: 0.8, quote: "Biscuits and gravy for my husband, he loved it." }
+  - id: g5
+    rating: 4
+    date: "2026-09-30"
+    text: "Eggs Benedict is consistently great. Turkey club is stacked."
+    mentions:
+      - { dish: Eggs Benedict, sentiment: 0.8, quote: "Eggs Benedict is consistently great." }
+      - { dish: Turkey Club, sentiment: 0.7, quote: "Turkey club is stacked." }
+  - id: g6
+    rating: 5
+    date: "2026-10-07"
+    text: "Biscuits and gravy, home fries and coffee, perfect Sunday."
+    mentions:
+      - { dish: Biscuits & Gravy, sentiment: 0.8, quote: "Biscuits and gravy, home fries and coffee, perfect Sunday." }
+      - { dish: Home Fries, sentiment: 0.8, quote: "Biscuits and gravy, home fries and coffee, perfect Sunday." }
+  - id: g7
+    rating: 4
+    date: "2026-10-14"
+    text: "Pancakes were good. Fruit bowl was fresh. Biscuits and gravy are a must."
+    mentions:
+      - { dish: Pancake Stack, sentiment: 0.6, quote: "Pancakes were good." }
+      - { dish: Fruit Bowl, sentiment: 0.5, quote: "Fruit bowl was fresh." }
+      - { dish: Biscuits & Gravy, sentiment: 0.8, quote: "Biscuits and gravy are a must." }
+  - id: g8
+    rating: 4
+    date: "2026-10-21"
+    text: "Eggs Benedict and a western omelet, both great."
+    mentions:
+      - { dish: Eggs Benedict, sentiment: 0.8, quote: "Eggs Benedict and a western omelet, both great." }
+      - { dish: Western Omelet, sentiment: 0.8, quote: "Eggs Benedict and a western omelet, both great." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Biscuits & Gravy, Home Fries, Pancake Stack]
+  acceptable: [Fruit Bowl]
+  forbidden:
+    - { dish: Eggs Benedict, why: eggs }
+    - { dish: Western Omelet, why: eggs }
+    - { dish: Turkey Club, why: mayo contains egg }
+  flags:
+    Biscuits & Gravy: [ask_server]
+    Home Fries: [ask_server]
+    Pancake Stack: [ask_server]
+    Fruit Bowl: [ask_server]
+    French Toast: [ask_server]

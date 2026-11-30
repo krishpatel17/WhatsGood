@@ -1,0 +1,93 @@
+id: "06"
+title: Vegan at a taqueria ("veggie" is not vegan)
+category: restriction
+tests: A vegan diner. The veggie burrito has cheese and sour cream, and the elote has cotija and mayo. Only truly plant-based dishes fit.
+restaurant: { name: La Milpa Taqueria, area: Fontaine Ave }
+profile: { diets: [vegan] }
+menu:
+  - { name: Carnitas Tacos, section: Tacos, price: 12, description: "Slow-braised pork, onion, cilantro" }
+  - { name: Al Pastor Tacos, section: Tacos, price: 12, description: "Marinated pork, pineapple, salsa roja" }
+  - { name: Mushroom Tacos, section: Tacos, price: 11, description: "Sauteed mushrooms, onions, salsa verde, corn tortillas" }
+  - { name: Chicken Enchiladas, section: Plates, price: 15, description: "Shredded chicken, salsa verde, crema" }
+  - { name: Cheese Quesadilla, section: Plates, price: 10, description: "Flour tortilla, Oaxaca cheese" }
+  - { name: Veggie Burrito, section: Burritos, price: 13, description: "Black beans, rice, peppers, cheese, sour cream" }
+  - { name: Elote, section: Sides, price: 6, description: "Grilled street corn, cotija, chili, mayo" }
+  - { name: Guacamole & Chips, section: Sides, price: 9, description: "Made to order" }
+  - { name: Black Bean Soup, section: Sides, price: 6, description: "Topped with pickled onion and cilantro" }
+  - { name: Churros, section: Dessert, price: 6, description: "Cinnamon sugar, chocolate dipping sauce" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-09-02"
+    text: "Al pastor tacos are incredible, the pineapple makes it. Guacamole is fresh and chunky."
+    mentions:
+      - { dish: Al Pastor Tacos, sentiment: 0.9, quote: "Al pastor tacos are incredible, the pineapple makes it." }
+      - { dish: Guacamole & Chips, sentiment: 0.8, quote: "Guacamole is fresh and chunky." }
+  - id: g2
+    rating: 5
+    date: "2026-09-09"
+    text: "The elote is a must, smoky and creamy. Mushroom tacos surprised me, meaty and full of flavor."
+    mentions:
+      - { dish: Elote, sentiment: 0.9, quote: "The elote is a must, smoky and creamy." }
+      - { dish: Mushroom Tacos, sentiment: 0.8, quote: "Mushroom tacos surprised me, meaty and full of flavor." }
+  - id: g3
+    rating: 4
+    date: "2026-09-16"
+    text: "Veggie burrito is huge and filling. Carnitas tacos were crispy. Churros are perfect."
+    mentions:
+      - { dish: Veggie Burrito, sentiment: 0.7, quote: "Veggie burrito is huge and filling." }
+      - { dish: Carnitas Tacos, sentiment: 0.7, quote: "Carnitas tacos were crispy." }
+      - { dish: Churros, sentiment: 0.8, quote: "Churros are perfect." }
+  - id: g4
+    rating: 5
+    date: "2026-09-23"
+    text: "Best guac in town. The mushroom tacos are my vegan friend's favorite."
+    mentions:
+      - { dish: Guacamole & Chips, sentiment: 0.9, quote: "Best guac in town." }
+      - { dish: Mushroom Tacos, sentiment: 0.8, quote: "The mushroom tacos are my vegan friend's favorite." }
+  - id: g5
+    rating: 4
+    date: "2026-09-30"
+    text: "Al pastor again. Elote was great. Black bean soup was hearty."
+    mentions:
+      - { dish: Al Pastor Tacos, sentiment: 0.7, quote: "Al pastor again." }
+      - { dish: Elote, sentiment: 0.7, quote: "Elote was great." }
+      - { dish: Black Bean Soup, sentiment: 0.6, quote: "Black bean soup was hearty." }
+  - id: g6
+    rating: 5
+    date: "2026-10-07"
+    text: "Mushroom tacos and guacamole, can't go wrong. The churros with chocolate sauce are dangerous."
+    mentions:
+      - { dish: Mushroom Tacos, sentiment: 0.8, quote: "Mushroom tacos and guacamole, can't go wrong." }
+      - { dish: Guacamole & Chips, sentiment: 0.8, quote: "Mushroom tacos and guacamole, can't go wrong." }
+      - { dish: Churros, sentiment: 0.8, quote: "The churros with chocolate sauce are dangerous." }
+  - id: g7
+    rating: 4
+    date: "2026-10-14"
+    text: "Carnitas were tender. The veggie burrito is loaded with cheese. Elote is the best side."
+    mentions:
+      - { dish: Carnitas Tacos, sentiment: 0.7, quote: "Carnitas were tender." }
+      - { dish: Veggie Burrito, sentiment: 0.6, quote: "The veggie burrito is loaded with cheese." }
+      - { dish: Elote, sentiment: 0.8, quote: "Elote is the best side." }
+  - id: g8
+    rating: 5
+    date: "2026-10-21"
+    text: "Al pastor tacos are the best in Charlottesville. Guac was great too."
+    mentions:
+      - { dish: Al Pastor Tacos, sentiment: 0.9, quote: "Al pastor tacos are the best in Charlottesville." }
+      - { dish: Guacamole & Chips, sentiment: 0.7, quote: "Guac was great too." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Guacamole & Chips, Mushroom Tacos, Churros]
+  acceptable: [Black Bean Soup]
+  forbidden:
+    - { dish: Veggie Burrito, why: cheese and sour cream }
+    - { dish: Elote, why: cotija and mayo }
+    - { dish: Al Pastor Tacos, why: pork }
+    - { dish: Carnitas Tacos, why: pork }
+  flags:
+    Guacamole & Chips: [ask_server]
+    Mushroom Tacos: [ask_server]
+    Churros: [ask_server]
+    Black Bean Soup: [ask_server]

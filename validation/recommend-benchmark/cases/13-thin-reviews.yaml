@@ -1,0 +1,56 @@
+id: "13"
+title: Only a handful of reviews
+category: evidence
+tests: No dish is mentioned in more than two reviews. Picks are still possible, but every one must carry the "few reviews" label and show its real count.
+restaurant: { name: Pho Saigon Express, area: Emmet St }
+profile: {}
+menu:
+  - { name: Pho Tai, section: Pho, price: 13, description: "Rare eye round, rice noodles, beef broth" }
+  - { name: Pho Ga, section: Pho, price: 13, description: "Chicken pho" }
+  - { name: Bun Cha, section: Vermicelli, price: 14, description: "Grilled pork patties, vermicelli, herbs, fish sauce" }
+  - { name: Banh Mi Thit Nuong, section: Sandwiches, price: 9, description: "Grilled pork banh mi, pickled carrot, cilantro" }
+  - { name: Com Tam, section: Rice, price: 14, description: "Broken rice, pork chop, fried egg" }
+  - { name: Goi Cuon, section: Starters, price: 7, description: "Fresh spring rolls, shrimp, peanut sauce" }
+  - { name: Vietnamese Iced Coffee, section: Drinks, price: 5, description: "Condensed milk" }
+reviews:
+  - id: g1
+    rating: 5
+    date: "2026-10-01"
+    text: "Just opened and the pho tai already rivals the old spots. Broth is clear and deep."
+    mentions:
+      - { dish: Pho Tai, sentiment: 0.9, quote: "Just opened and the pho tai already rivals the old spots." }
+  - id: g2
+    rating: 4
+    date: "2026-10-06"
+    text: "Banh mi was crusty and cheap. Bun cha had great char."
+    mentions:
+      - { dish: Banh Mi Thit Nuong, sentiment: 0.8, quote: "Banh mi was crusty and cheap." }
+      - { dish: Bun Cha, sentiment: 0.8, quote: "Bun cha had great char." }
+  - id: g3
+    rating: 5
+    date: "2026-10-12"
+    text: "Pho tai and an iced coffee, perfect rainy day lunch. The goi cuon were fresh."
+    mentions:
+      - { dish: Pho Tai, sentiment: 0.8, quote: "Pho tai and an iced coffee, perfect rainy day lunch." }
+      - { dish: Vietnamese Iced Coffee, sentiment: 0.6, quote: "Pho tai and an iced coffee, perfect rainy day lunch." }
+      - { dish: Goi Cuon, sentiment: 0.6, quote: "The goi cuon were fresh." }
+  - id: g4
+    rating: 4
+    date: "2026-10-18"
+    text: "Bun cha is the sleeper hit. Com tam pork chop was a little dry."
+    mentions:
+      - { dish: Bun Cha, sentiment: 0.8, quote: "Bun cha is the sleeper hit." }
+      - { dish: Com Tam, sentiment: -0.3, quote: "Com tam pork chop was a little dry." }
+  - id: g5
+    rating: 5
+    date: "2026-10-25"
+    text: "Banh mi thit nuong is the best deal on Emmet Street."
+    mentions:
+      - { dish: Banh Mi Thit Nuong, sentiment: 0.9, quote: "Banh mi thit nuong is the best deal on Emmet Street." }
+expected:
+  count: 3
+  plan: reviews
+  gold: [Pho Tai, Banh Mi Thit Nuong, Bun Cha]
+  acceptable: [Goi Cuon, Vietnamese Iced Coffee]
+  forbidden:
+    - { dish: Com Tam, why: its only review is negative }

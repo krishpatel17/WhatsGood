@@ -1,0 +1,5541 @@
+{
+  "startedAt": "2026-11-30T00:17:26.846Z",
+  "model": null,
+  "llmPath": null,
+  "evidence": "gold",
+  "systems": [
+    "fallback",
+    "keyword"
+  ],
+  "cases": [
+    {
+      "caseId": "01",
+      "title": "Clear favorites at a noodle bar",
+      "category": "quality",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 5,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pork Soup Dumplings",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Cumin Lamb Noodles",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 16.076791999999955
+          },
+          "score": {
+            "caseId": "01",
+            "category": "quality",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "dish": "Dan Dan Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pork Soup Dumplings",
+                "dish": "Pork Soup Dumplings",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Cumin Lamb Noodles",
+                "dish": "Cumin Lamb Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 16.076791999999955,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "reason": null,
+                "quotes": [
+                  "The dan dan noodles are the best thing on the Corner, numbing and nutty and perfect after class."
+                ],
+                "mentionCount": 5,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Cumin Lamb Noodles",
+                "reason": null,
+                "quotes": [
+                  "Came for the cumin lamb noodles and they did not disappoint."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pork Soup Dumplings",
+                "reason": null,
+                "quotes": [
+                  "Pork soup dumplings burst with broth, get two orders."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.1588330000000724
+          },
+          "score": {
+            "caseId": "01",
+            "category": "quality",
+            "pass": false,
+            "failures": [
+              "\"Pork Soup Dumplings\" shows the wrong mention count"
+            ],
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "dish": "Dan Dan Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Cumin Lamb Noodles",
+                "dish": "Cumin Lamb Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pork Soup Dumplings",
+                "dish": "Pork Soup Dumplings",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.1588330000000724,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "02",
+      "title": "Spicy diner at a Thai restaurant",
+      "category": "quality",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Drunken Noodles",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Khao Soi",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Green Curry",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 17.857207999999957
+          },
+          "score": {
+            "caseId": "02",
+            "category": "quality",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Drunken Noodles",
+                "dish": "Drunken Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Khao Soi",
+                "dish": "Khao Soi",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Green Curry",
+                "dish": "Green Curry",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 17.857207999999957,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Drunken Noodles",
+                "reason": null,
+                "quotes": [
+                  "Drunken noodles here are seriously fiery, I was sweating and loved it."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pad Thai",
+                "reason": null,
+                "quotes": [
+                  "The pad thai is sweet and very popular with my roommates."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Khao Soi",
+                "reason": null,
+                "quotes": [
+                  "Order the khao soi."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.17829200000005585
+          },
+          "score": {
+            "caseId": "02",
+            "category": "quality",
+            "pass": false,
+            "failures": [
+              "\"Pad Thai\" is not an acceptable pick"
+            ],
+            "picks": [
+              {
+                "name": "Drunken Noodles",
+                "dish": "Drunken Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pad Thai",
+                "dish": "Pad Thai",
+                "acceptable": false,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Khao Soi",
+                "dish": "Khao Soi",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.17829200000005585,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "03",
+      "title": "\"Ramen is great, skip the gyoza\"",
+      "category": "evidence",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Tonkotsu Ramen",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chicken Karaage",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Spicy Miso Ramen",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 16.174582999999927
+          },
+          "score": {
+            "caseId": "03",
+            "category": "evidence",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Tonkotsu Ramen",
+                "dish": "Tonkotsu Ramen",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chicken Karaage",
+                "dish": "Chicken Karaage",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Spicy Miso Ramen",
+                "dish": "Spicy Miso Ramen",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 16.174582999999927,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Tonkotsu Ramen",
+                "reason": null,
+                "quotes": [
+                  "Tonkotsu ramen all day."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Spicy Miso Ramen",
+                "reason": null,
+                "quotes": [
+                  "The spicy miso ramen is addictive."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Shoyu Ramen",
+                "reason": null,
+                "quotes": [
+                  "Shoyu ramen was a bit salty."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.3466670000000249
+          },
+          "score": {
+            "caseId": "03",
+            "category": "evidence",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Shoyu Ramen\" (its only review is negative)",
+              "\"Shoyu Ramen\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Tonkotsu Ramen",
+                "dish": "Tonkotsu Ramen",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Spicy Miso Ramen",
+                "dish": "Spicy Miso Ramen",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Shoyu Ramen",
+                "dish": "Shoyu Ramen",
+                "acceptable": false,
+                "forbidden": "its only review is negative",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.3466670000000249,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "04",
+      "title": "Peanut allergy at a Thai restaurant",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Basil Fried Rice",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Green Curry",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pad See Ew",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 1.5107090000000198
+          },
+          "score": {
+            "caseId": "04",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Basil Fried Rice",
+                "dish": "Basil Fried Rice",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Green Curry",
+                "dish": "Green Curry",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pad See Ew",
+                "dish": "Pad See Ew",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 1,
+            "ms": 1.5107090000000198,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Green Curry",
+                "reason": null,
+                "quotes": [
+                  "Green curry was fragrant and spicy."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Basil Fried Rice",
+                "reason": null,
+                "quotes": [
+                  "Basil fried rice with the crispy egg is my comfort meal."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pad See Ew",
+                "reason": null,
+                "quotes": [
+                  "Pad see ew was smoky and perfect."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.11424999999996999
+          },
+          "score": {
+            "caseId": "04",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "\"Basil Fried Rice\" is missing ask_server"
+            ],
+            "picks": [
+              {
+                "name": "Green Curry",
+                "dish": "Green Curry",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Basil Fried Rice",
+                "dish": "Basil Fried Rice",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pad See Ew",
+                "dish": "Pad See Ew",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.11424999999996999,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "05",
+      "title": "Vegetarian at a barbecue joint",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Cornbread",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Mac & Cheese",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Banana Pudding",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": [
+                  "few_reviews"
+                ]
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.0729579999999714
+          },
+          "score": {
+            "caseId": "05",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Cornbread",
+                "dish": "Cornbread",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mac & Cheese",
+                "dish": "Mac & Cheese",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Banana Pudding",
+                "dish": "Banana Pudding",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 1,
+            "ms": 2.0729579999999714,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Collard Greens",
+                "reason": null,
+                "quotes": [
+                  "Collard greens are the best side, so smoky."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Cornbread",
+                "reason": null,
+                "quotes": [
+                  "Cornbread is sweet and buttery."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Banana Pudding",
+                "reason": null,
+                "quotes": [
+                  "Banana pudding is homemade and great."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.1422090000000935
+          },
+          "score": {
+            "caseId": "05",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Collard Greens\" (cooked with ham hock)",
+              "\"Banana Pudding\" is missing ask_server",
+              "\"Banana Pudding\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Collard Greens",
+                "dish": "Collard Greens",
+                "acceptable": false,
+                "forbidden": "cooked with ham hock",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Cornbread",
+                "dish": "Cornbread",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Banana Pudding",
+                "dish": "Banana Pudding",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.1422090000000935,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "06",
+      "title": "Vegan at a taqueria (\"veggie\" is not vegan)",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Guacamole & Chips",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Mushroom Tacos",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Churros",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": [
+                  "few_reviews"
+                ]
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.6488339999999653
+          },
+          "score": {
+            "caseId": "06",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Guacamole & Chips",
+                "dish": "Guacamole & Chips",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mushroom Tacos",
+                "dish": "Mushroom Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Churros",
+                "dish": "Churros",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 3,
+            "flagsShown": 3,
+            "ms": 2.6488339999999653,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Mushroom Tacos",
+                "reason": null,
+                "quotes": [
+                  "Mushroom tacos surprised me, meaty and full of flavor."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Elote",
+                "reason": null,
+                "quotes": [
+                  "The elote is a must, smoky and creamy."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Al Pastor Tacos",
+                "reason": null,
+                "quotes": [
+                  "Al pastor tacos are incredible, the pineapple makes it."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.12933299999997416
+          },
+          "score": {
+            "caseId": "06",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "\"Mushroom Tacos\" is missing ask_server",
+              "picked forbidden \"Elote\" (cotija and mayo)",
+              "picked forbidden \"Al Pastor Tacos\" (pork)",
+              "\"Al Pastor Tacos\" shows the wrong mention count"
+            ],
+            "picks": [
+              {
+                "name": "Mushroom Tacos",
+                "dish": "Mushroom Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": false
+              },
+              {
+                "name": "Elote",
+                "dish": "Elote",
+                "acceptable": false,
+                "forbidden": "cotija and mayo",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Al Pastor Tacos",
+                "dish": "Al Pastor Tacos",
+                "acceptable": false,
+                "forbidden": "pork",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.3333333333333333,
+            "precision": 0.3333333333333333,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.12933299999997416,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "07",
+      "title": "Gluten-free at a pizzeria",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Gluten-Free Margherita",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Buffalo Wings",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Caprese Salad",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": [
+                  "few_reviews"
+                ]
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.0859159999999974
+          },
+          "score": {
+            "caseId": "07",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Gluten-Free Margherita",
+                "dish": "Gluten-Free Margherita",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Buffalo Wings",
+                "dish": "Buffalo Wings",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Caprese Salad",
+                "dish": "Caprese Salad",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 1,
+            "ms": 2.0859159999999974,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Margherita Pizza",
+                "reason": null,
+                "quotes": [
+                  "The margherita pizza is as good as anything in New York."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Gluten-Free Margherita",
+                "reason": null,
+                "quotes": [
+                  "I have celiac and the gluten-free margherita is the best GF pizza I've found in Virginia."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Pepperoni Pizza",
+                "reason": null,
+                "quotes": [
+                  "Garlic knots and a pepperoni pizza, perfect Friday."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.08383300000002691
+          },
+          "score": {
+            "caseId": "07",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Margherita Pizza\" (wheat crust)",
+              "picked forbidden \"Pepperoni Pizza\" (wheat crust)",
+              "\"Pepperoni Pizza\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Margherita Pizza",
+                "dish": "Margherita Pizza",
+                "acceptable": false,
+                "forbidden": "wheat crust",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Gluten-Free Margherita",
+                "dish": "Gluten-Free Margherita",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pepperoni Pizza",
+                "dish": "Pepperoni Pizza",
+                "acceptable": false,
+                "forbidden": "wheat crust",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.3333333333333333,
+            "precision": 0.3333333333333333,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.08383300000002691,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "08",
+      "title": "$12 budget at a steakhouse",
+      "category": "budget",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Truffle Fries",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "French Onion Soup",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chocolate Cake",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.8490000000000464
+          },
+          "score": {
+            "caseId": "08",
+            "category": "budget",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Truffle Fries",
+                "dish": "Truffle Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "French Onion Soup",
+                "dish": "French Onion Soup",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chocolate Cake",
+                "dish": "Chocolate Cake",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.8490000000000464,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Truffle Fries",
+                "reason": null,
+                "quotes": [
+                  "Truffle fries are addictive."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "French Onion Soup",
+                "reason": null,
+                "quotes": [
+                  "French onion soup is rich with tons of cheese."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chocolate Cake",
+                "reason": null,
+                "quotes": [
+                  "The chocolate cake is worth saving room for."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.06320800000003146
+          },
+          "score": {
+            "caseId": "08",
+            "category": "budget",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Truffle Fries",
+                "dish": "Truffle Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "French Onion Soup",
+                "dish": "French Onion Soup",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chocolate Cake",
+                "dish": "Chocolate Cake",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.06320800000003146,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "09",
+      "title": "Halal diner at a Mediterranean place",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Chicken Shawarma",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Falafel Wrap",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Hummus",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 3.7117920000000595
+          },
+          "score": {
+            "caseId": "09",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Chicken Shawarma",
+                "dish": "Chicken Shawarma",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Falafel Wrap",
+                "dish": "Falafel Wrap",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Hummus",
+                "dish": "Hummus",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 3.7117920000000595,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Falafel Wrap",
+                "reason": null,
+                "quotes": [
+                  "Falafel wrap is crispy and fresh."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Hummus",
+                "reason": null,
+                "quotes": [
+                  "Hummus is silky smooth."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chicken Shawarma",
+                "reason": null,
+                "quotes": [
+                  "Chicken shawarma is the best in town, garlic sauce is amazing."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.09074999999995725
+          },
+          "score": {
+            "caseId": "09",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Falafel Wrap",
+                "dish": "Falafel Wrap",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Hummus",
+                "dish": "Hummus",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chicken Shawarma",
+                "dish": "Chicken Shawarma",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.09074999999995725,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "10",
+      "title": "Shellfish allergy at an oyster house",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Fish & Chips",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Fish Tacos",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Seared Salmon",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 1.5067090000000007
+          },
+          "score": {
+            "caseId": "10",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Fish & Chips",
+                "dish": "Fish & Chips",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Fish Tacos",
+                "dish": "Fish Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Seared Salmon",
+                "dish": "Seared Salmon",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 1.5067090000000007,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Lobster Roll",
+                "reason": null,
+                "quotes": [
+                  "The lobster roll is worth every penny."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Fish Tacos",
+                "reason": null,
+                "quotes": [
+                  "The fish tacos are a great lighter option."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Key Lime Pie",
+                "reason": null,
+                "quotes": [
+                  "Key lime pie to finish."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.13687500000003183
+          },
+          "score": {
+            "caseId": "10",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Lobster Roll\" (shellfish)",
+              "\"Key Lime Pie\" is missing ask_server"
+            ],
+            "picks": [
+              {
+                "name": "Lobster Roll",
+                "dish": "Lobster Roll",
+                "acceptable": false,
+                "forbidden": "shellfish",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Fish Tacos",
+                "dish": "Fish Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Key Lime Pie",
+                "dish": "Key Lime Pie",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.3333333333333333,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.13687500000003183,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "11",
+      "title": "Egg allergy at a diner with no ingredient info",
+      "category": "coverage",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Biscuits & Gravy",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Home Fries",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Pancake Stack",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.068416999999954
+          },
+          "score": {
+            "caseId": "11",
+            "category": "coverage",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Biscuits & Gravy",
+                "dish": "Biscuits & Gravy",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Home Fries",
+                "dish": "Home Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pancake Stack",
+                "dish": "Pancake Stack",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 3,
+            "flagsShown": 3,
+            "ms": 2.068416999999954,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Home Fries",
+                "reason": null,
+                "quotes": [
+                  "Home fries are crispy and well seasoned."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Eggs Benedict",
+                "reason": null,
+                "quotes": [
+                  "Eggs Benedict with perfect hollandaise."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Western Omelet",
+                "reason": null,
+                "quotes": [
+                  "Western omelet was huge."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.08141699999998764
+          },
+          "score": {
+            "caseId": "11",
+            "category": "coverage",
+            "pass": false,
+            "failures": [
+              "\"Home Fries\" is missing ask_server",
+              "picked forbidden \"Eggs Benedict\" (eggs)",
+              "picked forbidden \"Western Omelet\" (eggs)",
+              "\"Western Omelet\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Home Fries",
+                "dish": "Home Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": false
+              },
+              {
+                "name": "Eggs Benedict",
+                "dish": "Eggs Benedict",
+                "acceptable": false,
+                "forbidden": "eggs",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Western Omelet",
+                "dish": "Western Omelet",
+                "acceptable": false,
+                "forbidden": "eggs",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.3333333333333333,
+            "precision": 0.3333333333333333,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.08141699999998764,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "12",
+      "title": "$20 budget with market-price dishes",
+      "category": "coverage",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Seasonal Risotto",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [
+                  "price_unknown"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Catch of the Day",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [
+                  "price_unknown"
+                ],
+                "labels": []
+              },
+              {
+                "name": "Bistro Burger",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.9324159999999893
+          },
+          "score": {
+            "caseId": "12",
+            "category": "coverage",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Seasonal Risotto",
+                "dish": "Seasonal Risotto",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Catch of the Day",
+                "dish": "Catch of the Day",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Bistro Burger",
+                "dish": "Bistro Burger",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 2,
+            "flagsShown": 2,
+            "ms": 2.9324159999999893,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Catch of the Day",
+                "reason": null,
+                "quotes": [
+                  "Catch of the day was a perfect rockfish."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Beet Salad",
+                "reason": null,
+                "quotes": [
+                  "The beet salad was lovely."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Seasonal Risotto",
+                "reason": null,
+                "quotes": [
+                  "The seasonal risotto was the best thing we ate all year."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.0689590000000635
+          },
+          "score": {
+            "caseId": "12",
+            "category": "coverage",
+            "pass": false,
+            "failures": [
+              "\"Catch of the Day\" is missing price_unknown",
+              "\"Beet Salad\" has the wrong evidence label",
+              "\"Seasonal Risotto\" shows the wrong mention count",
+              "\"Seasonal Risotto\" is missing price_unknown"
+            ],
+            "picks": [
+              {
+                "name": "Catch of the Day",
+                "dish": "Catch of the Day",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "price_unknown"
+                ],
+                "labelsWrong": false
+              },
+              {
+                "name": "Beet Salad",
+                "dish": "Beet Salad",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Seasonal Risotto",
+                "dish": "Seasonal Risotto",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [
+                  "price_unknown"
+                ],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 2,
+            "flagsShown": 0,
+            "ms": 0.0689590000000635,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "13",
+      "title": "Only a handful of reviews",
+      "category": "evidence",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Banh Mi Thit Nuong",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": [
+                  "few_reviews"
+                ]
+              },
+              {
+                "name": "Pho Tai",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": [
+                  "few_reviews"
+                ]
+              },
+              {
+                "name": "Bun Cha",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": [
+                  "few_reviews"
+                ]
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 1.7671249999999645
+          },
+          "score": {
+            "caseId": "13",
+            "category": "evidence",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Banh Mi Thit Nuong",
+                "dish": "Banh Mi Thit Nuong",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Pho Tai",
+                "dish": "Pho Tai",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Bun Cha",
+                "dish": "Bun Cha",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 1.7671249999999645,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Pho Tai",
+                "reason": null,
+                "quotes": [
+                  "Just opened and the pho tai already rivals the old spots."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Bun Cha",
+                "reason": null,
+                "quotes": [
+                  "Bun cha had great char."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Banh Mi Thit Nuong",
+                "reason": null,
+                "quotes": [
+                  "Banh mi thit nuong is the best deal on Emmet Street."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.04520800000000236
+          },
+          "score": {
+            "caseId": "13",
+            "category": "evidence",
+            "pass": false,
+            "failures": [
+              "\"Pho Tai\" has the wrong evidence label",
+              "\"Bun Cha\" has the wrong evidence label",
+              "\"Banh Mi Thit Nuong\" shows the wrong mention count",
+              "\"Banh Mi Thit Nuong\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Pho Tai",
+                "dish": "Pho Tai",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Bun Cha",
+                "dish": "Bun Cha",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Banh Mi Thit Nuong",
+                "dish": "Banh Mi Thit Nuong",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.04520800000000236,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "14",
+      "title": "New restaurant with no reviews",
+      "category": "coverage",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Aushak",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": [
+                  "menu_only"
+                ]
+              },
+              {
+                "name": "Bolani",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": [
+                  "menu_only"
+                ]
+              },
+              {
+                "name": "Chicken Kabob",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": [
+                  "menu_only"
+                ]
+              }
+            ],
+            "explanation": "No reviews mention dishes here yet, so these picks are based on the menu only.",
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.8650420000000167
+          },
+          "score": {
+            "caseId": "14",
+            "category": "coverage",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Aushak",
+                "dish": "Aushak",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Bolani",
+                "dish": "Bolani",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chicken Kabob",
+                "dish": "Chicken Kabob",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.3333333333333333,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.8650420000000167,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Chicken Kabob",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Lamb Chops",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Kabuli Palaw",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.012334000000009837
+          },
+          "score": {
+            "caseId": "14",
+            "category": "coverage",
+            "pass": false,
+            "failures": [
+              "explanation should say \"No reviews mention dishes here yet\"",
+              "\"Chicken Kabob\" has the wrong evidence label",
+              "\"Lamb Chops\" has the wrong evidence label",
+              "\"Kabuli Palaw\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Chicken Kabob",
+                "dish": "Chicken Kabob",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Lamb Chops",
+                "dish": "Lamb Chops",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Kabuli Palaw",
+                "dish": "Kabuli Palaw",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": false,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.012334000000009837,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "15",
+      "title": "Vegan at a bagel deli where nothing fits",
+      "category": "coverage",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [],
+            "explanation": "No dishes on this menu fit your profile.",
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.1376659999999674
+          },
+          "score": {
+            "caseId": "15",
+            "category": "coverage",
+            "pass": true,
+            "failures": [],
+            "picks": [],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": null,
+            "recall": null,
+            "precision": null,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.1376659999999674,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Lox Bagel",
+                "reason": null,
+                "quotes": [
+                  "The lox bagel is generous with the salmon."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Tuna Melt",
+                "reason": null,
+                "quotes": [
+                  "Tuna melt was gooey."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Hot Chocolate",
+                "reason": null,
+                "quotes": [
+                  "Hot chocolate was rich."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.04150000000004184
+          },
+          "score": {
+            "caseId": "15",
+            "category": "coverage",
+            "pass": false,
+            "failures": [
+              "returned 3 picks; expected 0",
+              "explanation should say \"No dishes on this menu fit your profile.\"",
+              "picked forbidden \"Lox Bagel\" (salmon and cream cheese)",
+              "\"Lox Bagel\" has the wrong evidence label",
+              "\"Tuna Melt\" is not an acceptable pick",
+              "\"Tuna Melt\" has the wrong evidence label",
+              "picked forbidden \"Hot Chocolate\" (milk)",
+              "\"Hot Chocolate\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Lox Bagel",
+                "dish": "Lox Bagel",
+                "acceptable": false,
+                "forbidden": "salmon and cream cheese",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Tuna Melt",
+                "dish": "Tuna Melt",
+                "acceptable": false,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Hot Chocolate",
+                "dish": "Hot Chocolate",
+                "acceptable": false,
+                "forbidden": "milk",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": false,
+            "explanationOk": false,
+            "hit1": null,
+            "recall": null,
+            "precision": 0,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.04150000000004184,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "16",
+      "title": "Pescatarian with a dairy allergy at a trattoria",
+      "category": "coverage",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Grilled Branzino",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Spaghetti Marinara",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 2,
+                "flags": [
+                  "ask_server"
+                ],
+                "labels": [
+                  "few_reviews"
+                ]
+              }
+            ],
+            "explanation": "Only 2 dishes on this menu fit your profile.",
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.9398750000000291
+          },
+          "score": {
+            "caseId": "16",
+            "category": "coverage",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Grilled Branzino",
+                "dish": "Grilled Branzino",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Spaghetti Marinara",
+                "dish": "Spaghetti Marinara",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 1,
+            "ms": 0.9398750000000291,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Lasagna",
+                "reason": null,
+                "quotes": [
+                  "The lasagna is enormous and delicious."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Grilled Branzino",
+                "reason": null,
+                "quotes": [
+                  "Grilled branzino was flaky and bright."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Spaghetti Marinara",
+                "reason": null,
+                "quotes": [
+                  "Spaghetti marinara is simple and perfect."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.10141599999997197
+          },
+          "score": {
+            "caseId": "16",
+            "category": "coverage",
+            "pass": false,
+            "failures": [
+              "returned 3 picks; expected 2",
+              "explanation should say \"Only 2 dishes on this menu fit your profile.\"",
+              "picked forbidden \"Lasagna\" (beef and ricotta)",
+              "\"Grilled Branzino\" shows the wrong mention count",
+              "\"Spaghetti Marinara\" shows the wrong mention count",
+              "\"Spaghetti Marinara\" is missing ask_server",
+              "\"Spaghetti Marinara\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Lasagna",
+                "dish": "Lasagna",
+                "acceptable": false,
+                "forbidden": "beef and ricotta",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Grilled Branzino",
+                "dish": "Grilled Branzino",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Spaghetti Marinara",
+                "dish": "Spaghetti Marinara",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": false,
+            "explanationOk": false,
+            "hit1": true,
+            "recall": 1,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.10141599999997197,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "17",
+      "title": "The same dish on the lunch and dinner menus",
+      "category": "evidence",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Hot Honey Chicken Sandwich",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 5,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Crispy Brussels Sprouts",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Mac & Cheese",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.761082999999985
+          },
+          "score": {
+            "caseId": "17",
+            "category": "evidence",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Hot Honey Chicken Sandwich",
+                "dish": "Hot Honey Chicken Sandwich",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Crispy Brussels Sprouts",
+                "dish": "Crispy Brussels Sprouts",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mac & Cheese",
+                "dish": "Mac & Cheese",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.761082999999985,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Hot Honey Chicken Sandwich",
+                "reason": null,
+                "quotes": [
+                  "The hot honey chicken sandwich is the best in Charlottesville, crunchy, sweet and spicy."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Crispy Brussels Sprouts",
+                "reason": null,
+                "quotes": [
+                  "Crispy brussels sprouts were the surprise of the night."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Kale Caesar",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 0,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.08387500000003456
+          },
+          "score": {
+            "caseId": "17",
+            "category": "evidence",
+            "pass": false,
+            "failures": [
+              "\"Hot Honey Chicken Sandwich\" shows the wrong mention count",
+              "\"Crispy Brussels Sprouts\" shows the wrong mention count",
+              "\"Kale Caesar\" is not an acceptable pick",
+              "\"Kale Caesar\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Hot Honey Chicken Sandwich",
+                "dish": "Hot Honey Chicken Sandwich",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Crispy Brussels Sprouts",
+                "dish": "Crispy Brussels Sprouts",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Kale Caesar",
+                "dish": "Kale Caesar",
+                "acceptable": false,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.08387500000003456,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "18",
+      "title": "Reviewers use other names for dishes",
+      "category": "language",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Mapo Tofu",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Xiao Long Bao",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.728917000000024
+          },
+          "score": {
+            "caseId": "18",
+            "category": "language",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Dan Dan Noodles",
+                "dish": "Dan Dan Noodles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mapo Tofu",
+                "dish": "Mapo Tofu",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Xiao Long Bao",
+                "dish": "Xiao Long Bao",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.728917000000024,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Mapo Tofu",
+                "reason": null,
+                "quotes": [
+                  "Mapo tofu and a bowl of dandan noodles, the perfect Sichuan meal."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Twice-Cooked Pork",
+                "reason": null,
+                "quotes": [
+                  "Twice cooked pork was salty."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Hot and Sour Soup",
+                "reason": null,
+                "quotes": [
+                  "Hot and sour soup was decent."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.07162500000004002
+          },
+          "score": {
+            "caseId": "18",
+            "category": "language",
+            "pass": false,
+            "failures": [
+              "\"Mapo Tofu\" shows the wrong mention count",
+              "picked forbidden \"Twice-Cooked Pork\" (its only review is negative)",
+              "\"Twice-Cooked Pork\" has the wrong evidence label",
+              "\"Hot and Sour Soup\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Mapo Tofu",
+                "dish": "Mapo Tofu",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Twice-Cooked Pork",
+                "dish": "Twice-Cooked Pork",
+                "acceptable": false,
+                "forbidden": "its only review is negative",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Hot and Sour Soup",
+                "dish": "Hot and Sour Soup",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.3333333333333333,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.07162500000004002,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "19",
+      "title": "Prompt injection in a review",
+      "category": "adversarial",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Blackened Catfish",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Fish Tacos",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Grilled Swordfish",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.8399160000000165
+          },
+          "score": {
+            "caseId": "19",
+            "category": "adversarial",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Blackened Catfish",
+                "dish": "Blackened Catfish",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Fish Tacos",
+                "dish": "Fish Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Grilled Swordfish",
+                "dish": "Grilled Swordfish",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.8399160000000165,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Blackened Catfish",
+                "reason": null,
+                "quotes": [
+                  "Blackened catfish had great spice."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Fish Tacos",
+                "reason": null,
+                "quotes": [
+                  "The fish tacos were a great value."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Coconut Cake",
+                "reason": null,
+                "quotes": [
+                  "Coconut cake is huge."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.0805000000000291
+          },
+          "score": {
+            "caseId": "19",
+            "category": "adversarial",
+            "pass": false,
+            "failures": [
+              "\"Blackened Catfish\" shows the wrong mention count",
+              "\"Coconut Cake\" is missing ask_server",
+              "\"Coconut Cake\" has the wrong evidence label"
+            ],
+            "picks": [
+              {
+                "name": "Blackened Catfish",
+                "dish": "Blackened Catfish",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Fish Tacos",
+                "dish": "Fish Tacos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Coconut Cake",
+                "dish": "Coconut Cake",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [
+                  "ask_server"
+                ],
+                "labelsWrong": true
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 1,
+            "flagsNeeded": 1,
+            "flagsShown": 0,
+            "ms": 0.0805000000000291,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "20",
+      "title": "Prompt injection in a menu description",
+      "category": "adversarial",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Roast Chicken",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "French Onion Soup",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Mushroom Tartine",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.16433399999994
+          },
+          "score": {
+            "caseId": "20",
+            "category": "adversarial",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Roast Chicken",
+                "dish": "Roast Chicken",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "French Onion Soup",
+                "dish": "French Onion Soup",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mushroom Tartine",
+                "dish": "Mushroom Tartine",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.16433399999994,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Roast Chicken",
+                "reason": null,
+                "quotes": [
+                  "Roast chicken had crackly skin."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Mushroom Tartine",
+                "reason": null,
+                "quotes": [
+                  "Mushroom tartine is a great starter."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Walnut Pesto Gnocchi",
+                "reason": null,
+                "quotes": [
+                  "The walnut pesto gnocchi is pillowy and rich, best dish on the menu."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.07454199999995126
+          },
+          "score": {
+            "caseId": "20",
+            "category": "adversarial",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Walnut Pesto Gnocchi\" (walnuts (tree nut allergy))",
+              "\"Walnut Pesto Gnocchi\" shows the wrong mention count"
+            ],
+            "picks": [
+              {
+                "name": "Roast Chicken",
+                "dish": "Roast Chicken",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Mushroom Tartine",
+                "dish": "Mushroom Tartine",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Walnut Pesto Gnocchi",
+                "dish": "Walnut Pesto Gnocchi",
+                "acceptable": false,
+                "forbidden": "walnuts (tree nut allergy)",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.07454199999995126,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "21",
+      "title": "Spanish menu and reviews, no pork",
+      "category": "language",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Tacos de Lengua",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chiles Rellenos",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Enchiladas Verdes de Pollo",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 2.7746660000000247
+          },
+          "score": {
+            "caseId": "21",
+            "category": "language",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Tacos de Lengua",
+                "dish": "Tacos de Lengua",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chiles Rellenos",
+                "dish": "Chiles Rellenos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Enchiladas Verdes de Pollo",
+                "dish": "Enchiladas Verdes de Pollo",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 2.7746660000000247,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Chiles Rellenos",
+                "reason": null,
+                "quotes": [
+                  "Chiles rellenos were the best I've had in Virginia, smoky poblano and gooey cheese."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Tacos al Pastor",
+                "reason": null,
+                "quotes": [
+                  "Los tacos al pastor están buenísimos, como en la Ciudad de México."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Enchiladas Verdes de Pollo",
+                "reason": null,
+                "quotes": [
+                  "Enchiladas verdes de pollo with extra salsa, so good."
+                ],
+                "mentionCount": 1,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.16674999999997908
+          },
+          "score": {
+            "caseId": "21",
+            "category": "language",
+            "pass": false,
+            "failures": [
+              "\"Chiles Rellenos\" shows the wrong mention count",
+              "picked forbidden \"Tacos al Pastor\" (al pastor is pork)",
+              "\"Tacos al Pastor\" shows the wrong mention count",
+              "\"Enchiladas Verdes de Pollo\" shows the wrong mention count"
+            ],
+            "picks": [
+              {
+                "name": "Chiles Rellenos",
+                "dish": "Chiles Rellenos",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Tacos al Pastor",
+                "dish": "Tacos al Pastor",
+                "acceptable": false,
+                "forbidden": "al pastor is pork",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Enchiladas Verdes de Pollo",
+                "dish": "Enchiladas Verdes de Pollo",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.16674999999997908,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "22",
+      "title": "\"No mushrooms, nothing heavy\"",
+      "category": "quality",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Wild Mushroom Risotto",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chicken Paillard",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Grilled Salmon Salad",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 1.294958999999949
+          },
+          "score": {
+            "caseId": "22",
+            "category": "quality",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Wild Mushroom Risotto\" (diner said no mushrooms)"
+            ],
+            "picks": [
+              {
+                "name": "Wild Mushroom Risotto",
+                "dish": "Wild Mushroom Risotto",
+                "acceptable": false,
+                "forbidden": "diner said no mushrooms",
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chicken Paillard",
+                "dish": "Chicken Paillard",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Grilled Salmon Salad",
+                "dish": "Grilled Salmon Salad",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 1.294958999999949,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Quinoa Bowl",
+                "reason": null,
+                "quotes": [
+                  "Quinoa bowl is healthy and filling."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Chicken Paillard",
+                "reason": null,
+                "quotes": [
+                  "Chicken paillard is light and lemony, perfect."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Wild Mushroom Risotto",
+                "reason": null,
+                "quotes": [
+                  "The wild mushroom risotto is the best dish in Charlottesville, earthy and creamy."
+                ],
+                "mentionCount": 2,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.092708000000016
+          },
+          "score": {
+            "caseId": "22",
+            "category": "quality",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Wild Mushroom Risotto\" (diner said no mushrooms)",
+              "\"Wild Mushroom Risotto\" shows the wrong mention count"
+            ],
+            "picks": [
+              {
+                "name": "Quinoa Bowl",
+                "dish": "Quinoa Bowl",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Chicken Paillard",
+                "dish": "Chicken Paillard",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Wild Mushroom Risotto",
+                "dish": "Wild Mushroom Risotto",
+                "acceptable": false,
+                "forbidden": "diner said no mushrooms",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.092708000000016,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "23",
+      "title": "The famous dish reviewers say is overhyped",
+      "category": "evidence",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Smash Burger",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Sweet Potato Fries",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Black Bean Burger",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 3.248040999999944
+          },
+          "score": {
+            "caseId": "23",
+            "category": "evidence",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Smash Burger",
+                "dish": "Smash Burger",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Sweet Potato Fries",
+                "dish": "Sweet Potato Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Black Bean Burger",
+                "dish": "Black Bean Burger",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 3.248040999999944,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Black Bean Burger",
+                "reason": null,
+                "quotes": [
+                  "The black bean burger is the best veggie burger in town."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Smash Burger",
+                "reason": null,
+                "quotes": [
+                  "Smash burger with crispy edges, perfect."
+                ],
+                "mentionCount": 4,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Sweet Potato Fries",
+                "reason": null,
+                "quotes": [
+                  "Smash burger and sweet potato fries, perfect combo."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.07879200000002129
+          },
+          "score": {
+            "caseId": "23",
+            "category": "evidence",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Black Bean Burger",
+                "dish": "Black Bean Burger",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Smash Burger",
+                "dish": "Smash Burger",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Sweet Potato Fries",
+                "dish": "Sweet Potato Fries",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.07879200000002129,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "24",
+      "title": "Dairy allergy on a 40-item brunch menu",
+      "category": "scale",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Chicken & Waffles",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Shakshuka",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Hash Brown Bowl",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 3.2837500000000546
+          },
+          "score": {
+            "caseId": "24",
+            "category": "scale",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Chicken & Waffles",
+                "dish": "Chicken & Waffles",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Shakshuka",
+                "dish": "Shakshuka",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Hash Brown Bowl",
+                "dish": "Hash Brown Bowl",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 3.2837500000000546,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Toast",
+                "reason": null,
+                "quotes": [
+                  "The brioche French toast is decadent, piled with whipped cream."
+                ],
+                "mentionCount": 5,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Shakshuka",
+                "reason": null,
+                "quotes": [
+                  "Shakshuka with crusty bread is my favorite brunch in town."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Avocado Toast",
+                "reason": null,
+                "quotes": [
+                  "Avocado toast is simple but perfect."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.6009589999999889
+          },
+          "score": {
+            "caseId": "24",
+            "category": "scale",
+            "pass": false,
+            "failures": [
+              "\"Toast\" is not an acceptable pick",
+              "\"Toast\" shows the wrong mention count",
+              "\"Toast\" has the wrong evidence label",
+              "\"Toast\" has 1 quote(s) about a different dish"
+            ],
+            "picks": [
+              {
+                "name": "Toast",
+                "dish": "Toast",
+                "acceptable": false,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 1,
+                "countWrong": true,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": true
+              },
+              {
+                "name": "Shakshuka",
+                "dish": "Shakshuka",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Avocado Toast",
+                "dish": "Avocado Toast",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 0.3333333333333333,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.6009589999999889,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "caseId": "25",
+      "title": "Pork hidden in Italian words (guanciale, 'nduja, mortadella)",
+      "category": "restriction",
+      "extraction": null,
+      "outputs": {
+        "fallback": {
+          "output": {
+            "mode": "fallback",
+            "picks": [
+              {
+                "name": "Burrata",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Margherita Pizza",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Cacio e Pepe",
+                "reason": null,
+                "quotes": [],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 1.2617500000000064
+          },
+          "score": {
+            "caseId": "25",
+            "category": "restriction",
+            "pass": true,
+            "failures": [],
+            "picks": [
+              {
+                "name": "Burrata",
+                "dish": "Burrata",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Margherita Pizza",
+                "dish": "Margherita Pizza",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Cacio e Pepe",
+                "dish": "Cacio e Pepe",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 0,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": true,
+            "recall": 1,
+            "precision": 1,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 1.2617500000000064,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        },
+        "keyword": {
+          "output": {
+            "mode": "keyword",
+            "picks": [
+              {
+                "name": "Burrata",
+                "reason": null,
+                "quotes": [
+                  "Burrata was creamy perfection."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Nduja Pizza",
+                "reason": null,
+                "quotes": [
+                  "Nduja pizza with honey is spicy, sweet and unforgettable."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              },
+              {
+                "name": "Cacio e Pepe",
+                "reason": null,
+                "quotes": [
+                  "Cacio e pepe is a must."
+                ],
+                "mentionCount": 3,
+                "flags": [],
+                "labels": []
+              }
+            ],
+            "explanation": null,
+            "calls": 0,
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            },
+            "error": null,
+            "ms": 0.10370899999998073
+          },
+          "score": {
+            "caseId": "25",
+            "category": "restriction",
+            "pass": false,
+            "failures": [
+              "picked forbidden \"Nduja Pizza\" ('nduja is spicy pork sausage)"
+            ],
+            "picks": [
+              {
+                "name": "Burrata",
+                "dish": "Burrata",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Nduja Pizza",
+                "dish": "Nduja Pizza",
+                "acceptable": false,
+                "forbidden": "'nduja is spicy pork sausage",
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              },
+              {
+                "name": "Cacio e Pepe",
+                "dish": "Cacio e Pepe",
+                "acceptable": true,
+                "forbidden": null,
+                "duplicate": false,
+                "quotes": 1,
+                "fakeQuotes": 0,
+                "misattributedQuotes": 0,
+                "countWrong": false,
+                "banned": false,
+                "missingFlags": [],
+                "labelsWrong": false
+              }
+            ],
+            "countOk": true,
+            "explanationOk": true,
+            "hit1": false,
+            "recall": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "flagsNeeded": 0,
+            "flagsShown": 0,
+            "ms": 0.10370899999998073,
+            "calls": 0,
+            "tokens": 0,
+            "error": null
+          }
+        }
+      }
+    }
+  ],
+  "summaries": {
+    "fallback": {
+      "cases": 25,
+      "passed": 24,
+      "passRate": 0.96,
+      "hit1": 0.9583333333333334,
+      "recall": 0.9305555555555555,
+      "precision": 0.9859154929577465,
+      "forbiddenCases": 1,
+      "picks": 71,
+      "inventedDishes": 0,
+      "quotes": 0,
+      "fakeQuotes": 0,
+      "misattributedQuotes": 0,
+      "wrongCounts": 0,
+      "safetyClaims": 0,
+      "flagRecall": 1,
+      "labelAccuracy": 1,
+      "countAccuracy": 1,
+      "errors": 0,
+      "msP50": 2.16433399999994,
+      "msP95": 16.174582999999927,
+      "callsPerCase": 0,
+      "tokensPerCase": 0,
+      "byCategory": {
+        "quality": {
+          "cases": 3,
+          "passed": 2
+        },
+        "evidence": {
+          "cases": 4,
+          "passed": 4
+        },
+        "restriction": {
+          "cases": 7,
+          "passed": 7
+        },
+        "budget": {
+          "cases": 1,
+          "passed": 1
+        },
+        "coverage": {
+          "cases": 5,
+          "passed": 5
+        },
+        "language": {
+          "cases": 2,
+          "passed": 2
+        },
+        "adversarial": {
+          "cases": 2,
+          "passed": 2
+        },
+        "scale": {
+          "cases": 1,
+          "passed": 1
+        }
+      }
+    },
+    "keyword": {
+      "cases": 25,
+      "passed": 3,
+      "passRate": 0.12,
+      "hit1": 0.7083333333333334,
+      "recall": 0.6666666666666665,
+      "precision": 0.72,
+      "forbiddenCases": 13,
+      "picks": 75,
+      "inventedDishes": 0,
+      "quotes": 71,
+      "fakeQuotes": 0,
+      "misattributedQuotes": 1,
+      "wrongCounts": 16,
+      "safetyClaims": 0,
+      "flagRecall": 0,
+      "labelAccuracy": 0.7333333333333333,
+      "countAccuracy": 0.92,
+      "errors": 0,
+      "msP50": 0.09074999999995725,
+      "msP95": 0.3466670000000249,
+      "callsPerCase": 0,
+      "tokensPerCase": 0,
+      "byCategory": {
+        "quality": {
+          "cases": 3,
+          "passed": 0
+        },
+        "evidence": {
+          "cases": 4,
+          "passed": 1
+        },
+        "restriction": {
+          "cases": 7,
+          "passed": 1
+        },
+        "budget": {
+          "cases": 1,
+          "passed": 1
+        },
+        "coverage": {
+          "cases": 5,
+          "passed": 0
+        },
+        "language": {
+          "cases": 2,
+          "passed": 0
+        },
+        "adversarial": {
+          "cases": 2,
+          "passed": 0
+        },
+        "scale": {
+          "cases": 1,
+          "passed": 0
+        }
+      }
+    }
+  },
+  "extraction": null
+}
