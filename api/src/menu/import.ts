@@ -13,9 +13,44 @@ import { checkPdf } from "./pdf-check";
 
 export const MAX_ATTEMPTS = 3;
 
-export type ImportDeps = { db: Db; blobs: Blobs; llm: Llm; fetch: typeof fetch; signal?: AbortSignal };
+/**
+ * Reads the text printed in a menu PDF or image (local OCR). Returns null when nothing legible was found.
+ * Only local scripts supply it; the deployed Worker has no OCR, so its PDF and image imports stay unverified.
+ */
+export type Ocr = (bytes: Uint8Array, contentType: string) => Promise<string | null>;
 
-/** Why an import was held when its dishes could not be checked against page text (PDF or image menu). */
+export type ImportDeps = { db: Db; blobs: Blobs; llm: Llm; fetch: typeof fetch; signal?: AbortSignal; ocr?: Ocr };
+
+// Fewer letters than this in an OCR result means the file was not legible as text.
+export const MIN_OCR_LETTERS = 40;
+
+/** OCR text of a menu file, or null when it is missing or too short to check dish names against. */
+export async function ocrText(ocr: Ocr | undefined, bytes: Uint8Array, contentType: string): Promise<string | null> {
+  if (!ocr) return null;
+  const text = await ocr(bytes, contentType).catch(() => null);
+  return text && (text.match(/\p{L}/gu) ?? []).length >= MIN_OCR_LETTERS ? text : null;
+}
+
+const decodeBase64 = (data: string) => Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+
+/**
+ * The text dish names are checked against: the page text, plus the OCR text of every menu picture or PDF
+ * the model was shown. Null (unverifiable) when any of those could not be read.
+ */
+async function verifiableText(ocr: Ocr | undefined, src: FetchedSource, pageText: string | null, images: LlmContent[]): Promise<string | null> {
+  if (pageText === null) return ocrText(ocr, src.bytes, src.contentType);
+  if (!images.length) return pageText;
+  const parts = [pageText];
+  for (const img of images) {
+    if (img.type !== "image") return null;
+    const text = await ocrText(ocr, decodeBase64(img.data), img.mediaType);
+    if (text === null) return null;
+    parts.push(text);
+  }
+  return parts.join("\n");
+}
+
+/** Why an import was held when its dishes could not be checked against page text (PDF or image menu without legible OCR text). */
 export const UNVERIFIED = "dishes could not be checked against the source text (PDF or image menu), so the menu was held for review";
 
 export type ImportResult = {
@@ -139,8 +174,8 @@ async function extractPdfPages(llm: Llm, src: FetchedSource, pages: { bytes: Uin
 }
 
 /**
- * requireVerified holds a menu for review when its dish names cannot be checked against page text, as for PDFs
- * and image menus. Bulk imports set it; the app's own import route keeps PDF and image imports working.
+ * requireVerified holds a menu for review when its dish names cannot be checked against source text, as for PDFs
+ * and image menus without a legible OCR text (deps.ocr). Bulk imports set it; the app's own import route keeps PDF and image imports working.
  */
 export async function importMenu(deps: ImportDeps, input: { restaurantId: string; url: string; requireVerified?: boolean }, validate?: Validate): Promise<ImportResult> {
   const { signal } = deps;
@@ -163,9 +198,11 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   const images = text !== null && priceCount(html) < MIN_PRICES ? await fetchMenuImages(fetcher, findPageImages(html, src.url)) : [];
   signal?.throwIfAborted();
   // The layout count comes from page text, which says nothing about a menu in an image.
-  // Names can only be checked against page text when the menu is in that text, not in a PDF or a picture.
-  const sourceText = text === null || images.length ? null : text;
-  const check = validate ?? validateMenu(sourceText === null ? null : layoutItemCount(sourceText), sourceText);
+  const layoutText = text === null || images.length ? null : text;
+  // Names can be checked against page text, or against OCR text of a PDF or picture when a local OCR is supplied.
+  const sourceText = await verifiableText(deps.ocr, src, text, images);
+  signal?.throwIfAborted();
+  const check = validate ?? validateMenu(layoutText === null ? null : layoutItemCount(layoutText), sourceText);
   const log = attemptLogger(deps.db, input.restaurantId, input.url);
   const pages = src.kind === "pdf" ? await pdfPageInputs(src.bytes) : [];
   signal?.throwIfAborted();
