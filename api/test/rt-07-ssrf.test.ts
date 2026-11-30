@@ -151,3 +151,16 @@ describe("RT-07 DNS-over-HTTPS resolver", () => {
     await expect(assertPublicHost("menu.example", broken)).rejects.toThrow(/could not be resolved/);
   });
 });
+
+describe("RT-07 disguised IP literals", () => {
+  it.each(["http://2130706433/", "http://0x7f000001/", "http://017700000001/", "http://0x7f.1/", "http://127.1/", "http://0177.0.0.1/", "http://0251.0376.0251.0376/", "http://169.254.169.254./", "http://[::ffff:127.0.0.1]/", "http://[::ffff:7f00:1]/", "http://①②⑦.0.0.1/"])(
+    "[ai] decimal, octal, hex, short, trailing-dot, IPv4-mapped and full-width host %s is refused before DNS or network",
+    async (url) => {
+      const network = vi.fn();
+      const resolve = vi.fn(async () => [PUBLIC_TEST_IP]);
+      await expect(fetchSource(network, url, { resolve })).rejects.toThrow(SourceRejectedError);
+      await expect(fetchSource(vi.fn().mockResolvedValueOnce(redirect(encodeURI(url))), "https://menu.example/", { resolve })).rejects.toThrow(SourceRejectedError);
+      expect(network).not.toHaveBeenCalled();
+    },
+  );
+});
