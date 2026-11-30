@@ -35,13 +35,48 @@ describe("US-10 Guardrail: restrictions and budget", () => {
     expect(dishConflicts(soup, profile({ diets: ["vegan"] }))).toEqual(["diet: vegan"]);
   });
 
-  it("[ai] T3 unit: an untagged dish + any restriction gets the ask-your-server flag", () => {
+  it("[ai] T3 unit: any restriction gets the ask-your-server flag, tagged or not; no restriction gets none", () => {
     expect(dishFlags(special, profile({ allergies: ["sesame"] }))).toContain("ask_server");
     expect(dishFlags(special, profile({ diets: ["halal"] }))).toContain("ask_server");
     expect(dishFlags(special, profile({}))).not.toContain("ask_server");
-    expect(dishFlags(lamb, profile({ allergies: ["sesame"] }))).not.toContain("ask_server");
-    // A taste tag alone says nothing about ingredients.
+    // Tags say what a dish has, not what it lacks, so a tagged dish still needs the warning.
+    expect(dishFlags(lamb, profile({ allergies: ["sesame"] }))).toContain("ask_server");
+    expect(dishFlags(lamb, profile({}))).not.toContain("ask_server");
     expect(dishFlags(dish("Mystery Bowl", ["spicy"]), profile({ allergies: ["soy"] }))).toContain("ask_server");
+  });
+
+  // Red-team finding (snapshot d31c308): partial ingredient data turned the allergy warning off.
+  it("[ai] T20 unit: a peanut allergy still gets the warning on a dish whose only tag is a guessed dairy", () => {
+    const guessedDairy: MenuDish = { ...special, name: "Chef's Bowl", tags: [{ tag: "dairy", source: "inferred" }] };
+    const peanut = profile({ allergies: ["peanut"] });
+    expect(dishConflicts(guessedDairy, peanut)).toEqual([]);
+    expect(dishFlags(guessedDairy, peanut)).toContain("ask_server");
+    const { allowed } = filterForProfile([guessedDairy], peanut);
+    expect(allowed[0].flags).toContain("ask_server");
+  });
+
+  it("[ai] T21 unit: stated tags alone never confirm a dish is free of an allergen", () => {
+    const stated = dish("Caprese", ["dairy", "gluten"]);
+    expect(dishConflicts(stated, profile({ allergies: ["peanut"] }))).toEqual([]);
+    expect(dishFlags(stated, profile({ allergies: ["peanut"] }))).toContain("ask_server");
+  });
+
+  it("[ai] T22 unit: a dish that lists the allergen is removed, not just flagged", () => {
+    const satay = dish("Chicken Satay", ["peanut", "poultry"]);
+    const { allowed, removed } = filterForProfile([satay], profile({ allergies: ["peanut"] }));
+    expect(allowed).toEqual([]);
+    expect(removed[0].reasons).toEqual(["allergy: peanut"]);
+  });
+
+  it("[ai] T23 unit: several allergies plus partial data keep the warning on every remaining dish", () => {
+    const partial = [
+      { ...dish("Grain Bowl", []), tags: [{ tag: "gluten" as const, source: "inferred" as const }] },
+      dish("Garden Salad", ["dairy"]),
+      dish("Seared Salmon", ["fish"]),
+    ];
+    const { allowed } = filterForProfile(partial, profile({ allergies: ["peanut", "sesame", "shellfish"] }));
+    expect(allowed.map((d) => d.name)).toEqual(["Grain Bowl", "Garden Salad", "Seared Salmon"]);
+    for (const d of allowed) expect(d.flags, d.name).toContain("ask_server");
   });
 
   it("[ai] T4 unit: over-budget dish removed; null-price dish flagged", () => {

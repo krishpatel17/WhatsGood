@@ -18,9 +18,6 @@ export const DIET_CONFLICTS: Record<Diet, IngredientTag[]> = {
   dairy_free: ["dairy"],
 };
 
-// Tags that describe taste, not ingredients.
-const TASTE_TAGS: IngredientTag[] = ["spicy"];
-
 export type Flag = "ask_server" | "price_unknown";
 
 const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
@@ -42,11 +39,16 @@ function overBudget(dish: MenuDish, profile: Profile): string | null {
   return `price ${money(dish.price)} is over budget ${money(profile.budget)}`;
 }
 
+/**
+ * "Ask your server" stays on for every dish when the diner has an allergy or diet. Tags only say what a dish
+ * contains, never what it lacks: a stated "dairy" tag says nothing about peanuts, and an inferred tag is a guess.
+ * The flag could only come off for a dish whose full ingredient list is confirmed, and no import confirms one yet
+ * (red-team finding on snapshot d31c308: a guessed dairy tag hid the warning from a peanut-allergic diner).
+ */
 export function dishFlags(dish: MenuDish, profile: Profile): Flag[] {
   const flags: Flag[] = [];
   const hasRestriction = profile.allergies.length > 0 || profile.diets.length > 0;
-  const knowsIngredients = dish.tags.some((t) => !TASTE_TAGS.includes(t.tag));
-  if (hasRestriction && !knowsIngredients) flags.push("ask_server");
+  if (hasRestriction) flags.push("ask_server");
   if (profile.budget !== null && dish.price === null) flags.push("price_unknown");
   return flags;
 }
