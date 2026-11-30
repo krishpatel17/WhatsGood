@@ -8,7 +8,7 @@ Pick a restaurant or import its menu. Get up to three dishes for your preference
 
 ## How it works
 
-**Choose / scan → set allergies, diet, budget & taste → get picks → rate your meal**
+**Set allergies, diet, budget & taste → choose / scan → get picks → rate your meal**
 
 ![Architecture: Next.js frontend calls the Hono Worker, which uses D1, R2 and Claude; Apify supplies restaurant reviews.](docs/assets/architecture.svg)
 
@@ -74,15 +74,15 @@ For Claude use `LLM_BRIDGE_PROVIDER=claude` and port 8790; an existing URL witho
 
 ## Tests & metrics
 
-**382 automated cases** · **363/363 unit + integration passed** · **19/19 browser passed**
+**524 automated cases** · **505/505 unit + integration passed** · **19/19 browser passed**
 
-Measured **2026-11-05** · [Passing CI](https://github.com/krishpatel17/WhatsGood/actions/runs/42038050531)
+Measured **2026-11-29** · [Passing CI](https://github.com/krishpatel17/WhatsGood/actions/runs/46328434626)
 
 This is the published main-branch measurement. Dual-bridge validation results are recorded in [the bridge guide](docs/local-bridges.md#validation-record).
 
 | Layer | Cases | How / what it checks |
 |---|---:|---|
-| API | 320 | Vitest: routes, rollback/concurrency, evidence, SDK/bridge contracts, benchmarks. Includes **workerd + D1 + R2** integration. |
+| API | 462 | Vitest: routes, rollback/concurrency, evidence, SDK/bridge contracts, benchmarks and their scoring. Includes **workerd + D1 + R2** integration. |
 | Web components | 43 | Vitest + Testing Library/jsdom: request races, storage, recovery, dialogs and keyboard behavior. |
 | Browser | 19 | Playwright: diner flows, synthetic-image decoding/JPEG upload, focus, responsive layouts, visual comparisons. **Edge locally; Chromium in CI.** |
 
@@ -90,7 +90,7 @@ This is the published main-branch measurement. Dual-bridge validation results ar
 
 | V8 coverage | API | Web |
 |---|---:|---:|
-| Measured lines | **96.49%** | **89.65%** |
+| Measured lines | **97.11%** | **89.65%** |
 | Minimum lines / statements | 90% / 90% | 75% / 75% |
 | Minimum functions / branches | 85% / 80% | 70% / 65% |
 
@@ -103,7 +103,7 @@ npx tsc --noEmit --incremental false -p web/tsconfig.json
 node scripts/metrics.mjs > docs/metrics.md  # Refresh counts; also runs suites and queries GitHub
 ```
 
-**Reporting tags: 223 `[ai]` / 159 `[manual]`.** Reviewed follow-ups count as manual by team request; implementation used AI assistance. [Metrics](docs/metrics.md) · [Scenarios & attribution](docs/test-review.md)
+**Reporting tags: 365 `[ai]` / 159 `[manual]`.** Reviewed follow-ups count as manual by team request; implementation used AI assistance. [Metrics](docs/metrics.md) · [Scenarios & attribution](docs/test-review.md)
 
 ## Product validation
 
@@ -128,6 +128,19 @@ node scripts/metrics.mjs > docs/metrics.md  # Refresh counts; also runs suites a
 Humans copy answer keys and independently spot-check 20%. Prompts are Git-tag frozen. Statistics: exact restaurant-level intervals and 10,000 restaurant-cluster bootstrap resamples. Photo scanning is outside A2.
 
 Benchmark commands, service requirements and human-labelling steps: [reproduce A2/A3](validation/a2-benchmark/README.md). Acceptance criteria: [PLAN.md](PLAN.md).
+
+### Recommendation benchmark
+
+25 test dinners, each with a full menu, reviews, a diner profile and an expected answer: allergies, hidden pork, prompt injection, market prices, thin reviews. One forbidden, invented or misquoted pick fails the case. Run 2026-11-30, same Claude model for both AI systems:
+
+| System | Cases passed |
+|---|---:|
+| **What's Good** (Claude picks, code checks every one) | **25/25** |
+| No AI: review scores only (our fallback) | 24/25 |
+| Chatbot with one good prompt | 11/25 |
+| Keyword review search | 3/25 |
+
+`npm run bench:recommend -w api` · [Results](validation/recommend-benchmark/REPORT.md) · [Cases & metrics](validation/recommend-benchmark/README.md) · [Summary](benchmark.md). Case 25 (pork in Italian dish words) failed until the word-list fix in 5545c9c, so it is no longer a blind test.
 
 <details>
 <summary>Deploy API + frontend</summary>
@@ -157,4 +170,4 @@ Smoke check from the root: `node scripts/smoke.mjs <deployed-api-url>`.
 
 </details>
 
-**Explore:** [Product brief](PRODUCT.md) · [Design](DESIGN.md) · [Stories & protocol](PLAN.md) · [Prompts](api/src/prompts/) · [Validation tooling](api/src/validation/) · [Original pitch](readme-startupSelected.md)
+**Explore:** [Product brief](PRODUCT.md) · [Design](DESIGN.md) · [Moat](moat.md) · [How we validate LLM output](validation.md) · [How good is it?](benchmark.md) · [Stories & protocol](PLAN.md) · [Prompts](api/src/prompts/) · [Validation tooling](api/src/validation/) · [Original pitch](readme-startupSelected.md)
