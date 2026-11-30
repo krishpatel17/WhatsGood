@@ -9,6 +9,7 @@ import { mapLimited, PDF_PAGE_CONCURRENCY, pdfPageInputs } from "./pdf-pages";
 import { MIN_PRICES, priceCount } from "./render";
 import { type Menu, MenuSchema } from "./schema";
 import { layoutItemCount, NO_DISHES, validateMenu } from "./validate";
+import { checkPdf } from "./pdf-check";
 
 export const MAX_ATTEMPTS = 3;
 
@@ -150,6 +151,8 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   } : deps.fetch;
   const src = await fetchSource(fetcher, input.url);
   signal?.throwIfAborted();
+  // Not a real PDF, or too many pages: rejected before it is stored or sent to the model.
+  if (src.kind === "pdf") await checkPdf(src.bytes);
   const snapshotKey = `snapshots/${input.restaurantId}/${Date.now()}`;
   await deps.blobs.put(snapshotKey, src.bytes, { httpMetadata: { contentType: src.contentType } });
   signal?.throwIfAborted();

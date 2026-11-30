@@ -8,6 +8,7 @@ import { testDb } from "./helpers/db";
 import { mockLlm } from "./helpers/llm";
 import { seedRestaurant } from "./helpers/seed";
 import { context, goodPicks } from "./fixtures/recommend-context";
+import { asProfile, authDeps } from "./helpers/auth";
 
 type Seed = Awaited<ReturnType<typeof seedRestaurant>>;
 
@@ -83,7 +84,7 @@ describe("US-08 Get my top 3 dishes", () => {
       // Reviews landed on both listings, so both would rank in the top 3.
       db.raw.prepare("INSERT INTO mentions (id, restaurant_id, review_id, dish_id, mention, sentiment, quote, score) VALUES ('m6', 'r1', ?, 'lunch-twin', 'x', 1, 'Loved the dan dan noodles', 1)").run(seed.reviewId("google:4"));
       const llm = mockLlm([{ raw: "not json" }, { raw: "not json" }, { raw: "not json" }]);
-      const res = await createApp({ db, llm }).request(`/restaurants/r1/recommend`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profileId }) });
+      const res = await createApp({ ...authDeps, db, llm }).request(`/restaurants/r1/recommend`, { method: "POST", headers: await asProfile(profileId, { "content-type": "application/json" }), body: JSON.stringify({ profileId }) });
       expect(res.status).toBe(200);
       const body = (await res.json()) as { mode: string; picks: { name: string }[] };
       expect(body.mode).toBe("fallback");
@@ -105,8 +106,8 @@ describe("US-08 Get my top 3 dishes", () => {
 
   it("[ai] T3 integration: a valid mocked response reaches the client", async () => {
     const llm = mockLlm([validResponse]);
-    const app = createApp({ db, llm });
-    const res = await app.request("/restaurants/r1/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profileId }) });
+    const app = createApp({ ...authDeps, db, llm });
+    const res = await app.request("/restaurants/r1/recommend", { method: "POST", headers: await asProfile(profileId, { "content-type": "application/json" }), body: JSON.stringify({ profileId }) });
     expect(res.status).toBe(200);
     const body = (await res.json()) as { recommendationId: string; mode: string; picks: { name: string; quotes: string[]; mentionCount: number; reason: string }[]; explanation: string | null };
     expect(body.mode).toBe("llm");
@@ -121,8 +122,8 @@ describe("US-08 Get my top 3 dishes", () => {
   it("[ai] US08-T03b integration: an invalid response goes to the US-12 loop before anything is shown", async () => {
     const invented = { picks: [{ ...validResponse.picks[0], quotes: ["Best noodles on Earth"] }] };
     const llm = mockLlm([invented, validResponse]);
-    const app = createApp({ db, llm });
-    const res = await app.request("/restaurants/r1/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profileId }) });
+    const app = createApp({ ...authDeps, db, llm });
+    const res = await app.request("/restaurants/r1/recommend", { method: "POST", headers: await asProfile(profileId, { "content-type": "application/json" }), body: JSON.stringify({ profileId }) });
     const body = (await res.json()) as { mode: string; picks: { quotes: string[] }[] };
     expect(llm.calls).toHaveLength(2);
     expect(body.mode).toBe("llm");
@@ -133,21 +134,22 @@ describe("US-08 Get my top 3 dishes", () => {
   it("[ai] T4 integration: a restaurant with zero reviews returns labeled menu-only picks", async () => {
     await seedRestaurant(db, "new", []);
     const llm = mockLlm([{ picks: [{ dish: "Garlic Bok Choy Noodles", reason: "A light noodle dish for a noodle lover.", quotes: [], mention_count: 0 }] }]);
-    const app = createApp({ db, llm });
-    const res = await app.request("/restaurants/new/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ profileId }) });
+    const app = createApp({ ...authDeps, db, llm });
+    const res = await app.request("/restaurants/new/recommend", { method: "POST", headers: await asProfile(profileId, { "content-type": "application/json" }), body: JSON.stringify({ profileId }) });
     const body = (await res.json()) as { picks: { labels: string[] }[]; explanation: string };
     expect(body.picks[0].labels).toEqual(["menu_only"]);
     expect(body.explanation).toMatch(/menu only/);
   });
 
   it("[ai] AC1 integration: unknown restaurant or profile is 404, no loaded menu is 409, and the fallback list needs no model", async () => {
-    const app = createApp({ db, llm: mockLlm([]) });
-    const post = (path: string, body: object) => app.request(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const app = createApp({ ...authDeps, db, llm: mockLlm([]) });
+    const headers = await asProfile(profileId, { "content-type": "application/json" });
+    const post = (path: string, body: object, as = headers) => app.request(path, { method: "POST", headers: as, body: JSON.stringify(body) });
     expect((await post("/restaurants/nope/recommend", { profileId })).status).toBe(404);
-    expect((await post("/restaurants/r1/recommend", { profileId: "nope" })).status).toBe(404);
+    expect((await post("/restaurants/r1/recommend", {}, await asProfile("nope"))).status).toBe(404);
     db.raw.exec("INSERT INTO restaurants (id, name, address, created_at) VALUES ('empty', 'Empty', 'x', '2026-11-01')");
     expect((await post("/restaurants/empty/recommend", { profileId })).status).toBe(409);
-    const fb = await app.request(`/restaurants/r1/fallback?profileId=${profileId}`);
+    const fb = await app.request(`/restaurants/r1/fallback`, { headers });
     const body = (await fb.json()) as { mode: string; picks: { name: string; reason: null }[] };
     expect(body.mode).toBe("fallback");
     expect(body.picks.map((p) => p.name)).toEqual(["Dan Dan Noodles", "Cumin Lamb Noodles (Spicy)"]);

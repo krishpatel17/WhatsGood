@@ -1,6 +1,15 @@
 # Copy to .dev.vars (git-ignored) and fill in your own values.
 ANTHROPIC_API_KEY=
 APIFY_TOKEN=
+# Signs each profile's key (red-team finding 1). Any random string of 16+ characters, e.g. `openssl rand -base64 32`.
+# Without it, profiles can't be created. Changing it signs every diner out.
+PROFILE_TOKEN_SECRET=
+# Sent as the X-Admin-Token header to replace shared menus, fetch/extract reviews and read /admin/audit.
+# 16+ characters; leave empty to keep every admin route closed.
+ADMIN_TOKEN=
+# Optional daily caps on paid calls across all users (defaults: 1500 model calls, 25 Apify runs).
+# DAILY_MODEL_CALL_CAP=
+# DAILY_APIFY_RUN_CAP=
 # Optional, local only: use your own Claude login instead of ANTHROPIC_API_KEY, for the app and the benchmarks. Run `npm run bridge -w api` first.
 # LLM_BRIDGE_URL=http://127.0.0.1:8790
 # LLM_BRIDGE_PROVIDER=claude

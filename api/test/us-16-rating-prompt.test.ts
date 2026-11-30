@@ -4,6 +4,7 @@ import { rateMeal } from "../src/feedback/rating";
 import { createApp } from "../src/app";
 import { testDb } from "./helpers/db";
 import { seedRecommendation } from "./helpers/recommendation";
+import { asProfile, authDeps } from "./helpers/auth";
 
 const MIN = 60_000;
 const now = new Date("2026-11-04T20:00:00Z");
@@ -45,12 +46,13 @@ describe("US-16 Prompt to rate my last meal", () => {
     });
 
     it("[ai] AC2 integration: GET /profiles/:id/pending-rating and POST /recommendations/:id/dismiss", async () => {
-      const app = createApp({ db });
-      const dismiss = await app.request(`/recommendations/${s.recommendationId}/dismiss`, { method: "POST" });
+      const app = createApp({ ...authDeps, db });
+      const headers = await asProfile(s.profileId);
+      const dismiss = await app.request(`/recommendations/${s.recommendationId}/dismiss`, { method: "POST", headers });
       expect(dismiss.status).toBe(204);
-      const res = await app.request(`/profiles/${s.profileId}/pending-rating`);
+      const res = await app.request(`/profiles/${s.profileId}/pending-rating`, { headers });
       expect(await res.json()).toEqual({ recommendation: null });
-      expect((await app.request("/recommendations/nope/dismiss", { method: "POST" })).status).toBe(404);
+      expect((await app.request("/recommendations/nope/dismiss", { method: "POST", headers })).status).toBe(404);
     });
   });
 });

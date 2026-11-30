@@ -1,13 +1,13 @@
 import { type Db, newId, nowIso } from "../db";
 import type { RestaurantRow } from "./search";
 
-export type NewRestaurant = { id?: string; name: string; address: string; area?: string; mapsUrl?: string };
+export type NewRestaurant = { id?: string; name: string; address: string; area?: string; mapsUrl?: string; createdBy?: string | null };
 
 export async function createRestaurant(db: Db, r: NewRestaurant): Promise<string> {
   const id = r.id ?? newId();
   await db
-    .prepare("INSERT INTO restaurants (id, name, address, area, maps_url, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-    .bind(id, r.name, r.address, r.area ?? null, r.mapsUrl ?? null, nowIso())
+    .prepare("INSERT INTO restaurants (id, name, address, area, maps_url, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, r.name, r.address, r.area ?? null, r.mapsUrl ?? null, nowIso(), r.createdBy ?? null)
     .run();
   return id;
 }
@@ -39,4 +39,10 @@ export async function getRestaurant(db: Db, id: string) {
 
 export async function setReviewStats(db: Db, id: string, count: number, fetchedAt = nowIso()): Promise<void> {
   await db.prepare("UPDATE restaurants SET review_count = ?, reviews_fetched_at = ? WHERE id = ?").bind(count, fetchedAt, id).run();
+}
+
+/** The profile that added a restaurant, or null for seeded and admin-added ones. */
+export async function restaurantOwner(db: Db, id: string): Promise<string | null> {
+  const row = await db.prepare("SELECT created_by FROM restaurants WHERE id = ?").bind(id).first<{ created_by: string | null }>();
+  return row?.created_by ?? null;
 }

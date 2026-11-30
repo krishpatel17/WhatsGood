@@ -6,6 +6,7 @@ import { testDb } from "./helpers/db";
 import { mockLlm } from "./helpers/llm";
 import { memoryBlobs } from "./helpers/blobs";
 import { easyMenu } from "./fixtures/menus";
+import { asAdmin, asProfile, authDeps } from "./helpers/auth";
 
 const MB = 1024 * 1024;
 // A few bytes standing in for a JPEG; the vision response is mocked.
@@ -64,17 +65,20 @@ describe("US-04 Scan a menu photo", () => {
     });
 
     it("[ai] AC1/AC4 integration: POST /restaurants/:id/scan accepts a multipart photo and rejects a bad upload", async () => {
-      const app = createApp({ db, blobs, llm: mockLlm([{ is_menu: true, legible: true, ...easyMenu }]) });
+      const app = createApp({ ...authDeps, db, blobs, llm: mockLlm([{ is_menu: true, legible: true, ...easyMenu }]) });
+      const headers = await asProfile("diner-1");
+      // The diner who added the restaurant may rescan it after its first menu is live.
+      db.raw.prepare("UPDATE restaurants SET created_by = ? WHERE id = ?").run("diner-1", "r1");
       const form = new FormData();
       form.append("photo", new File([photo], "menu.jpg", { type: "image/jpeg" }));
-      const ok = await app.request("/restaurants/r1/scan", { method: "POST", body: form });
+      const ok = await app.request("/restaurants/r1/scan", { method: "POST", headers, body: form });
       expect(ok.status).toBe(201);
       expect(await ok.json()).toMatchObject({ status: "active", dishCount: 5 });
 
       const bad = new FormData();
       bad.append("photo", new File([photo], "menu.gif", { type: "image/gif" }));
-      expect((await app.request("/restaurants/r1/scan", { method: "POST", body: bad })).status).toBe(400);
-      expect((await app.request("/restaurants/missing/scan", { method: "POST", body: form })).status).toBe(404);
+      expect((await app.request("/restaurants/r1/scan", { method: "POST", headers, body: bad })).status).toBe(400);
+      expect((await app.request("/restaurants/missing/scan", { method: "POST", headers, body: form })).status).toBe(404);
     });
   });
 });

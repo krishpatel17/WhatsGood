@@ -6,6 +6,8 @@ compatibility_flags = ["nodejs_compat"]
 # Secrets (never committed): set with
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put APIFY_TOKEN
+#   npx wrangler secret put PROFILE_TOKEN_SECRET   # signs profile keys; required
+#   npx wrangler secret put ADMIN_TOKEN            # admin routes; closed when unset
 # For local dev, copy .dev.vars.example to .dev.vars.
 
 [[d1_databases]]

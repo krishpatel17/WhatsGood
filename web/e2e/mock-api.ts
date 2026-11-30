@@ -23,14 +23,24 @@ export const llmPicks = {
   ],
 };
 
-type Handlers = { recommendDelayMs?: number; onRating?: (body: unknown) => void };
+type Handlers = { recommendDelayMs?: number; onRating?: (body: unknown) => void; onRequest?: (url: URL, auth: string | undefined) => void };
+
+/** Paths the real API only serves to the profile's own key (red-team finding 1). */
+const OWNED = /^\/(profiles\/p1|restaurants\/r1\/(fallback|recommend)|recommendations\/)/;
+export const TOKEN = "p1.test-signature";
 
 export async function mockApi(page: Page, opts: Handlers = {}) {
-  await page.addInitScript(() => localStorage.setItem("wg.profileId", "p1"));
+  await page.addInitScript((token) => {
+    localStorage.setItem("wg.profileId", "p1");
+    localStorage.setItem("wg.profileToken", token);
+  }, TOKEN);
   await page.route(`${API}/**`, async (route: Route) => {
     const url = new URL(route.request().url());
     const method = route.request().method();
     const json = (body: unknown, status = 200) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+    const auth = await route.request().headerValue("authorization");
+    opts.onRequest?.(url, auth ?? undefined);
+    if (OWNED.test(url.pathname) && method !== "OPTIONS" && auth !== `Bearer ${TOKEN}`) return json({ error: "missing profile key" }, 401);
     if (url.pathname === "/profiles/p1") return json({ id: "p1", allergies: [], diets: [], budget: 25, tastes: ["spicy"], notes: "" });
     if (url.pathname === "/profiles/p1/pending-rating") return json({ recommendation: null });
     if (url.pathname === "/restaurants" && url.searchParams.get("q")?.toLowerCase().includes("noodle")) {

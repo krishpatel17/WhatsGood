@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { ProfileSchema, restrictionFilters } from "../src/profile/schema";
 import { createApp } from "../src/app";
 import { testDb } from "./helpers/db";
+import { asProfile, authDeps } from "./helpers/auth";
 
 const full = {
   allergies: ["peanut"],
@@ -14,12 +15,12 @@ const full = {
 describe("US-01 Set up my profile once", () => {
   let app: ReturnType<typeof createApp>;
   beforeEach(() => {
-    app = createApp({ db: testDb() });
+    app = createApp({ ...authDeps, db: testDb() });
   });
 
-  const json = (method: string, body: unknown) => ({
+  const json = (method: string, body: unknown, headers: Record<string, string> = {}) => ({
     method,
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
 
@@ -33,17 +34,19 @@ describe("US-01 Set up my profile once", () => {
   it("[ai] T2 integration: POST then GET returns the same profile", async () => {
     const created = await app.request("/profiles", json("POST", full));
     expect(created.status).toBe(201);
-    const { id } = (await created.json()) as { id: string };
-    const got = await app.request(`/profiles/${id}`);
+    const { id, token } = (await created.json()) as { id: string; token: string };
+    expect(token).toMatch(new RegExp(`^${id}\\.`));
+    const got = await app.request(`/profiles/${id}`, { headers: { authorization: `Bearer ${token}` } });
     expect(got.status).toBe(200);
     expect(await got.json()).toMatchObject({ id, ...full });
   });
 
   it("[ai] T3 integration: PATCH of one field leaves the other fields unchanged", async () => {
-    const { id } = (await (await app.request("/profiles", json("POST", full))).json()) as { id: string };
-    const patched = await app.request(`/profiles/${id}`, json("PATCH", { budget: 25 }));
+    const { id, token } = (await (await app.request("/profiles", json("POST", full))).json()) as { id: string; token: string };
+    const auth = { authorization: `Bearer ${token}` };
+    const patched = await app.request(`/profiles/${id}`, json("PATCH", { budget: 25 }, auth));
     expect(patched.status).toBe(200);
-    const got = await (await app.request(`/profiles/${id}`)).json();
+    const got = await (await app.request(`/profiles/${id}`, { headers: auth })).json();
     expect(got).toMatchObject({ ...full, budget: 25 });
   });
 
@@ -60,7 +63,8 @@ describe("US-01 Set up my profile once", () => {
   });
 
   it("[ai] unknown profile id returns 404", async () => {
-    expect((await app.request("/profiles/nope")).status).toBe(404);
-    expect((await app.request("/profiles/nope", json("PATCH", { budget: 1 }))).status).toBe(404);
+    const auth = await asProfile("nope");
+    expect((await app.request("/profiles/nope", { headers: auth })).status).toBe(404);
+    expect((await app.request("/profiles/nope", json("PATCH", { budget: 1 }, auth))).status).toBe(404);
   });
 });

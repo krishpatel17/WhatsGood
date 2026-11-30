@@ -42,10 +42,22 @@ export type StoredRecommendation = {
   rated: boolean;
 };
 
+/** The profile key header, when this browser has one. */
+function auth(): Record<string, string> {
+  const token = profileStore.token();
+  return token ? { authorization: `Bearer ${token}` } : {};
+}
+
+/** Fetch options carrying the key, or none, so a multipart upload keeps its browser-set content type. */
+const authInit = (): RequestInit => {
+  const headers = auth();
+  return Object.keys(headers).length ? { headers } : {};
+};
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(API_URL + path, {
     ...init,
-    headers: { "content-type": "application/json", ...init?.headers },
+    headers: { "content-type": "application/json", ...auth(), ...init?.headers },
   });
   if (!res.ok)
     throw new Error(
@@ -72,7 +84,7 @@ export const api = {
     ),
   restaurant: (id: string) => call<Restaurant>(`/restaurants/${id}`),
   createProfile: (p: Profile) =>
-    call<{ id: string }>("/profiles", {
+    call<{ id: string; token: string }>("/profiles", {
       method: "POST",
       body: JSON.stringify(p),
     }),
@@ -82,8 +94,8 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify(p),
     }),
-  fallback: (r: string, profileId: string) =>
-    call<Picks>(`/restaurants/${r}/fallback?profileId=${profileId}`),
+  // The profile comes from the key header, so profile IDs never appear in URLs.
+  fallback: (r: string) => call<Picks>(`/restaurants/${r}/fallback`),
   recommend: (r: string, profileId: string) =>
     call<Picks>(`/restaurants/${r}/recommend`, {
       method: "POST",
@@ -100,7 +112,10 @@ export const api = {
       body: JSON.stringify(body),
     }),
   dismiss: (id: string) =>
-    fetch(`${API_URL}/recommendations/${id}/dismiss`, { method: "POST" }),
+    fetch(`${API_URL}/recommendations/${id}/dismiss`, {
+      method: "POST",
+      ...authInit(),
+    }),
   pendingRating: (profileId: string) =>
     call<{ recommendation: StoredRecommendation | null }>(
       `/profiles/${profileId}/pending-rating`,
@@ -110,6 +125,7 @@ export const api = {
     form.append("photo", photo, "menu.jpg");
     return fetch(`${API_URL}/restaurants/${r}/scan`, {
       method: "POST",
+      ...authInit(),
       body: form,
     }).then(async (res) => {
       const body = await res.json();
@@ -121,18 +137,35 @@ export const api = {
 };
 
 const KEY = "wg.profileId";
+const TOKEN_KEY = "wg.profileToken";
+// Kept in memory too, so a save still works this session when browser storage is blocked.
+let memoryToken: string | null = null;
 
-/** The diner's profile id lives in this browser only; reads and writes never throw. */
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The diner's profile ID and its key (the token the API issued when the profile was created) live in
+ * this browser only; reads and writes never throw. A stored ID without a key can't be used, so it reads
+ * as no profile and the diner is asked to set one up again.
+ */
 export const profileStore = {
   get(): string | null {
-    try {
-      return localStorage.getItem(KEY);
-    } catch {
-      return null;
-    }
+    const id = read(KEY);
+    return id && profileStore.token() ? id : null;
   },
-  set(id: string) {
+  token(): string | null {
+    return read(TOKEN_KEY) ?? memoryToken;
+  },
+  set(id: string, token?: string) {
+    if (token) memoryToken = token;
     try {
+      if (token) localStorage.setItem(TOKEN_KEY, token);
       localStorage.setItem(KEY, id);
       return true;
     } catch {
