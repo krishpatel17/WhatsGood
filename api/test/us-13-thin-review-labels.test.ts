@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { labelsFor, planPicks, FEW_REVIEWS_THRESHOLD } from "../src/recommend/plan";
+import { labelsFor, planPicks, FEW_REVIEWS_THRESHOLD, MAX_PICKS } from "../src/recommend/plan";
+import { fallbackRanking } from "../src/recommend/generate";
 import type { MenuDish } from "../src/recommend/types";
 import type { Evidence } from "../src/guardrails/evidence";
 
@@ -39,6 +40,39 @@ describe("US-13 Label picks when reviews are thin", () => {
     const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [4, 0.9], b: [3, 0.5], c: [6, 0.4], d: [1, 0.2] }));
     expect(plan).toMatchObject({ mode: "reviews", maxPicks: 3, explanation: null });
     expect(plan.candidates).toHaveLength(4);
+  });
+
+  describe("red-team finding 6: minimum evidence for a full top 3", () => {
+    it("[ai] RT6-01 three dishes with one mention each -> fewer than 3 picks, labelled few_reviews, with an explanation", () => {
+      const menu = [dish("a"), dish("b"), dish("c")];
+      const evidence = ev({ a: [1, 0.9], b: [1, 0.7], c: [1, 0.5] });
+      const plan = planPicks(menu, evidence);
+      expect(plan.mode).toBe("reviews");
+      expect(plan.maxPicks).toBeLessThan(MAX_PICKS);
+      expect(plan.maxPicks).toBe(2);
+      expect(plan.explanation).toBe("Reviews are thin here: no dish that fits your profile is mentioned in 3 or more reviews, so we show 2 picks instead of 3.");
+
+      const shown = fallbackRanking({ restaurantId: "r", profile: { tastes: [], restrictions: [], budget: null, notes: "" } as never, menu, allowed: menu.map((d) => ({ ...d, flags: [] })), evidence, plan });
+      expect(shown.map((p) => p.dishId)).toEqual(["a", "b"]);
+      for (const p of shown) expect(p.labels).toEqual(["few_reviews"]);
+    });
+
+    it("[ai] RT6-02 one well-reviewed dish plus thin ones -> 2 picks and the reason", () => {
+      const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [5, 0.9], b: [2, 0.6], c: [1, 0.4], d: [1, -0.2] }));
+      expect(plan).toEqual({
+        mode: "reviews",
+        maxPicks: 2,
+        candidates: ["a", "b", "c"],
+        explanation: "Only 1 dish that fits your profile is mentioned in 3 or more reviews, so we show 2 picks instead of 3.",
+      });
+    });
+
+    it("[ai] RT6-03 boundary: three dishes at exactly 3 positive reviews give a full top 3; a negative average does not count", () => {
+      expect(planPicks([dish("a"), dish("b"), dish("c")], ev({ a: [3, 0.5], b: [3, 0.4], c: [3, 0.3] }))).toMatchObject({ maxPicks: 3, explanation: null });
+      const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [3, 0.5], b: [3, 0.4], c: [3, -0.3], d: [2, 0.8] }));
+      expect(plan).toMatchObject({ maxPicks: 2, candidates: ["a", "b", "d"] });
+      expect(plan.explanation).toBe("Only 2 dishes that fit your profile are mentioned in 3 or more reviews, so we show 2 picks instead of 3.");
+    });
   });
 
   it("[ai] T3 unit: a menu with no reviews gives labeled menu-only picks", () => {
