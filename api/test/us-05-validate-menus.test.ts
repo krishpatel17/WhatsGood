@@ -94,13 +94,26 @@ describe("US-05 Validate imported menus", () => {
       expect(layoutItemCount(`Menu\nSoup $8\n\nSTRUCTURED DATA:\n{"a":"$9.00"}\n{"b":"$7.00"}`)).toBe(1);
     });
 
-    it("[ai] an untrusted count skips the check, so a full menu is stored on the first attempt", async () => {
+    // Red-team finding 3: this test used to store 58 invented dishes from a four-item page. With no trusted layout
+    // count, the dish names are still checked against the page text.
+    it("[ai] an untrusted count no longer lets invented dishes through: 58 dishes from a four-item page are held", async () => {
       const db = testDb();
       await createRestaurant(db, { id: "r1", name: "Test Noodle House", address: "1 Main St" });
       const body = "<p>Soup</p><p>8</p><p>Stew</p><p>13</p><p>Cake</p><p>7</p><p>Tea $4.00</p>";
-      const llm = mockLlm([{ dishes: dishes(58) }]);
+      const llm = mockLlm([{ dishes: dishes(58) }, { dishes: dishes(58) }, { dishes: dishes(58) }]);
       const result = await importMenu({ db, blobs: memoryBlobs(), llm, fetch: fakeFetch({ [URL_EASY]: { body, contentType: "text/html" } }) }, { restaurantId: "r1", url: URL_EASY });
-      expect(result).toMatchObject({ status: "active", attempts: 1, dishCount: 58 });
+      expect(result).toMatchObject({ status: "needs_review", attempts: 3, dishCount: 0, verified: true });
+      expect(result.failures[0].join(" ")).toMatch(/58 dish name\(s\) are not printed in the source/);
+    });
+
+    it("[ai] with an untrusted count, the four real dishes on that page still import on the first attempt", async () => {
+      const db = testDb();
+      await createRestaurant(db, { id: "r1", name: "Test Noodle House", address: "1 Main St" });
+      const body = "<p>Soup</p><p>8</p><p>Stew</p><p>13</p><p>Cake</p><p>7</p><p>Tea $4.00</p>";
+      const real = ["Soup", "Stew", "Cake", "Tea"].map((name) => dish({ name }));
+      const llm = mockLlm([{ dishes: real }]);
+      const result = await importMenu({ db, blobs: memoryBlobs(), llm, fetch: fakeFetch({ [URL_EASY]: { body, contentType: "text/html" } }) }, { restaurantId: "r1", url: URL_EASY });
+      expect(result).toMatchObject({ status: "active", attempts: 1, dishCount: 4, verified: true });
     });
   });
 

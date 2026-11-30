@@ -14,6 +14,9 @@ export const MAX_ATTEMPTS = 3;
 
 export type ImportDeps = { db: Db; blobs: Blobs; llm: Llm; fetch: typeof fetch; signal?: AbortSignal };
 
+/** Why an import was held when its dishes could not be checked against page text (PDF or image menu). */
+export const UNVERIFIED = "dishes could not be checked against the source text (PDF or image menu), so the menu was held for review";
+
 export type ImportResult = {
   menuId: string;
   status: "active" | "needs_review";
@@ -21,6 +24,8 @@ export type ImportResult = {
   dishCount: number;
   usage: LlmUsage;
   failures: string[][];
+  /** Whether every dish name was checked against the page text. */
+  verified: boolean;
 };
 
 /** Validation for one attempt: a list of failed checks (empty means pass). */
@@ -99,6 +104,7 @@ export function attemptLogger(db: Db, restaurantId: string, sourceUrl: string | 
 /** Why an import ended in needs_review, for whoever triggered it. */
 export function importFailureMessage(failures: string[][]): string {
   const last = failures.at(-1) ?? [];
+  if (last.includes(UNVERIFIED)) return `The menu was read, but its ${UNVERIFIED}. Any existing menu was kept.`;
   const reason = last.includes(NO_DISHES)
     ? "No dishes found on this page. Its menu may be loaded by JavaScript or shown as an image."
     : `The menu failed validation: ${last.join("; ")}.`;
@@ -131,7 +137,11 @@ async function extractPdfPages(llm: Llm, src: FetchedSource, pages: { bytes: Uin
   return { menu: combined.menu, attempts, usage, failures };
 }
 
-export async function importMenu(deps: ImportDeps, input: { restaurantId: string; url: string }, validate?: Validate): Promise<ImportResult> {
+/**
+ * requireVerified holds a menu for review when its dish names cannot be checked against page text, as for PDFs
+ * and image menus. Bulk imports set it; the app's own import route keeps PDF and image imports working.
+ */
+export async function importMenu(deps: ImportDeps, input: { restaurantId: string; url: string; requireVerified?: boolean }, validate?: Validate): Promise<ImportResult> {
   const { signal } = deps;
   signal?.throwIfAborted();
   const fetcher: typeof fetch = signal ? (input, init) => {
@@ -150,7 +160,9 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   const images = text !== null && priceCount(html) < MIN_PRICES ? await fetchMenuImages(fetcher, findPageImages(html, src.url)) : [];
   signal?.throwIfAborted();
   // The layout count comes from page text, which says nothing about a menu in an image.
-  const check = validate ?? validateMenu(text === null || images.length ? null : layoutItemCount(text));
+  // Names can only be checked against page text when the menu is in that text, not in a PDF or a picture.
+  const sourceText = text === null || images.length ? null : text;
+  const check = validate ?? validateMenu(sourceText === null ? null : layoutItemCount(sourceText), sourceText);
   const log = attemptLogger(deps.db, input.restaurantId, input.url);
   const pages = src.kind === "pdf" ? await pdfPageInputs(src.bytes) : [];
   signal?.throwIfAborted();
@@ -159,7 +171,10 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   // Missing prices (including market price) do not establish that an item is unavailable.
   // Keep them explicitly unknown; add-ons still aren't standalone dishes.
   const dishes = (run.menu?.dishes ?? []).filter((d) => !isAddOn(d.name));
-  const status = dishes.length ? "active" : "needs_review";
+  const verified = sourceText !== null && !validate;
+  const held = dishes.length > 0 && input.requireVerified === true && !verified;
+  const failures = held ? [...run.failures, [UNVERIFIED]] : run.failures;
+  const status = dishes.length && !held ? "active" : "needs_review";
   const menuId = await storeMenu(deps.db, {
     restaurantId: input.restaurantId,
     sourceUrl: input.url,
@@ -169,5 +184,5 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
     attempts: run.attempts,
     dishes,
   });
-  return { menuId, status, attempts: run.attempts, dishCount: dishes.length, usage: run.usage, failures: run.failures };
+  return { menuId, status, attempts: run.attempts, dishCount: dishes.length, usage: run.usage, failures, verified };
 }

@@ -78,8 +78,34 @@ export function mergeDuplicates(dishes: Dish[]): Dish[] {
   return [...byKey.values()];
 }
 
-/** Full menu validation for one import attempt: schema, duplicates, prices and item count. */
-export function validateMenu(layoutCount: number | null): Validate {
+// Filler words the model may add or drop when copying a name ("Burger w/ Fries" → "Burger with Fries").
+const FILLER = new Set(["a", "an", "and", "the", "of", "with", "w", "or", "on", "in", "n"]);
+const forms = (w: string) => [w, w.endsWith("s") ? w.slice(0, -1) : `${w}s`, w.endsWith("es") ? w.slice(0, -2) : `${w}es`];
+const MAX_NAMED = 8;
+
+/**
+ * Dish names the source text never mentions, so the import invented them (red-team finding 3). A name passes
+ * when it appears whole, or when every word of it appears somewhere on the page: word order, case, punctuation,
+ * plurals and filler words ("and", "with") may differ from the printed name, but no word may be new.
+ */
+export function namesNotInSource(dishes: Pick<Dish, "name">[], sourceText: string): string[] {
+  const source = ` ${normalize(sourceText)} `;
+  const words = new Set(source.split(" "));
+  return dishes
+    .filter((d) => {
+      const name = normalize(d.name);
+      if (!name || source.includes(` ${name} `)) return false;
+      const parts = name.split(" ").filter((w) => !FILLER.has(w));
+      return parts.length === 0 || !parts.every((w) => forms(w).some((f) => words.has(f)));
+    })
+    .map((d) => d.name);
+}
+
+/**
+ * Full menu validation for one import attempt: schema, duplicates, prices, item count and, when the page's text
+ * is available, that every dish name is printed in it.
+ */
+export function validateMenu(layoutCount: number | null, sourceText: string | null = null): Validate {
   return (data) => {
     const parsed = MenuSchema.safeParse(data);
     if (!parsed.success) {
@@ -94,6 +120,14 @@ export function validateMenu(layoutCount: number | null): Validate {
     const count = countCheck(dishes.length, layoutCount);
     if (count) errors.push(count);
     else if (dishes.length === 0) errors.push(NO_DISHES);
+    if (sourceText !== null) {
+      const missing = namesNotInSource(dishes, sourceText);
+      if (missing.length) {
+        const named = missing.slice(0, MAX_NAMED).map((n) => `"${n}"`).join(", ");
+        const more = missing.length > MAX_NAMED ? ` and ${missing.length - MAX_NAMED} more` : "";
+        errors.push(`${missing.length} dish name(s) are not printed in the source: ${named}${more}. Copy names exactly as printed`);
+      }
+    }
     return { menu: { dishes }, errors };
   };
 }

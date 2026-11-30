@@ -43,7 +43,7 @@ describe("US-03 Import a menu: image-only menus go to the vision model (A2 v2)",
   });
 
   it("[ai] AC1 integration: a page that already has a text menu does not fetch its images", async () => {
-    const textMenu = `<p>Dan Dan Noodles $14</p><p>Pork Dumplings $9</p><p>Cumin Lamb $16.50</p><p>Bok Choy $12</p><p>Veg Dumplings $8</p><img src="https://cdn.example/menu-big.png">`;
+    const textMenu = `<p>Dan Dan Noodles $14</p><p>Cumin Lamb Noodles (Spicy) $16.50</p><p>Garlic Bok Choy Noodles $12</p><p>Pork Dumplings $9</p><p>Vegetable Dumplings $8</p><img src="https://cdn.example/menu-big.png">`;
     const llm = mockLlm([easyMenu]);
     await run({ [PAGE]: { body: textMenu, contentType: "text/html" } }, llm);
     const content = llm.calls[0].messages[0].content as { type: string }[];

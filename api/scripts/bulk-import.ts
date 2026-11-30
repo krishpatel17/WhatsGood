@@ -55,7 +55,8 @@ async function worker() {
       if (prerender && !/\.pdf($|\?)/i.test(r.menu_url)) {
         try { rendered.set(r.menu_url, await render(r.menu_url)); } catch (e) { console.log(`${r.name}: render failed (${(e as Error).message.slice(0, 80)}), trying plain download`); }
       }
-      const res = await importMenu({ db, blobs, llm, fetch: fetcher }, { restaurantId: id, url: r.menu_url });
+      // Bulk imports go live only when every dish name was checked against page text (red-team finding 3).
+      const res = await importMenu({ db, blobs, llm, fetch: fetcher }, { restaurantId: id, url: r.menu_url, requireVerified: true });
       const secs = Math.round((Date.now() - t) / 1000);
       if (res.status === "needs_review") { summary.menuFailed++; console.log(`${r.name}: menu failed: ${importFailureMessage(res.failures)} (${secs}s)`); }
       else { summary.menus++; console.log(`${r.name}: menu ${res.status} (${res.dishCount} dishes, ${secs}s)`); }
