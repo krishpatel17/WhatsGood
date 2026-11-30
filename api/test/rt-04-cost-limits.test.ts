@@ -70,7 +70,7 @@ describe("RT-04 picks are rate limited and capped before the model", () => {
     s = await seedRecommendation(db);
   });
   const recommend = async (app: ReturnType<typeof createApp>, profileId: string) =>
-    app.request("/restaurants/r1/recommend", { method: "POST", headers: await asProfile(profileId, JSON_HEADERS), body: "{}" });
+    app.request("/restaurants/r1/recommend", { method: "POST", headers: await asProfile(profileId, JSON_HEADERS), body: JSON.stringify({ profileId }) });
 
   it("[ai] RT04-I1 integration: one profile over its hourly limit gets 429 and the model is not called", async () => {
     const llm = mockLlm([goodPicks, goodPicks]);

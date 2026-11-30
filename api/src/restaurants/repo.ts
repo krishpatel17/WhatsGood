@@ -1,9 +1,12 @@
 import { type Db, newId, nowIso } from "../db";
 import type { RestaurantRow } from "./search";
+import { isHttpUrl } from "../http/url";
 
 export type NewRestaurant = { id?: string; name: string; address: string; area?: string; mapsUrl?: string; createdBy?: string | null };
 
 export async function createRestaurant(db: Db, r: NewRestaurant): Promise<string> {
+  // Every write path (API, seed scripts, coverage runs) goes through here: only web links are stored.
+  if (r.mapsUrl && !isHttpUrl(r.mapsUrl)) throw new Error("mapsUrl must be an http:// or https:// link");
   const id = r.id ?? newId();
   await db
     .prepare("INSERT INTO restaurants (id, name, address, area, maps_url, created_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)")

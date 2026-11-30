@@ -10,6 +10,7 @@ import { recommendationRoutes } from "./feedback/routes";
 import { auditPicks } from "./audit/audit";
 import { adminOnly, type Auth, readAuth } from "./auth/access";
 import { DEFAULT_LIMITS, type Limits } from "./limits/limits";
+import { requestSizeLimit } from "./http/input";
 
 export type Env = {
   DB: D1Database;
@@ -63,6 +64,7 @@ export function depsFromEnv(env: Env | undefined): Partial<Deps> {
 export function createApp(override: Partial<Deps> = {}) {
   const app = new Hono<AppEnv>();
   app.use("*", cors());
+  app.use("*", requestSizeLimit);
   app.use("*", async (c, next) => {
     c.set("deps", { ...depsFromEnv(c.env), ...override } as Deps);
     await next();

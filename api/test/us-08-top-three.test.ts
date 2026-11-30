@@ -146,7 +146,7 @@ describe("US-08 Get my top 3 dishes", () => {
     const headers = await asProfile(profileId, { "content-type": "application/json" });
     const post = (path: string, body: object, as = headers) => app.request(path, { method: "POST", headers: as, body: JSON.stringify(body) });
     expect((await post("/restaurants/nope/recommend", { profileId })).status).toBe(404);
-    expect((await post("/restaurants/r1/recommend", {}, await asProfile("nope"))).status).toBe(404);
+    expect((await post("/restaurants/r1/recommend", { profileId: "nope" }, await asProfile("nope"))).status).toBe(404);
     db.raw.exec("INSERT INTO restaurants (id, name, address, created_at) VALUES ('empty', 'Empty', 'x', '2026-11-01')");
     expect((await post("/restaurants/empty/recommend", { profileId })).status).toBe(409);
     const fb = await app.request(`/restaurants/r1/fallback`, { headers });

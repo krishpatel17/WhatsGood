@@ -1,4 +1,5 @@
 import { type Db, newId, nowIso } from "../db";
+import { isHttpUrl } from "../http/url";
 import { setReviewStats } from "../restaurants/repo";
 
 export type ReviewRow = { source_id: string; text: string; rating: number | null; date: string | null; source: string };
@@ -40,6 +41,7 @@ export async function fetchReviews(deps: { db: Db; fetch: typeof fetch; apifyTok
   if (!deps.apifyToken) throw new Error("APIFY_TOKEN is not set");
   const place = await deps.db.prepare("SELECT maps_url FROM restaurants WHERE id = ?").bind(restaurantId).first<{ maps_url: string | null }>();
   if (!place?.maps_url) throw new Error(`Restaurant ${restaurantId} has no maps URL to collect reviews from`);
+  if (!isHttpUrl(place.maps_url)) throw new Error(`Restaurant ${restaurantId} has a maps URL that is not an http(s) link`);
 
   const res = await deps.fetch(`https://api.apify.com/v2/acts/${APIFY_ACTOR}/run-sync-get-dataset-items`, {
     method: "POST",

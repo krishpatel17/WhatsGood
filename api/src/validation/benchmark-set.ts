@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { z } from "zod";
 import { commitsTouching, commitTime } from "./history";
+import { isHttpUrl } from "../http/url";
 
 export const ManifestEntrySchema = z.object({
   id: z.string().min(1),
@@ -12,7 +13,7 @@ export const ManifestEntrySchema = z.object({
   menu_url: z.string(),
   why: z.string().optional(),
   review_source: z.string(),
-  maps_url: z.string(),
+  maps_url: z.string().refine(isHttpUrl, "maps_url must be an http(s) link"),
 });
 export const ManifestSchema = z.object({ created: z.string(), rule: z.string(), restaurants: z.array(ManifestEntrySchema) });
 export type Manifest = z.infer<typeof ManifestSchema>;

@@ -202,7 +202,8 @@ describe("systems", () => {
     const llm = mockLlm([extraction]);
     const r = await runCase(c, { systems: ["fallback"], llm, evidence: "model" });
     expect(r.extraction).toMatchObject({ gold: 9, extracted: 3, matched: 3, precision: 1, recall: 3 / 9, error: null });
-    expect(r.outputs.fallback!.output.picks.map((p) => p.name)).toEqual(["Pho Tai", "Banh Mi Thit Nuong", "Bun Cha"]);
+    // One mention per dish is thin evidence, so only two picks are shown (US-13 AC2, red-team finding 6).
+    expect(r.outputs.fallback!.output.picks.map((p) => p.name)).toEqual(["Pho Tai", "Banh Mi Thit Nuong"]);
 
     const failing = mockLlm([{ raw: "nope" }]);
     const bad = await runCase(c, { systems: ["fallback"], llm: failing, evidence: "model" });
