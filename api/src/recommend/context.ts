@@ -1,10 +1,11 @@
 import type { Db } from "../db";
 import { loadEvidence } from "../guardrails/evidence";
+import { sameDish } from "../guardrails/menu";
 import { filterForProfile } from "../guardrails/restrictions";
 import type { LlmContent } from "../llm/types";
 import type { Profile } from "../profile/schema";
 import { activeMenuDishes } from "../reviews/mentions";
-import { planPicks } from "./plan";
+import { MAX_PICKS, type Plan, planPicks } from "./plan";
 import type { MenuDish } from "./types";
 import type { PickContext } from "./validate";
 
@@ -13,11 +14,16 @@ export const QUOTES_PER_DISH = 3;
 export type RecommendContext = PickContext & { quotes: Map<string, string[]> };
 
 /** Everything one recommendation may use: this restaurant's menu, its review evidence and the diner's profile. */
-export async function loadContext(db: Db, restaurantId: string, profile: Profile): Promise<RecommendContext> {
+export async function loadContext(db: Db, restaurantId: string, profile: Profile, exclude: readonly string[] = []): Promise<RecommendContext> {
   const menu: MenuDish[] = (await activeMenuDishes(db, restaurantId)).map((d) => ({ ...d, tags: JSON.parse(d.tags) }));
   const evidence = await loadEvidence(db, restaurantId);
   const { allowed } = filterForProfile(menu, profile);
-  const plan = planPicks(allowed, evidence);
+  // Reroll: dishes already shown stay allowed (so their flags still resolve) but are never offered again.
+  // A dish listed twice (e.g. lunch and dinner) is one dish, so skipping one listing skips its twin too.
+  const shown = menu.filter((d) => exclude.includes(d.id));
+  const skip = new Set([...exclude, ...menu.filter((d) => shown.some((x) => sameDish(x.name, d.name))).map((d) => d.id)]);
+  const fresh = allowed.filter((d) => !skip.has(d.id));
+  const plan = withRerollExplanation(planPicks(fresh, evidence), allowed.length, allowed.length - fresh.length);
 
   const { results } = await db
     .prepare("SELECT dish_id, quote FROM mentions WHERE restaurant_id = ? AND dish_id IS NOT NULL AND sentiment > 0 ORDER BY sentiment DESC, id")
@@ -29,7 +35,15 @@ export async function loadContext(db: Db, restaurantId: string, profile: Profile
     if (list.length < QUOTES_PER_DISH) list.push(r.quote);
     quotes.set(r.dish_id, list);
   }
-  return { restaurantId, profile, menu, allowed, evidence, plan, quotes };
+  return { restaurantId, profile, menu, allowed, evidence, plan, quotes, exclude: skip };
+}
+
+/** On a reroll, a short list is short because earlier picks were skipped, so say that instead. */
+function withRerollExplanation(plan: Plan, allowedCount: number, skipped: number): Plan {
+  if (skipped === 0 || allowedCount === 0 || plan.maxPicks >= MAX_PICKS) return plan;
+  if (plan.maxPicks === 0) return { ...plan, explanation: "You’ve seen every dish here that fits your profile. Start over to see the top picks again." };
+  const left = plan.maxPicks === 1 ? "1 new dish" : `${plan.maxPicks} new dishes`;
+  return { ...plan, explanation: `Only ${left} left that ${plan.maxPicks === 1 ? "fits" : "fit"} your profile. Start over to see the top picks again.` };
 }
 
 const money = (n: number | null) => (n === null ? "price unknown" : `$${n.toFixed(2)}`);

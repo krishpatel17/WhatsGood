@@ -98,3 +98,36 @@ describe('US-14 client and browser storage contracts', () => {
     expect(profileStore.get()).toBe('old');
   });
 });
+describe('Reroll: three different picks', () => {
+  const three = (prefix: string): Picks => ({ mode: 'llm', picks: [1, 2, 3].map((n) => pick(`${prefix} ${n}`, `Choose ${prefix} ${n}`)), explanation: null, recommendationId: 'rec1' });
+  it('[ai] reroll asks for picks excluding every dish shown so far, and start over clears it', async () => {
+    const fb = vi.spyOn(api, 'fallback').mockResolvedValue({ mode: 'fallback', picks: [], explanation: null });
+    const model = vi.spyOn(api, 'recommend').mockResolvedValueOnce(three('A')).mockResolvedValueOnce(three('B')).mockResolvedValueOnce(three('C')).mockResolvedValueOnce(three('A'));
+    render(<ResultsView restaurantId="r1" profileId="p1" />);
+    await screen.findByText('Choose A 1');
+    fireEvent.click(screen.getByRole('button', { name: 'Show me 3 different picks' }));
+    await screen.findByText('Choose B 1');
+    expect(model).toHaveBeenNthCalledWith(2, 'r1', 'p1', ['A 1', 'A 2', 'A 3']);
+    expect(fb).toHaveBeenNthCalledWith(2, 'r1', ['A 1', 'A 2', 'A 3']);
+    expect(screen.getByRole('heading', { name: 'More Picks for You' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show me 3 different picks' }));
+    await screen.findByText('Choose C 1');
+    expect(model).toHaveBeenNthCalledWith(3, 'r1', 'p1', ['A 1', 'A 2', 'A 3', 'B 1', 'B 2', 'B 3']);
+    fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    await screen.findByText('Choose A 1');
+    expect(model).toHaveBeenNthCalledWith(4, 'r1', 'p1');
+    expect(screen.queryByRole('button', { name: 'Start over' })).toBeNull();
+  });
+  it('[ai] when every dish has been shown, the explanation and Start over appear instead of the empty state', async () => {
+    const done: Picks = { mode: 'none', picks: [], explanation: 'You’ve seen every dish here that fits your profile. Start over to see the top picks again.' };
+    vi.spyOn(api, 'fallback').mockResolvedValue({ mode: 'fallback', picks: [], explanation: null });
+    vi.spyOn(api, 'recommend').mockResolvedValueOnce(three('A')).mockResolvedValueOnce(done);
+    render(<ResultsView restaurantId="r1" profileId="p1" />);
+    await screen.findByText('Choose A 1');
+    fireEvent.click(screen.getByRole('button', { name: 'Show me 3 different picks' }));
+    await screen.findByText(done.explanation!);
+    expect(screen.queryByText('No picks to show.')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Show me 3 different picks' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Start over' })).toBeTruthy();
+  });
+});

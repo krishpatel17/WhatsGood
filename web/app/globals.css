@@ -665,6 +665,12 @@ button:disabled,
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+.reroll-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
 .art-note {
   margin: 16px 0;
   font-size: 12px;
