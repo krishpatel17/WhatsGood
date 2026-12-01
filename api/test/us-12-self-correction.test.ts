@@ -95,8 +95,9 @@ describe("US-12 Self-correction loop and fallback ranking", () => {
     // d4 Pork Dumplings has a negative score, and its twin has no mentions of its own.
     const dup = { ...menu[3], id: "d4-lunch", section: "Lunch", flags: [] };
     const ctx = context();
-    const ranked = fallbackRanking({ ...ctx, allowed: [dup, ...ctx.allowed.filter((d) => d.id === "d4" || d.id === "d5")] });
-    expect(ranked.map((p) => p.name)).toEqual(["Vegetable Dumplings"]);
+    const allowed = [dup, ...ctx.allowed.filter((d) => d.id === "d4" || d.id === "d5")];
+    const ranked = fallbackRanking({ ...ctx, allowed, plan: planPicks(allowed, ctx.evidence) });
+    expect(ranked.map((p) => [p.dishId, p.labels])).toEqual([["d5", ["menu_only"]], ["d4", ["negative_reviews"]]]);
   });
 
   it("[ai] T11 unit: a pick resolves to the listing that was offered, not an earlier one the diner can't have", () => {

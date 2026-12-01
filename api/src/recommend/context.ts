@@ -55,7 +55,7 @@ export function buildPrompt(ctx: RecommendContext): LlmContent[] {
     .map((d) => {
       const e = ctx.evidence.byDish.get(d.id);
       if (!e) return `- ${d.name}: mentions: 0`;
-      const quotes = (ctx.quotes.get(d.id) ?? []).map((q) => `    "${q}"`).join("\n");
+      const quotes = e.avgSentiment > 0 ? (ctx.quotes.get(d.id) ?? []).map((q) => `    "${q}"`).join("\n") : "";
       return `- ${d.name}: mentions: ${e.count}, average sentiment: ${e.avgSentiment}${quotes ? `\n${quotes}` : ""}`;
     })
     .join("\n");

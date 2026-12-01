@@ -25,6 +25,8 @@ export type Env = {
   PROFILE_TOKEN_SECRET?: string;
   /** Sent as X-Admin-Token by admins (at least 16 characters). Without it every admin route is closed. */
   ADMIN_TOKEN?: string;
+  /** Comma-separated restaurant IDs to hide from the catalog in this environment. */
+  HIDDEN_RESTAURANT_IDS?: string;
   /** Optional overrides for the daily caps on paid calls. */
   DAILY_MODEL_CALL_CAP?: string;
   DAILY_APIFY_RUN_CAP?: string;
@@ -42,6 +44,7 @@ export type Deps = {
   apifyToken?: string;
   authSecret?: string;
   adminToken?: string;
+  hiddenRestaurantIds?: ReadonlySet<string>;
   /** Rate limits and caps; DEFAULT_LIMITS when unset. */
   limits?: Limits;
 };
@@ -61,6 +64,9 @@ export function depsFromEnv(env: Env | undefined): Partial<Deps> {
   return {
     db: env.DB, blobs: env.BUCKET, llm, fetch: (input, init) => fetch(input, init), apifyToken: env.APIFY_TOKEN,
     authSecret: env.PROFILE_TOKEN_SECRET, adminToken: env.ADMIN_TOKEN, ...(limits ? { limits } : {}),
+    hiddenRestaurantIds: env.HIDDEN_RESTAURANT_IDS
+      ? new Set(env.HIDDEN_RESTAURANT_IDS.split(",").map((id) => id.trim()).filter(Boolean))
+      : undefined,
   };
 }
 

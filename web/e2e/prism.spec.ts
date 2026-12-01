@@ -74,7 +74,7 @@ test("[ai] final fallback contains no generated blocks and no perpetual loader",
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/results/?r=r1");
   await expect(
-    page.getByText("Your menu matches, ranked by review sentiment."),
+    page.getByText("Your menu matches, ranked using your profile and available review sentiment."),
   ).toBeVisible();
   await expect(page.getByText(/Finding the best picks/)).toHaveCount(0);
   await expect(page.locator("blockquote")).toHaveCount(0);
@@ -198,6 +198,6 @@ test("[ai] results never credit reviews a restaurant does not have", async ({
   await page.goto("/results/?r=r1");
   await expect(page.getByTestId("pick-card")).toHaveCount(1);
   await expect(page.getByText("Up to three dishes, checked against the menu.")).toBeVisible();
-  await expect(page.getByText("Your menu matches, listed alphabetically.")).toBeVisible();
+  await expect(page.getByText("Your menu matches, ranked by profile fit.")).toBeVisible();
   await expect(page.getByText(/review sentiment|real reviews|top-rated/)).toHaveCount(0);
 });

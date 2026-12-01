@@ -43,6 +43,13 @@ describe("US-14 Results screen: pick card", () => {
     expect(screen.queryByText(/reviewer/)).toBeNull();
   });
 
+  it("[ai] shows the profile-fit reason without a quote and flags negative reviews", () => {
+    render(<PickCard pick={{ ...pick, reason: "The chili oil matches your taste for heat.", quotes: [], labels: ["negative_reviews"] }} rank={1} />);
+    expect(screen.getByText("The chili oil matches your taste for heat.")).toBeTruthy();
+    expect(screen.getByText("Review sentiment is negative")).toBeTruthy();
+    expect(screen.queryByRole("blockquote")).toBeNull();
+  });
+
   it("[manual] US14-P04 static card copy and ingredient warning add no safety claim for this benign fixture", () => {
     // Human-specified scope clarification: model/review text is validated upstream, not sanitized by this component.
     const { container } = render(<PickCard pick={{ ...pick, flags: ["ask_server"] }} rank={1} />);

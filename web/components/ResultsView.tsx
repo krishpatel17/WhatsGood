@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api, type Picks, type Profile } from "../lib/api";
 import { PickCard } from "./PickCard";
+import { PicksProgress } from "./PicksProgress";
 export function ResultsView({
   restaurantId,
   profileId,
@@ -70,10 +71,8 @@ export function ResultsView({
     );
   if (!picks)
     return (
-      <section aria-busy="true" aria-label="Loading recommendations">
-        <p className="notice" role="status">
-          Finding the best picks for you…
-        </p>
+      <section aria-label="Loading recommendations">
+        <PicksProgress />
         {[1, 2, 3].map((n) => (
           <div className="card skeleton-card" key={n} aria-hidden="true">
             <div className="skeleton short" />
@@ -84,7 +83,7 @@ export function ResultsView({
         ))}
       </section>
     );
-  const reviewBacked = picks.picks.some((p) => p.mentionCount > 0);
+  const hasReviewMentions = picks.picks.some((pick) => pick.mentionCount > 0);
   return (
     <section data-testid="results" data-mode={picks.mode}>
       <div className="section-heading">
@@ -100,17 +99,13 @@ export function ResultsView({
         </span>
       </div>
       {picks.mode === "fallback" && generating && (
-        <p className="notice" aria-busy="true" role="status">
-          {reviewBacked
-            ? "Finding the best picks for you… Here are the top-rated dishes meanwhile."
-            : "Finding the best picks for you… Here are some menu matches meanwhile."}
-        </p>
+        <PicksProgress meanwhile="Here are some menu matches meanwhile. They'll update when your picks are ready." />
       )}
       {picks.mode === "fallback" && !generating && (
         <p className="notice">
-          {reviewBacked
-            ? "Your menu matches, ranked by review sentiment."
-            : "Your menu matches, listed alphabetically."}
+          {hasReviewMentions
+            ? "Your menu matches, ranked using your profile and available review sentiment."
+            : "Your menu matches, ranked by profile fit."}
         </p>
       )}
       {picks.explanation && <p className="explain">{picks.explanation}</p>}
