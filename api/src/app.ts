@@ -16,6 +16,10 @@ export type Env = {
   DB: D1Database;
   BUCKET: R2Bucket;
   ANTHROPIC_API_KEY?: string;
+  /** Use DeepSeek for text requests; images and PDFs still need ANTHROPIC_API_KEY. */
+  DEEPSEEK_API_KEY?: string;
+  /** Optional DeepSeek model id (default deepseek-chat). */
+  DEEPSEEK_MODEL?: string;
   APIFY_TOKEN?: string;
   /** Signs profile tokens (at least 16 characters). Without it no profile can be created or used. */
   PROFILE_TOKEN_SECRET?: string;
@@ -48,7 +52,7 @@ const capOverride = (v: string | undefined) => (v && /^\d+$/.test(v) ? Number(v)
 
 export function depsFromEnv(env: Env | undefined): Partial<Deps> {
   if (!env) return {};
-  const llm = selectLlm({ apiKey: env.ANTHROPIC_API_KEY, bridgeUrl: env.LLM_BRIDGE_URL, bridgeProvider: env.LLM_BRIDGE_PROVIDER, bridgeModel: env.LLM_BRIDGE_MODEL });
+  const llm = selectLlm({ apiKey: env.ANTHROPIC_API_KEY, bridgeUrl: env.LLM_BRIDGE_URL, bridgeProvider: env.LLM_BRIDGE_PROVIDER, bridgeModel: env.LLM_BRIDGE_MODEL, deepseekApiKey: env.DEEPSEEK_API_KEY, deepseekModel: env.DEEPSEEK_MODEL });
   const models = capOverride(env.DAILY_MODEL_CALL_CAP);
   const apify = capOverride(env.DAILY_APIFY_RUN_CAP);
   const limits = models !== undefined || apify !== undefined

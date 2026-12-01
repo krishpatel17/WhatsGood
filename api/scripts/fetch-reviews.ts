@@ -21,7 +21,7 @@ if (!token) throw new Error("APIFY_TOKEN is not set in .dev.vars");
 
 const proxy = await getPlatformProxy<Env>({ configPath: "wrangler.toml", persist: true });
 const db = proxy.env.DB;
-const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL });
+const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL });
 const todo = (await listRestaurants(db)).filter((r) => r.has_menu && !r.has_reviews);
 console.log(`${todo.length} restaurants with a menu and no reviews; up to ${max} reviews each`);
 

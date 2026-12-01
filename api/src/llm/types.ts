@@ -28,7 +28,7 @@ export type LlmResponse = {
 };
 
 export interface Llm {
-  kind?: "bridge";
+  kind?: "bridge" | "deepseek";
   provider?: "claude" | "codex";
   /** An explicit model ID, or codex-cli-default when the CLI chooses its default. */
   model?: string;

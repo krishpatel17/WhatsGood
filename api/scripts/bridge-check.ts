@@ -10,7 +10,7 @@ import { writePdfImages } from "./bridge/pdf-images";
 
 const provider = process.env.LLM_BRIDGE_PROVIDER ?? "claude";
 const url = process.env.LLM_BRIDGE_URL ?? `http://127.0.0.1:${provider === "codex" ? 8791 : 8790}`;
-const llm = selectLlm({ bridgeProvider: provider, bridgeUrl: url, bridgeModel: process.env.LLM_BRIDGE_MODEL });
+const llm = selectLlm({ bridgeProvider: provider, bridgeUrl: url, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL });
 const schema = z.object({ name: z.string(), price: z.number() });
 async function check(label: string, content: LlmContent[]) {
   const response = await llm.json({ task: "bridge_smoke", system: "Extract the one printed menu item. Preserve its name and price. Return JSON matching the schema.", messages: [{ role: "user", content }], schema, effort: "low" });
