@@ -54,16 +54,32 @@ const authInit = (): RequestInit => {
   return Object.keys(headers).length ? { headers } : {};
 };
 
+/** A failed API request. `fromServer` is true when the API itself explained the failure in its JSON body. */
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number, readonly fromServer: boolean) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
+/**
+ * The message to show a diner for a failed request: the API's own explanation when it sent one, otherwise the
+ * caller's fallback (bare status text, browser network errors and other exceptions explain nothing to a diner).
+ */
+export function userMessage(err: unknown, fallback: string): string {
+  return err instanceof ApiError && err.fromServer && err.message.trim() ? err.message : fallback;
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(API_URL + path, {
     ...init,
     headers: { "content-type": "application/json", ...auth(), ...init?.headers },
   });
-  if (!res.ok)
-    throw new Error(
-      (await res.json().catch(() => ({ error: res.statusText }))).error ??
-        res.statusText,
-    );
+  if (!res.ok) {
+    const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
+    const fromServer = typeof body?.error === "string";
+    throw new ApiError(fromServer ? (body!.error as string) : res.statusText, res.status, fromServer);
+  }
   return res.json() as Promise<T>;
 }
 

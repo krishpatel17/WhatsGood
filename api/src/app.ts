@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { handleError } from "./http/errors";
 import { cors } from "hono/cors";
 import type { Blobs } from "./blobs";
 import type { Db } from "./db";
@@ -73,6 +74,7 @@ export function depsFromEnv(env: Env | undefined): Partial<Deps> {
 /** Builds the API. Tests pass in-memory dependencies; production builds them from the Worker env. */
 export function createApp(override: Partial<Deps> = {}) {
   const app = new Hono<AppEnv>();
+  app.onError(handleError);
   app.use("*", cors());
   app.use("*", requestSizeLimit);
   app.use("*", async (c, next) => {

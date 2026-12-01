@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { api, profileStore, type Profile } from "../lib/api";
+import { api, profileStore, type Profile, userMessage } from "../lib/api";
 const ALLERGIES = [
   "peanut",
   "tree_nut",
@@ -142,7 +142,8 @@ export function ProfileForm({ onSaved }: { onSaved?: () => void }) {
       setState("saved");
       window.dispatchEvent(new Event("wg:profile"));
       onSaved?.();
-    } catch {
+    } catch (err) {
+      setSaveError(userMessage(err, "Couldn’t save your profile. Please try again."));
       setState("error");
     } finally {
       saving.current = false;
