@@ -1,15 +1,15 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const STEPS = [
-  "Reading the menu",
-  "Checking what reviewers say",
-  "Matching dishes to your profile",
-  "Double-checking allergens and diet",
-  "Choosing your top 3",
-];
+/** After this many seconds the elapsed time is shown, so a slow answer never looks frozen. */
+export const SHOW_TIME_AFTER = 3;
+/** After this many seconds the card says a long wait is expected for big menus. */
+export const LONG_WAIT_AFTER = 20;
 
-/** Shown while the AI is still choosing picks: a spinner, a rotating step, elapsed time and a moving bar. */
+/**
+ * Shown while the AI is still choosing picks: a spinner, what is really happening, elapsed time and a moving bar.
+ * The detail line describes the checks the server actually runs; it never implies a dish is allergy-safe.
+ */
 export function PicksProgress({ meanwhile }: { meanwhile?: string }) {
   const [secs, setSecs] = useState(0);
   useEffect(() => {
@@ -17,7 +17,6 @@ export function PicksProgress({ meanwhile }: { meanwhile?: string }) {
     const t = setInterval(() => setSecs(Math.floor((Date.now() - started) / 1000)), 1000);
     return () => clearInterval(t);
   }, []);
-  const step = STEPS[Math.min(Math.floor(secs / 4), STEPS.length - 1)];
   return (
     <div className="ai-progress" aria-busy="true" data-testid="ai-progress">
       <div className="ai-progress-row">
@@ -26,11 +25,11 @@ export function PicksProgress({ meanwhile }: { meanwhile?: string }) {
           <p className="ai-progress-title" role="status">
             Finding the best picks for you…
           </p>
-          <p className="ai-progress-step" aria-hidden="true">
-            {step}
-            {secs >= 3 && <span className="ai-progress-time"> · {secs}s</span>}
+          <p className="ai-progress-step">
+            Checking each pick against the menu, its reviews and your profile
+            {secs >= SHOW_TIME_AFTER && <span className="ai-progress-time"> · {secs}s</span>}
           </p>
-          {secs >= 20 && (
+          {secs >= LONG_WAIT_AFTER && (
             <p className="ai-progress-step">Still working. Bigger menus can take up to a minute.</p>
           )}
         </div>
