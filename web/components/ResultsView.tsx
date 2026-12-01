@@ -15,14 +15,16 @@ export function ResultsView({
   const [error, setError] = useState<string | null>(null);
   const [generating, setGenerating] = useState(true);
   const [retry, setRetry] = useState(0);
+  // Reroll: every dish shown so far this visit, so the next round picks different ones.
+  const [seen, setSeen] = useState<string[]>([]);
+  const seenKey = seen.join(",");
   useEffect(() => {
     let live = true;
     let finished = false;
     setPicks(null);
     setError(null);
     setGenerating(true);
-    api
-      .fallback(restaurantId)
+    (seen.length ? api.fallback(restaurantId, seen) : api.fallback(restaurantId))
       .then((fb) => {
         if (live) setPicks((cur) => cur ?? fb);
       })
@@ -30,8 +32,7 @@ export function ResultsView({
       .finally(() => {
         if (live && finished) setGenerating(false);
       });
-    api
-      .recommend(restaurantId, profileId)
+    (seen.length ? api.recommend(restaurantId, profileId, seen) : api.recommend(restaurantId, profileId))
       .then((rec) => {
         if (live) setPicks(rec);
       })
@@ -45,7 +46,15 @@ export function ResultsView({
     return () => {
       live = false;
     };
-  }, [restaurantId, profileId, retry]);
+    // seenKey stands in for seen, so a new array with the same IDs doesn't refetch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [restaurantId, profileId, retry, seenKey]);
+  const reroll = () => {
+    if (!picks) return;
+    const shown = picks.picks.slice(0, 3).map((p) => p.dishId);
+    setSeen((cur) => [...cur, ...shown.filter((id) => !cur.includes(id))]);
+  };
+  const startOver = () => setSeen([]);
   if (error && !picks)
     return (
       <div className="empty-state" role="alert">
@@ -82,7 +91,9 @@ export function ResultsView({
         <h2>
           {picks.mode === "fallback"
             ? "Verified Menu Ranking"
-            : "Top 3 Picks for You"}
+            : seen.length > 0
+              ? "More Picks for You"
+              : "Top 3 Picks for You"}
         </h2>
         <span className="section-note">
           {picks.picks.length} {picks.picks.length === 1 ? "dish" : "dishes"}
@@ -103,7 +114,7 @@ export function ResultsView({
         </p>
       )}
       {picks.explanation && <p className="explain">{picks.explanation}</p>}
-      {picks.picks.length === 0 && (
+      {picks.picks.length === 0 && seen.length === 0 && (
         <div className="empty-state">
           <p className="notice">No picks to show.</p>
           <p>Try another restaurant or adjust your profile preferences.</p>
@@ -123,6 +134,20 @@ export function ResultsView({
       ))}
       {picks.picks.length > 0 && (
         <p className="art-note">Illustrations set the mood. They aren’t photos of the dish.</p>
+      )}
+      {!generating && (picks.picks.length > 0 || seen.length > 0) && (
+        <div className="reroll-actions">
+          {picks.picks.length > 0 && (
+            <button type="button" className="button" onClick={reroll}>
+              Show me 3 different picks
+            </button>
+          )}
+          {seen.length > 0 && (
+            <button type="button" className="button secondary" onClick={startOver}>
+              Start over
+            </button>
+          )}
+        </div>
       )}
       {picks.recommendationId && picks.picks.length > 0 && (
         <a

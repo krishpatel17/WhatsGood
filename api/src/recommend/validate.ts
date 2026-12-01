@@ -14,6 +14,8 @@ export type PickContext = {
   allowed: (MenuDish & { flags: Flag[] })[];
   evidence: Evidence;
   plan: Plan;
+  /** Reroll: dish IDs already shown to the diner, which must not be picked again. */
+  exclude?: ReadonlySet<string>;
 };
 
 /** A pick that passed every guardrail, as shown to the diner. reason is null for fallback picks. */
@@ -43,7 +45,8 @@ export function validatePicks(data: unknown, ctx: PickContext): { errors: string
   errors.push(...menuErrors);
   resolved.forEach((dish, i) => {
     const allowed = dish && ctx.allowed.some((a) => a.id === dish.id);
-    if (allowed && !ctx.plan.candidates.includes(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" has no positive reviews; pick a dish with review evidence`);
+    if (dish && ctx.exclude?.has(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" was already shown; pick a different dish from MENU`);
+    else if (allowed && !ctx.plan.candidates.includes(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" has no positive reviews; pick a dish with review evidence`);
   });
   errors.push(...checkRestrictions(picks, resolved, ctx.profile));
   errors.push(...checkEvidence(picks, resolved, ctx.evidence));

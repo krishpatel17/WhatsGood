@@ -21,7 +21,7 @@ export function feedbackMessage(attempt: number, errors: string[]): string {
  */
 export function fallbackRanking(ctx: PickContext): Recommended[] {
   const limit = Math.min(MAX_PICKS, Math.max(ctx.plan.maxPicks, 0) || MAX_PICKS);
-  return uniqueDishes(ctx.allowed, ctx.evidence)
+  return uniqueDishes(ctx.allowed.filter((d) => !ctx.exclude?.has(d.id)), ctx.evidence)
     .map((d) => {
       const e = ctx.evidence.byDish.get(d.id);
       return { d, count: e?.count ?? 0, score: e ? e.avgSentiment * e.count : 0 };

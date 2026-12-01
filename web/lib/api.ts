@@ -95,11 +95,15 @@ export const api = {
       body: JSON.stringify(p),
     }),
   // The profile comes from the key header, so profile IDs never appear in URLs.
-  fallback: (r: string) => call<Picks>(`/restaurants/${r}/fallback`),
-  recommend: (r: string, profileId: string) =>
+  // exclude: dish IDs already shown, so a reroll picks different dishes.
+  fallback: (r: string, exclude: string[] = []) =>
+    call<Picks>(
+      `/restaurants/${r}/fallback${exclude.length ? `?exclude=${exclude.map(encodeURIComponent).join(",")}` : ""}`,
+    ),
+  recommend: (r: string, profileId: string, exclude: string[] = []) =>
     call<Picks>(`/restaurants/${r}/recommend`, {
       method: "POST",
-      body: JSON.stringify({ profileId }),
+      body: JSON.stringify(exclude.length ? { profileId, exclude } : { profileId }),
     }),
   recommendation: (id: string) =>
     call<StoredRecommendation>(`/recommendations/${id}`),

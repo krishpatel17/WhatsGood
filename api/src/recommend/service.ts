@@ -33,9 +33,9 @@ async function store(db: Db, profileId: string, ctx: RecommendContext, rec: Omit
   return id;
 }
 
-/** One tap: up to three validated picks for this diner at this restaurant. Nothing unvalidated is returned. */
-export async function recommend(deps: { db: Db; llm: Llm }, restaurantId: string, profileId: string, profile: Profile): Promise<Recommendation> {
-  const ctx = await loadContext(deps.db, restaurantId, profile);
+/** One tap: up to three validated picks (never a dish in `exclude`, for rerolls) for this diner at this restaurant. Nothing unvalidated is returned. */
+export async function recommend(deps: { db: Db; llm: Llm }, restaurantId: string, profileId: string, profile: Profile, exclude: readonly string[] = []): Promise<Recommendation> {
+  const ctx = await loadContext(deps.db, restaurantId, profile, exclude);
   const explanation = ctx.plan.explanation;
   if (ctx.plan.maxPicks === 0) {
     const rec = { mode: "none" as const, picks: [], explanation, attempts: 0 };
@@ -47,7 +47,7 @@ export async function recommend(deps: { db: Db; llm: Llm }, restaurantId: string
 }
 
 /** The plain ranking only, for showing something instantly while the model works. */
-export async function quickFallback(db: Db, restaurantId: string, profile: Profile) {
-  const ctx = await loadContext(db, restaurantId, profile);
+export async function quickFallback(db: Db, restaurantId: string, profile: Profile, exclude: readonly string[] = []) {
+  const ctx = await loadContext(db, restaurantId, profile, exclude);
   return { mode: "fallback" as const, picks: fallbackRanking(ctx), explanation: ctx.plan.explanation };
 }
