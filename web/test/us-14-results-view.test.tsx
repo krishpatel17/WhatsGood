@@ -9,17 +9,35 @@ const result = (name: string, mode: 'llm' | 'fallback' = 'llm'): Picks => ({mode
 function deferred<T>() { let resolve!: (v: T) => void; let reject!: (e: Error) => void; const promise = new Promise<T>((a,b) => {resolve=a;reject=b;}); return {promise, resolve, reject}; }
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
 describe('US-14 recommendation request lifecycle', () => {
-  it('[manual] US14-R01 fallback appears first and validated picks replace it', async () => {
+  it('[ai] US14-R01 only the loading card shows while picks generate; no interim dishes, then validated picks', async () => {
     const model = deferred<Picks>();
     vi.spyOn(api,'fallback').mockResolvedValue(result('Plain A','fallback'));
     vi.spyOn(api,'recommend').mockReturnValue(model.promise);
     render(<ResultsView restaurantId="r1" profileId="p1" />);
-    await screen.findByText('Plain A');
-    expect(screen.getByTestId('results').dataset.mode).toBe('fallback');
-    await act(async () => model.resolve(result('Smart A')));
+    await screen.findByTestId('ai-progress');
+    // The plain ranking has arrived, but it stays hidden while the AI is still working.
+    await act(async () => { await Promise.resolve(); });
     expect(screen.queryByText('Plain A')).toBeNull();
+    expect(screen.queryByTestId('results')).toBeNull();
+    expect(screen.getByRole('status').textContent).toBe('Finding the best picks for you…');
+    await act(async () => model.resolve(result('Smart A')));
+    expect(screen.queryByTestId('ai-progress')).toBeNull();
+    expect(screen.queryByText('Plain A')).toBeNull();
+    expect(screen.getByTestId('results').dataset.mode).toBe('llm');
     expect(screen.getByText('Choose Smart A')).toBeTruthy();
     expect(screen.getByRole('link',{name:'Rate this meal later'}).getAttribute('href')).toBe('/rate/?rec=rec1');
+  });
+  it('[ai] US14-R01b if the AI request fails, the plain ranking is shown as the final answer instead of an error', async () => {
+    const model = deferred<Picks>();
+    vi.spyOn(api,'fallback').mockResolvedValue(result('Plain A','fallback'));
+    vi.spyOn(api,'recommend').mockReturnValue(model.promise);
+    render(<ResultsView restaurantId="r1" profileId="p1" />);
+    await screen.findByTestId('ai-progress');
+    await act(async () => model.reject(new Error('model unavailable')));
+    expect(screen.queryByTestId('ai-progress')).toBeNull();
+    expect(screen.getByText('Plain A')).toBeTruthy();
+    expect(screen.getByTestId('results').dataset.mode).toBe('fallback');
+    expect(screen.queryByRole('alert')).toBeNull();
   });
   it('[manual] US14-R02 successful empty results show explanation, not a request error', async () => {
     const empty: Picks = {mode:'none',picks:[],explanation:'No dishes on this menu fit your profile.'};
