@@ -56,6 +56,14 @@ export function ResultsView({
     setSeen((cur) => [...cur, ...shown.filter((id) => !cur.includes(id))]);
   };
   const startOver = () => setSeen([]);
+  // One full-page loading state until the AI answers. The plain ranking is fetched in parallel only as a backup:
+  // it is shown if the AI request fails, never as interim dishes while picks are generating.
+  if (generating)
+    return (
+      <section className="ai-loading-page" aria-label="Loading recommendations">
+        <PicksProgress />
+      </section>
+    );
   if (error && !picks)
     return (
       <div className="empty-state" role="alert">
@@ -69,20 +77,7 @@ export function ResultsView({
         </a>
       </div>
     );
-  if (!picks)
-    return (
-      <section aria-label="Loading recommendations">
-        <PicksProgress />
-        {[1, 2, 3].map((n) => (
-          <div className="card skeleton-card" key={n} aria-hidden="true">
-            <div className="skeleton short" />
-            <div className="skeleton medium" />
-            <div className="skeleton" />
-            <div className="skeleton quote-skeleton" />
-          </div>
-        ))}
-      </section>
-    );
+  if (!picks) return null;
   const hasReviewMentions = picks.picks.some((pick) => pick.mentionCount > 0);
   return (
     <section data-testid="results" data-mode={picks.mode}>
@@ -98,10 +93,7 @@ export function ResultsView({
           {picks.picks.length} {picks.picks.length === 1 ? "dish" : "dishes"}
         </span>
       </div>
-      {picks.mode === "fallback" && generating && (
-        <PicksProgress meanwhile="Here are some menu matches meanwhile. They'll update when your picks are ready." />
-      )}
-      {picks.mode === "fallback" && !generating && (
+      {picks.mode === "fallback" && (
         <p className="notice">
           {hasReviewMentions
             ? "Your menu matches, ranked using your profile and available review sentiment."

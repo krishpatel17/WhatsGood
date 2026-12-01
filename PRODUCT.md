@@ -14,7 +14,7 @@ Pick a restaurant from the seeded/saved list OR scan/import its menu from a web 
 - US-09: Every recommendation exists on the stored restaurant menu and displays its stored menu price. Unknown prices remain explicitly unknown; never invent prices.
 - US-10: Respect all active allergy, diet and budget filters. Never claim a dish is “safe”, “100% safe”, or “allergy-safe”; never render medical shields or safety icons. Use neutral profile metadata, separated by middots. Do not infer ingredient certainty from an active filter: preserve “Ask your server about ingredients” where returned. Taste preferences are not independently verified dish attributes.
 - US-11: Display the exact database review mention count and word-for-word supplied review quote mentioning the dish. Never rewrite a review quote or fabricate evidence.
-- US-12: After three failed code-verification attempts the API returns plain ranking without generated reason/quote. Render an intentional compact “Verified Menu Ranking” variant with no empty quotation marks, quote wells or excess whitespace. Distinguish provisional ranking while generation runs from final fallback.
+- US-12: After three failed code-verification attempts the API returns plain ranking without generated reason/quote. Render an intentional compact “Verified Menu Ranking” variant with no empty quotation marks, quote wells or excess whitespace. While generation runs, show only the loading card, never a provisional ranking; the plain ranking appears only as the final fallback.
 - Thin-review and menu-only labels, unknown-price notices, and ingredient questions must remain visible.
 
 ## Repository and compatibility constraints

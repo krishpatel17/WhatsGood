@@ -12,13 +12,16 @@ test.describe("US-14 Results screen", () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
-  test("[ai] T3 e2e: the fallback list is replaced when the LLM picks arrive", async ({ page }) => {
+  test("[ai] T3 e2e: only the loading card shows while the LLM works, then its picks replace it", async ({ page }) => {
     await mockApi(page, { recommendDelayMs: 1500 });
     await page.goto("/results/?r=r1");
-    await expect(page.getByTestId("results")).toHaveAttribute("data-mode", "fallback");
-    await expect(page.getByTestId("pick-card")).toHaveCount(2);
+    await expect(page.getByTestId("ai-progress")).toBeVisible();
     await expect(page.getByText("Finding the best picks for you")).toBeVisible();
+    // The plain ranking is fetched as a backup but never shown as interim dishes.
+    await expect(page.getByTestId("pick-card")).toHaveCount(0);
+    await expect(page.getByTestId("results")).toHaveCount(0);
     await expect(page.getByTestId("results")).toHaveAttribute("data-mode", "llm", { timeout: 5000 });
+    await expect(page.getByTestId("ai-progress")).toHaveCount(0);
     await expect(page.getByText("Best dan dan noodles in town")).toBeVisible();
     await expect(page.getByText("Ask your server about ingredients")).toBeVisible();
   });

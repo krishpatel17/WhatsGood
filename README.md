@@ -17,7 +17,7 @@ Pick a restaurant or import its menu. Get up to three dishes for your preference
 | Next.js static export → Cloudflare Pages | Hono routes → Cloudflare Workers |
 | Restaurant search; shared profile and scanner dialogs; results and meal ratings | Menu URL/PDF/photo extraction; review collection and dish-mention mining |
 | Photos resized to ≤2400px and converted to JPEG before upload | D1 stores structured records; R2 stores source files |
-| Plain ranking appears while model picks load; stale responses are ignored | Menu, restriction, budget, quote-attribution and distinct-review-count checks |
+| One loading card while model picks load (the plain ranking is shown only if they fail); stale responses are ignored | Menu, restriction, budget, quote-attribution and distinct-review-count checks |
 | Keyboard navigation, focus restoration and responsive layouts | Up to 3 validation attempts, then plain ranking without generated reasons/quotes |
 
 Confirm allergies with your server; ingredient data can be incomplete. Failed menu/evidence replacements preserve previous usable data.
