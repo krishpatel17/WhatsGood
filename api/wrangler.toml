@@ -14,7 +14,7 @@ compatibility_flags = ["nodejs_compat"]
 binding = "DB"
 database_name = "whats-good"
 # Replace with the id printed by: npx wrangler d1 create whats-good
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "16c85cf7-563f-429a-b650-9622172de1ec"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
