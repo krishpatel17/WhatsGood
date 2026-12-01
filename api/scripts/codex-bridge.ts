@@ -93,7 +93,8 @@ export async function runWithCodex(req: BridgeRequest, signal?: AbortSignal, opt
   const controller = new AbortController();
   const abort = () => controller.abort(signal?.reason);
   signal?.addEventListener("abort", abort, { once: true });
-  const timeoutMs = options.timeoutMs ?? 120_000;
+  // Long menus (hundreds of dishes) can take longer; CODEX_BRIDGE_TIMEOUT_MS raises the limit for local bulk imports.
+  const timeoutMs = options.timeoutMs ?? (Number(process.env.CODEX_BRIDGE_TIMEOUT_MS) || 120_000);
   const timer = setTimeout(() => controller.abort(new Error(`Codex bridge timed out after ${timeoutMs} ms`)), timeoutMs);
   const dir = mkdtempSync(join(tmpdir(), "whatsgood-codex-"));
   try {
