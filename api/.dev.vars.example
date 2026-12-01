@@ -1,5 +1,10 @@
 # Copy to .dev.vars (git-ignored) and fill in your own values.
 ANTHROPIC_API_KEY=
+# Optional: use DeepSeek for text requests (picks, web/HTML menus, review mentions). Images and PDFs still go to
+# Claude when ANTHROPIC_API_KEY is set; without it, photo scans and PDF menus are refused with a clear error.
+# DEEPSEEK_API_KEY=
+# Optional DeepSeek model id (default deepseek-chat).
+# DEEPSEEK_MODEL=
 APIFY_TOKEN=
 # Signs each profile's key (red-team finding 1). Any random string of 16+ characters, e.g. `openssl rand -base64 32`.
 # Without it, profiles can't be created. Changing it signs every diner out.

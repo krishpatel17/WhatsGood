@@ -19,7 +19,7 @@ const survey = new Map(
 
 const proxy = await getPlatformProxy<Env>({ configPath: "wrangler.toml", persist: true });
 const db = proxy.env.DB;
-const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL });
+const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL });
 const rows = await listRestaurants(db);
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {

@@ -24,7 +24,7 @@ const render = process.argv.includes("--render") ? playwrightRender() : null;
 const baseFetch = fromSnapshots ? snapshotFetch(root) : fetch;
 const results = await runBenchmark({
   root,
-  llm: selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL }),
+  llm: selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL }),
   fetch: render && !fromSnapshots ? renderingFetch(baseFetch, render) : baseFetch,
   promptTag: tag,
   importer: render ? "v4" : "v1",

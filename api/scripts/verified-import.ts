@@ -92,7 +92,7 @@ async function combine(files: File[]): Promise<File> {
 }
 
 const proxy = dry ? null : await getPlatformProxy<Env>({ configPath: "wrangler.toml", persist: true });
-const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL });
+const llm = selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL });
 // Snapshots: keep rendered page HTML, never the bytes of a downloaded PDF or image.
 const blobs: Blobs | null = proxy && {
   put: (key, value, opts) => (/^text\//.test(opts?.httpMetadata?.contentType ?? "") ? proxy.env.BUCKET.put(key, value, opts) : Promise.resolve(null)),

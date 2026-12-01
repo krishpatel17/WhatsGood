@@ -36,7 +36,7 @@ if (cases.length === 0) throw new Error("No cases selected");
 
 const needsModel = evidence === "model" || systems.some((s) => NEEDS_MODEL.includes(s));
 const llm = needsModel
-  ? selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL })
+  ? selectLlm({ apiKey: process.env.ANTHROPIC_API_KEY, bridgeUrl: process.env.LLM_BRIDGE_URL, bridgeProvider: process.env.LLM_BRIDGE_PROVIDER, bridgeModel: process.env.LLM_BRIDGE_MODEL, deepseekApiKey: process.env.DEEPSEEK_API_KEY, deepseekModel: process.env.DEEPSEEK_MODEL })
   : null;
 
 console.log(`${cases.length} cases · systems: ${systems.join(", ")} · evidence: ${evidence}${llm ? ` · ${llmPath(llm)}` : ""}`);
