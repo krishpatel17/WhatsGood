@@ -46,6 +46,17 @@ describe("US-02 Pick the restaurant I'm at", () => {
       expect(body.suggest).toBe("scan_menu");
     });
 
+    it("[ai] omits excluded seed entries from the shared catalog without environment settings", async () => {
+      const excludedId = "290cdd69-f5e0-4098-a2f0-d061b3751a56";
+      await createRestaurant(db, { ...restaurants[0], id: excludedId, address: "1609 University Avenue" });
+
+      const list = await (await app.request("/restaurants")).json() as { total: number };
+      const search = await (await app.request("/restaurants?q=bodos")).json() as { results: { id: string }[] };
+      expect(list.total).toBe(restaurants.length);
+      expect(search.results.map((r) => r.id)).toEqual([restaurants[0].id]);
+      expect((await app.request(`/restaurants/${excludedId}`)).status).toBe(200);
+    });
+
     it("[ai] a needs_review menu does not count as a loaded menu", async () => {
       db.raw.exec("INSERT INTO menus (id, restaurant_id, source_url, source_type, status, created_at) VALUES ('m2','r2','https://x','pdf','needs_review','2026-11-01')");
       const body = (await (await app.request("/restaurants?q=marco")).json()) as { results: { has_menu: boolean }[] };

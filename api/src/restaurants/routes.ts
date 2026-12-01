@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../app";
+import { catalogExclusions } from "./catalog";
 import { createRestaurant, getRestaurant, listRestaurants, restaurantOwner } from "./repo";
 import { searchRestaurants } from "./search";
 import { scanMenu, validateUpload, VISION_TYPES } from "../menu/scan";
@@ -59,7 +60,7 @@ export const restaurantRoutes = new Hono<AppEnv>()
     const offset = intParam(c.req.query("offset"), 0, Number.MAX_SAFE_INTEGER);
     if (limit === null || limit === 0 || offset === null) return c.json({ error: `limit must be 1-${MAX_PAGE_SIZE} and offset a whole number` }, 400);
     const { db, hiddenRestaurantIds } = c.get("deps");
-    const rows = (await listRestaurants(db)).filter((row) => !hiddenRestaurantIds?.has(row.id));
+    const rows = (await listRestaurants(db)).filter((row) => !catalogExclusions.has(row.id) && !hiddenRestaurantIds?.has(row.id));
     const matches = q.data ? searchRestaurants(rows, q.data) : rows;
     const results = matches.slice(offset, offset + limit);
     const page = { results, total: matches.length, limit, offset, nextOffset: offset + limit < matches.length ? offset + limit : null };

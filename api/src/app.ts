@@ -25,7 +25,7 @@ export type Env = {
   PROFILE_TOKEN_SECRET?: string;
   /** Sent as X-Admin-Token by admins (at least 16 characters). Without it every admin route is closed. */
   ADMIN_TOKEN?: string;
-  /** Comma-separated restaurant IDs to hide from the catalog in this environment. */
+  /** Additional comma-separated restaurant IDs to hide from the catalog in this environment. */
   HIDDEN_RESTAURANT_IDS?: string;
   /** Optional overrides for the daily caps on paid calls. */
   DAILY_MODEL_CALL_CAP?: string;
