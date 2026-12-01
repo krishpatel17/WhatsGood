@@ -48,7 +48,7 @@ export function checkEvidence(picks: Pick[], resolved: (MenuDish | null)[], ev: 
     const stored = ev.byDish.get(dish.id);
     const count = stored?.count ?? 0;
     if (p.mention_count !== count) errors.push(`item[${i}] "${p.dish}" mention_count ${p.mention_count} does not match database count ${count}`);
-    if (count > 0 && p.quotes.length === 0) errors.push(`item[${i}] "${p.dish}" has no review quote`);
+    if (stored && stored.count > 0 && stored.avgSentiment > 0 && p.quotes.length === 0) errors.push(`item[${i}] "${p.dish}" has no review quote`);
     p.quotes.forEach((q, j) => {
       const sources = [...ev.reviews].filter(([, text]) => quoteInReview(q, text)).map(([id]) => id);
       if (sources.length === 0) errors.push(`item[${i}].quotes[${j}] quote not found in reviews for this restaurant`);

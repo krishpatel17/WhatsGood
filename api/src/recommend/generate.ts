@@ -1,7 +1,7 @@
-import { uniqueDishes } from "../guardrails/menu";
 import type { Llm, LlmContent, LlmMessage, LlmResponse, LlmUsage } from "../llm/types";
 import { RECOMMEND_SYSTEM } from "../prompts/recommend";
-import { labelsFor, MAX_PICKS } from "./plan";
+import { labelsFor } from "./plan";
+import { profileFit } from "./profile-fit";
 import { PicksSchema } from "./types";
 import { type PickContext, type Recommended, validatePicks } from "./validate";
 
@@ -16,20 +16,24 @@ export function feedbackMessage(attempt: number, errors: string[]): string {
 }
 
 /**
- * Plain ranking with no generated text: allowed dishes by average sentiment x mention count.
- * Dishes reviewers dislike are left out, and a dish listed twice is ranked once.
+ * Keep positive review evidence first. Rank dishes without positive evidence by
+ * preferences, with neutral or unreviewed dishes ahead of negatively reviewed dishes.
  */
 export function fallbackRanking(ctx: PickContext): Recommended[] {
-  const limit = Math.min(MAX_PICKS, Math.max(ctx.plan.maxPicks, 0) || MAX_PICKS);
-  return uniqueDishes(ctx.allowed, ctx.evidence)
+  const candidates = new Set(ctx.plan.candidates);
+  const fit = profileFit(ctx.profile);
+  return ctx.allowed
+    .filter((dish) => candidates.has(dish.id))
     .map((d) => {
-      const e = ctx.evidence.byDish.get(d.id);
-      return { d, count: e?.count ?? 0, score: e ? e.avgSentiment * e.count : 0 };
+      const evidence = ctx.evidence.byDish.get(d.id);
+      const count = evidence?.count ?? 0;
+      const sentiment = evidence?.count ? evidence.avgSentiment : 0;
+      const score = sentiment > 0 ? sentiment * count : sentiment;
+      return { d, evidence, count, score, fit: fit(d) };
     })
-    .filter((x) => x.score >= 0)
-    .sort((a, b) => b.score - a.score || b.count - a.count || a.d.name.localeCompare(b.d.name))
-    .slice(0, limit)
-    .map(({ d, count }) => ({
+    .sort((a, b) => b.score - a.score || b.fit - a.fit || b.count - a.count || a.d.name.localeCompare(b.d.name))
+    .slice(0, ctx.plan.maxPicks)
+    .map(({ d, evidence, count }) => ({
       dishId: d.id,
       name: d.name,
       price: d.price,
@@ -37,7 +41,7 @@ export function fallbackRanking(ctx: PickContext): Recommended[] {
       quotes: [],
       mentionCount: count,
       flags: d.flags,
-      labels: labelsFor(count, ctx.plan.mode),
+      labels: labelsFor(evidence),
     }));
 }
 

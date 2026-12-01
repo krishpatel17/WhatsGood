@@ -133,12 +133,41 @@ describe("US-08 Get my top 3 dishes", () => {
 
   it("[ai] T4 integration: a restaurant with zero reviews returns labeled menu-only picks", async () => {
     await seedRestaurant(db, "new", []);
+    const savoryProfile = await createProfile(db, ProfileSchema.parse({ tastes: ["savory"], diets: ["no_pork"], budget: 16.5 }));
     const llm = mockLlm([{ picks: [{ dish: "Garlic Bok Choy Noodles", reason: "A light noodle dish for a noodle lover.", quotes: [], mention_count: 0 }] }]);
     const app = createApp({ ...authDeps, db, llm });
+    const fallback = await app.request("/restaurants/new/fallback", { headers: await asProfile(savoryProfile) });
+    const menuMatches = (await fallback.json()) as { picks: { name: string; labels: string[] }[] };
+    expect(menuMatches.picks).toMatchObject([
+      { name: "Garlic Bok Choy Noodles", labels: ["menu_only"] },
+      { name: "Vegetable Dumplings", labels: ["menu_only"] },
+      { name: "Cumin Lamb Noodles (Spicy)", labels: ["menu_only"] },
+    ]);
     const res = await app.request("/restaurants/new/recommend", { method: "POST", headers: await asProfile(profileId, { "content-type": "application/json" }), body: JSON.stringify({ profileId }) });
     const body = (await res.json()) as { picks: { labels: string[] }[]; explanation: string };
     expect(body.picks[0].labels).toEqual(["menu_only"]);
     expect(body.explanation).toMatch(/menu only/);
+  });
+
+  it("[ai] selects the least negative dishes when every dish has negative review sentiment", async () => {
+    db.raw.exec("UPDATE mentions SET sentiment = CASE WHEN id = 'm4' THEN -0.3 WHEN id = 'm5' THEN -0.9 ELSE -0.2 END WHERE restaurant_id = 'r1'");
+    const insert = db.raw.prepare("INSERT INTO mentions (id, restaurant_id, review_id, dish_id, mention, sentiment, quote, score) VALUES (?, 'r1', ?, ?, 'x', ?, 'text', 1)");
+    insert.run("m6", seed.reviewId("google:4"), seed.dishId("Garlic Bok Choy Noodles"), -0.6);
+    insert.run("m7", seed.reviewId("google:4"), seed.dishId("Vegetable Dumplings"), -0.8);
+    const llm = mockLlm([{ picks: [{ dish: "Dan Dan Noodles", reason: "The chili oil fits your taste for heat.", quotes: [], mention_count: 3 }] }]);
+    const app = createApp({ ...authDeps, db, llm });
+    const headers = await asProfile(profileId, { "content-type": "application/json" });
+    const fallback = await app.request("/restaurants/r1/fallback", { headers });
+    expect(await fallback.json()).toMatchObject({ picks: [
+      { name: "Dan Dan Noodles", mentionCount: 3, labels: ["negative_reviews"], quotes: [] },
+      { name: "Cumin Lamb Noodles (Spicy)", labels: ["negative_reviews"] },
+      { name: "Garlic Bok Choy Noodles", labels: ["negative_reviews"] },
+    ] });
+    const res = await app.request("/restaurants/r1/recommend", { method: "POST", headers, body: JSON.stringify({ profileId }) });
+    expect(await res.json()).toMatchObject({ mode: "llm", picks: [{ mentionCount: 3, labels: ["negative_reviews"], quotes: [] }] });
+    const prompt = JSON.stringify(llm.calls[0].messages);
+    expect(prompt).toContain("Vegetable Dumplings: mentions: 1, average sentiment: -0.8");
+    expect(prompt).not.toContain("Best dan dan noodles in town");
   });
 
   it("[ai] AC1 integration: unknown restaurant or profile is 404, no loaded menu is 409, and the fallback list needs no model", async () => {

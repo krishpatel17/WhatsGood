@@ -42,8 +42,10 @@ export function validatePicks(data: unknown, ctx: PickContext): { errors: string
   const { errors: menuErrors, resolved } = checkOnMenu(picks, offeredFirst);
   errors.push(...menuErrors);
   resolved.forEach((dish, i) => {
-    const allowed = dish && ctx.allowed.some((a) => a.id === dish.id);
-    if (allowed && !ctx.plan.candidates.includes(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" has no positive reviews; pick a dish with review evidence`);
+    if (!dish) return;
+    if (ctx.allowed.some((a) => a.id === dish.id) && !ctx.plan.candidates.includes(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" was not offered; pick a dish from MENU`);
+    const evidence = ctx.evidence.byDish.get(dish.id);
+    if (evidence && evidence.avgSentiment <= 0 && picks[i].quotes.length > 0) errors.push(`item[${i}] "${picks[i].dish}" has no positive average sentiment; omit quotes and explain the menu fit`);
   });
   errors.push(...checkRestrictions(picks, resolved, ctx.profile));
   errors.push(...checkEvidence(picks, resolved, ctx.evidence));
@@ -62,7 +64,7 @@ export function validatePicks(data: unknown, ctx: PickContext): { errors: string
         quotes: p.quotes,
         mentionCount: p.mention_count,
         flags: allowed.flags,
-        labels: labelsFor(p.mention_count, ctx.plan.mode),
+        labels: labelsFor(ctx.evidence.byDish.get(dish.id)),
       };
     }),
   };

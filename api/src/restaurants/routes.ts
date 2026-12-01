@@ -58,7 +58,8 @@ export const restaurantRoutes = new Hono<AppEnv>()
     const limit = intParam(c.req.query("limit"), DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE);
     const offset = intParam(c.req.query("offset"), 0, Number.MAX_SAFE_INTEGER);
     if (limit === null || limit === 0 || offset === null) return c.json({ error: `limit must be 1-${MAX_PAGE_SIZE} and offset a whole number` }, 400);
-    const rows = await listRestaurants(c.get("deps").db);
+    const { db, hiddenRestaurantIds } = c.get("deps");
+    const rows = (await listRestaurants(db)).filter((row) => !hiddenRestaurantIds?.has(row.id));
     const matches = q.data ? searchRestaurants(rows, q.data) : rows;
     const results = matches.slice(offset, offset + limit);
     const page = { results, total: matches.length, limit, offset, nextOffset: offset + limit < matches.length ? offset + limit : null };

@@ -5,6 +5,8 @@ const FLAG_TEXT: Record<string, string> = {
   price_unknown: "Price not listed. Check before ordering",
   few_reviews: "Based on few reviews",
   menu_only: "Based on the menu only",
+  negative_reviews: "Review sentiment is negative",
+  neutral_reviews: "Review sentiment is neutral or mixed",
 };
 export function PickCard({
   pick,
@@ -18,8 +20,7 @@ export function PickCard({
   profile?: Profile | null;
 }) {
   const notes = [...new Set([...pick.flags, ...pick.labels])];
-  const showEvidence =
-    !isFallback && Boolean(pick.reason) && Boolean(pick.quotes[0]);
+  const showEvidence = !isFallback && Boolean(pick.quotes[0]);
   // The response does not attest ingredient/diet attributes. Only price fit is independently observable here.
   const budgetFit =
     profile?.budget != null &&
@@ -53,14 +54,12 @@ export function PickCard({
           </p>
         )}
       </div>
+      {!isFallback && pick.reason && <p className="reason">{pick.reason}</p>}
       {showEvidence ? (
-        <>
-          <p className="reason">{pick.reason}</p>
-          <blockquote>
-            <p>“{pick.quotes[0]}”</p>
-            <footer className="evidence">✦ Verified review quote</footer>
-          </blockquote>
-        </>
+        <blockquote>
+          <p>“{pick.quotes[0]}”</p>
+          <footer className="evidence">✦ Verified review quote</footer>
+        </blockquote>
       ) : (
         <div className="ranking-footer">
           <span>

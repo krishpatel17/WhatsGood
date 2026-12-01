@@ -74,7 +74,7 @@ export function ResultsView({
         ))}
       </section>
     );
-  const reviewBacked = picks.picks.some((p) => p.mentionCount > 0);
+  const hasReviewMentions = picks.picks.some((pick) => pick.mentionCount > 0);
   return (
     <section data-testid="results" data-mode={picks.mode}>
       <div className="section-heading">
@@ -88,19 +88,13 @@ export function ResultsView({
         </span>
       </div>
       {picks.mode === "fallback" && generating && (
-        <PicksProgress
-          meanwhile={
-            reviewBacked
-              ? "Here are the top-rated dishes meanwhile. They'll update when your picks are ready."
-              : "Here are some menu matches meanwhile. They'll update when your picks are ready."
-          }
-        />
+        <PicksProgress meanwhile="Here are some menu matches meanwhile. They'll update when your picks are ready." />
       )}
       {picks.mode === "fallback" && !generating && (
         <p className="notice">
-          {reviewBacked
-            ? "Your menu matches, ranked by review sentiment."
-            : "Your menu matches, listed alphabetically."}
+          {hasReviewMentions
+            ? "Your menu matches, ranked using your profile and available review sentiment."
+            : "Your menu matches, ranked by profile fit."}
         </p>
       )}
       {picks.explanation && <p className="explain">{picks.explanation}</p>}

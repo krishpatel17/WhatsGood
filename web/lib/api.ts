@@ -2,7 +2,7 @@ export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8787";
 
 export type Flag = "ask_server" | "price_unknown";
-export type Label = "few_reviews" | "menu_only";
+export type Label = "few_reviews" | "menu_only" | "negative_reviews" | "neutral_reviews";
 
 export type Pick = {
   dishId: string;
