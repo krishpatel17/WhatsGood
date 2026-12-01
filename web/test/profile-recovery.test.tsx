@@ -91,3 +91,17 @@ it('[manual] PROFILE-R08 loading a saved profile prevents blank writes; failed u
   expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toBe('Edited note');
   expect(localStorage.getItem('wg.profileId')).toBe('p1');
 });
+it('[ai] PROFILE-R07 a failed save shows the API explanation when there is one, and the generic text otherwise', async () => {
+  const { ApiError } = await import('../lib/api');
+  const create = vi.spyOn(api,'createProfile')
+    .mockRejectedValueOnce(new ApiError("We can't save changes right now because the database has reached its daily limit. Please try again later.", 503, true))
+    .mockRejectedValueOnce(new ApiError('Internal Server Error', 500, false));
+  render(<ProfileForm />);
+  fireEvent.click(screen.getByRole('checkbox',{name:'peanut'}));
+  fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
+  expect((await screen.findByRole('alert')).textContent).toContain('database has reached its daily limit');
+  expect((screen.getByRole('checkbox',{name:'peanut'}) as HTMLInputElement).checked).toBe(true);
+  fireEvent.click(screen.getByRole('button',{name:'Save profile'}));
+  await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+  expect((await screen.findByRole('alert')).textContent).toBe('Couldn’t save your profile. Please try again.');
+});
