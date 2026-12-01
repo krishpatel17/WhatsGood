@@ -74,23 +74,23 @@ For Claude use `LLM_BRIDGE_PROVIDER=claude` and port 8790; an existing URL witho
 
 ## Tests & metrics
 
-**535 automated cases** · **516/516 unit + integration passed** · **19/19 browser passed**
+**733 automated cases** · **713/713 unit + integration passed** · **20/20 browser passed**
 
-Measured **2026-11-30** · [Passing CI](https://github.com/krishpatel17/WhatsGood/actions/runs/46331640038)
+Measured **2026-12-01** · [Passing CI](https://github.com/krishpatel17/WhatsGood/actions/runs/46733732137)
 
 This is the published main-branch measurement. Dual-bridge validation results are recorded in [the bridge guide](docs/local-bridges.md#validation-record).
 
 | Layer | Cases | How / what it checks |
 |---|---:|---|
-| API | 473 | Vitest: routes, rollback/concurrency, evidence, SDK/bridge contracts, benchmarks and their scoring. Includes **workerd + D1 + R2** integration. |
-| Web components | 43 | Vitest + Testing Library/jsdom: request races, storage, recovery, dialogs and keyboard behavior. |
-| Browser | 19 | Playwright: diner flows, synthetic-image decoding/JPEG upload, focus, responsive layouts, visual comparisons. **Edge locally; Chromium in CI.** |
+| API | 660 | Vitest: routes, rollback/concurrency, evidence, SDK/bridge contracts, benchmarks and their scoring. Includes **workerd + D1 + R2** integration. |
+| Web components | 53 | Vitest + Testing Library/jsdom: request races, storage, recovery, dialogs and keyboard behavior. |
+| Browser | 20 | Playwright: diner flows, synthetic-image decoding/JPEG upload, focus, responsive layouts, visual comparisons. **Edge locally; Chromium in CI.** |
 
 **CI on every push:** `npm ci` → tracked-text credential scan → tests + V8 coverage → production web build + browser tests → coverage artifacts. A failed check fails the job.
 
 | V8 coverage | API | Web |
 |---|---:|---:|
-| Measured lines | **97.14%** | **89.65%** |
+| Measured lines | **97.86%** | **92.16%** |
 | Minimum lines / statements | 90% / 90% | 75% / 75% |
 | Minimum functions / branches | 85% / 80% | 70% / 65% |
 
@@ -103,7 +103,7 @@ npx tsc --noEmit --incremental false -p web/tsconfig.json
 node scripts/metrics.mjs > docs/metrics.md  # Refresh counts; also runs suites and queries GitHub
 ```
 
-**Reporting tags: 376 `[ai]` / 159 `[manual]`.** Reviewed follow-ups count as manual by team request; implementation used AI assistance. [Metrics](docs/metrics.md) · [Scenarios & attribution](docs/test-review.md)
+**Reporting tags: 573 `[ai]` / 158 `[manual]`.** Reviewed follow-ups count as manual by team request; implementation used AI assistance. [Metrics](docs/metrics.md) · [Scenarios & attribution](docs/test-review.md)
 
 ## Product validation
 
