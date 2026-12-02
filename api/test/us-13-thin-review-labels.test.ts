@@ -28,13 +28,13 @@ describe("US-13 Label picks when reviews are thin", () => {
     expect(plan.explanation).toBe("Only 1 dish on this menu fits your profile.");
   });
 
-  it("[ai] AC2 unit: explain sparse positive evidence and offer all eligible dishes", () => {
+  it("[ai] AC2 unit: explain sparse positive evidence and fill the third pick from the menu", () => {
     const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [4, 0.9], b: [1, 0.5], c: [6, -0.4] }));
     expect(plan).toEqual({
       mode: "reviews",
-      maxPicks: 2,
+      maxPicks: 3,
       candidates: ["a", "b", "c", "d"],
-      explanation: "Only 2 dishes that fit your profile have positive reviews.",
+      explanation: "Only 2 dishes that fit your profile have positive reviews, so the third pick is based on the menu.",
     });
   });
 
@@ -91,5 +91,19 @@ describe("US-13 Label picks when reviews are thin", () => {
 
   it("[ai] AC2 unit: nothing fits the profile -> no picks and a reason", () => {
     expect(planPicks([], ev({}))).toEqual({ mode: "reviews", maxPicks: 0, candidates: [], explanation: "No dishes on this menu fit your profile." });
+  });
+});
+
+describe("short first rounds versus rerolls", () => {
+  it("[ai] RT6-05 thin reviews still cap the list at 2 even when fewer than 3 dishes are backed", () => {
+    const plan = planPicks([dish("a"), dish("b"), dish("c"), dish("d")], ev({ a: [1, 0.9], b: [2, 0.5] }));
+    expect(plan.maxPicks).toBe(MAX_PICKS - 1);
+    expect(plan.explanation).toMatch(/Reviews are thin here/);
+  });
+
+  it("[ai] US13-R02 one backed dish fills the other two picks from the menu", () => {
+    const plan = planPicks([dish("a"), dish("b"), dish("c")], ev({ a: [4, 0.9] }));
+    expect(plan.maxPicks).toBe(3);
+    expect(plan.explanation).toBe("Only 1 dish that fits your profile has positive reviews, so the other two picks are based on the menu.");
   });
 });

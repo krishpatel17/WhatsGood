@@ -44,13 +44,23 @@ export function planPicks(listed: MenuDish[], ev: Evidence): Plan {
   if (allowed.length < MAX_PICKS) {
     return { mode: "reviews", maxPicks: allowed.length, candidates, explanation: `Only ${dishes(allowed.length)} on this menu ${allowed.length === 1 ? "fits" : "fit"} your profile.` };
   }
-  if (backed.length < MAX_PICKS) {
-    return { mode: "reviews", maxPicks: backed.length, candidates, explanation: `Only ${dishes(backed.length)} that fit your profile have positive reviews.` };
+  const thin = !backed.some((d) => ev.byDish.get(d.id)!.count >= FEW_REVIEWS_THRESHOLD);
+  if (backed.length < MAX_PICKS && !thin) {
+    // Fill the rest from the menu (labelled menu_only / neutral by labelsFor) so the first round shows as many picks
+    // as a reroll would; otherwise a reroll, which falls back to the menu, shows more picks than the first round.
+    const extra = MAX_PICKS - backed.length;
+    const rest = extra === 1 ? "the third pick is" : "the other two picks are";
+    return {
+      mode: "reviews",
+      maxPicks: MAX_PICKS,
+      candidates,
+      explanation: `Only ${dishes(backed.length)} that ${backed.length === 1 ? "fits your profile has" : "fit your profile have"} positive reviews, so ${rest} based on the menu.`,
+    };
   }
   // Minimum evidence (US-13 AC2, red-team finding 6): a dish has enough evidence when at least FEW_REVIEWS_THRESHOLD
   // distinct reviews mention it with a positive average. If no dish that fits has enough, thin-review dishes can still
   // be picked (labelled few_reviews), but fewer than three are shown and the diner is told why.
-  if (!backed.some((d) => ev.byDish.get(d.id)!.count >= FEW_REVIEWS_THRESHOLD)) {
+  if (thin) {
     const shown = MAX_PICKS - 1;
     return {
       mode: "reviews",

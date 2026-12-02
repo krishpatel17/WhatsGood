@@ -42,7 +42,7 @@ Restaurant rows have no shadow, with hairline separators between entries. A comp
 ## Screen anatomy
 1. Source segmented control: Pick Restaurant / Scan Menu. Selected state is #191919 on #F7F7F7 track with white text.
 2. My profile button: the only preference entry point. Results echo the active profile as a plain, non-interactive middot line.
-3. Profile/scanner dialogs: grouped fields with hairline dividers, Required / Optional / Active status pills, scrollable middle and sticky red action footer. Profile CTA reflects budget. Retain standalone /setup/ and /scan/ routes.
+3. Profile/scanner dialogs: grouped fields with hairline dividers, scrollable middle and sticky red action footer. The scanner keeps Required / Optional status pills. The profile has no status pills: one intro line says everything is optional, each group heading (display face, 18px) shows a quiet “N selected” count, chips hide the native checkbox square and show a drawn check when selected, budget offers $10/$15/$20/$30 presets beside an “Other” amount, and the footer echoes the draft profile as a middot line above “Save profile” / “Save changes”. Retain standalone /setup/ and /scan/ routes.
 4. Verified dish card: left rank pill + teal “✦ Mentioned in X reviews”, right tabular price; 20px bold dish title; a single scannable middot metadata line when supported by returned data; one-line reason; 12px elevated well containing the exact review quote and teal verified-review footer. Preserve ingredient/price/thin-review warnings. Legacy tested mention-count wording remains accessible.
 5. Plain ranking: omit generated reason and quote entirely; compact hairline footer “Ranked by menu match & review sentiment • ✦ Verified on menu”. Final heading “Verified Menu Ranking”. Never keep a final fallback in a loading state.
 
@@ -53,7 +53,8 @@ Restaurant rows have no shadow, with hairline separators between entries. A comp
 | Filter chip | Elevated, primary ink | Hairline fill | Primary ink/white | Elevated, 40% opacity | 88×36px neutral pulse |
 | Restaurant | White, 12px header and metadata | Elevated surface | Open restaurant recommendations | Muted and No menu loaded; opens scanner for that existing restaurant | Neutral block + 70%/45% bars |
 | Dish card | White, 1px hairline, 12px | #CCCCCC border | Existing navigation behavior; no fake selection | 50% and Filtered out by profile if exposed | Outline, three lines and neutral quote well |
-| Group status | Required: warning; Optional: elevated | Unchanged | ✓ Active: elevated/primary ink | Hidden if inactive | 64×20px neutral pill |
+| Group status (scanner) | Required: warning; Optional: elevated | Unchanged | ✓ Active: elevated/primary ink | Hidden if inactive | 64×20px neutral pill |
+| Profile group count | Hidden when nothing is selected | Unchanged | “N selected”, 13px secondary, tabular | Inherits fieldset | None |
 
 Keyboard focus uses a visible primary-ink outline. Motion conveys state only, 150–200ms; neutral pulse skeletons honor reduced motion. Text alignment is left throughout cards with prices right aligned.
 

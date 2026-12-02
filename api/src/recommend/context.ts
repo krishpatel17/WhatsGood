@@ -23,7 +23,7 @@ export async function loadContext(db: Db, restaurantId: string, profile: Profile
   const shown = menu.filter((d) => exclude.includes(d.id));
   const skip = new Set([...exclude, ...menu.filter((d) => shown.some((x) => sameDish(x.name, d.name))).map((d) => d.id)]);
   const fresh = allowed.filter((d) => !skip.has(d.id));
-  const plan = withRerollExplanation(planPicks(fresh, evidence), allowed.length, allowed.length - fresh.length);
+  const plan = withRerollExplanation(capToFirstRound(planPicks(fresh, evidence), planPicks(allowed, evidence)), allowed.length, allowed.length - fresh.length);
 
   const { results } = await db
     .prepare("SELECT dish_id, quote FROM mentions WHERE restaurant_id = ? AND dish_id IS NOT NULL AND sentiment > 0 ORDER BY sentiment DESC, id")
@@ -36,6 +36,15 @@ export async function loadContext(db: Db, restaurantId: string, profile: Profile
     quotes.set(r.dish_id, list);
   }
   return { restaurantId, profile, menu, allowed, evidence, plan, quotes, exclude: skip };
+}
+
+/**
+ * A reroll never shows more picks than the first round did. When reviews are thin the first round deliberately shows
+ * fewer (red-team finding 6); skipping its picks must not lift that cap by turning the rest into menu-only picks.
+ */
+function capToFirstRound(plan: Plan, firstRound: Plan): Plan {
+  if (plan.maxPicks <= firstRound.maxPicks) return plan;
+  return { ...plan, maxPicks: firstRound.maxPicks, explanation: firstRound.explanation };
 }
 
 /** On a reroll, a short list is short because earlier picks were skipped, so say that instead. */
@@ -68,7 +77,7 @@ export function buildPrompt(ctx: RecommendContext): LlmContent[] {
   return [
     {
       type: "text",
-      text: `Pick up to ${ctx.plan.maxPicks} dishes.\n\nMENU:\n${menu}\n\nREVIEW EVIDENCE:\n${evidence}\n\nPROFILE:\n${profile}`,
+      text: `${offered.length >= ctx.plan.maxPicks ? `Pick ${ctx.plan.maxPicks} dishes` : `Pick up to ${ctx.plan.maxPicks} dishes`}. When fewer dishes have positive review evidence, fill the remaining picks from the menu (no quotes for those).\n\nMENU:\n${menu}\n\nREVIEW EVIDENCE:\n${evidence}\n\nPROFILE:\n${profile}`,
     },
   ];
 }

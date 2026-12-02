@@ -105,3 +105,19 @@ it('[ai] PROFILE-R07 a failed save shows the API explanation when there is one, 
   await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
   expect((await screen.findByRole('alert')).textContent).toBe('Couldn’t save your profile. Please try again.');
 });
+
+it('[manual] PROFILE-R08 budget presets toggle and the footer echoes the draft profile', async () => {
+  localStorage.clear();
+  render(<ProfileForm />);
+  await screen.findByRole('button',{name:'Save profile'});
+  expect(screen.getByTestId('profile-draft').textContent).toMatch(/Nothing set yet/);
+  fireEvent.click(screen.getByRole('checkbox',{name:'peanut'}));
+  const preset = screen.getByRole('button',{name:'$20'});
+  fireEvent.click(preset);
+  expect(preset.getAttribute('aria-pressed')).toBe('true');
+  expect((screen.getByRole('spinbutton') as HTMLInputElement).value).toBe('20');
+  expect(screen.getByTestId('profile-draft').textContent).toBe('peanut allergy · under $20');
+  expect(screen.getByText('1 selected')).toBeTruthy();
+  fireEvent.click(preset);
+  expect((screen.getByRole('spinbutton') as HTMLInputElement).value).toBe('');
+});

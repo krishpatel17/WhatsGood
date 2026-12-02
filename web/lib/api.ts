@@ -94,10 +94,19 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ url }),
     }),
-  search: (q: string) =>
-    call<{ results: Restaurant[]; suggest?: string }>(
-      `/restaurants?q=${encodeURIComponent(q)}`,
-    ),
+  /** Every matching restaurant: the API pages its list (max 100 per page), so follow nextOffset. */
+  search: async (q: string) => {
+    type Page = { results: Restaurant[]; suggest?: string; nextOffset?: number | null };
+    const first = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=100`);
+    const results = [...first.results];
+    let next = first.nextOffset ?? null;
+    for (let pages = 1; next !== null && pages < 10; pages++) {
+      const page = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=100&offset=${next}`);
+      results.push(...page.results);
+      next = page.nextOffset ?? null;
+    }
+    return { results, suggest: first.suggest };
+  },
   restaurant: (id: string) => call<Restaurant>(`/restaurants/${id}`),
   createProfile: (p: Profile) =>
     call<{ id: string; token: string }>("/profiles", {

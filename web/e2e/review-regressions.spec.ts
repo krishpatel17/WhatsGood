@@ -68,10 +68,10 @@ for(const width of [390,1280]){
     const trigger=page.getByRole('button',{name:/My profile/});await trigger.click();
     const dialog=page.getByRole('dialog',{name:'Your profile'});const close=dialog.getByRole('button',{name:'Close dialog'});
     await expect(dialog.getByRole('spinbutton')).toHaveValue('25');
-    await expect(dialog.getByRole('button',{name:/Apply Filters/})).toBeEnabled();
+    await expect(dialog.getByRole('button',{name:/Save changes/})).toBeEnabled();
     await expect(close).toBeFocused();await page.keyboard.press('Tab');await expect(dialog.getByRole('checkbox',{name:'peanut',exact:true})).toBeFocused();
     await close.focus();await page.keyboard.press('Shift+Tab');
-    await expect(dialog.getByRole('button',{name:/Apply Filters/})).toBeFocused();
+    await expect(dialog.getByRole('button',{name:/Save changes/})).toBeFocused();
     await page.keyboard.press('Tab');await expect(close).toBeFocused();
     for(let i=0;i<35;i++){
       await page.keyboard.press('Tab');
@@ -87,9 +87,9 @@ test('[manual] A11Y-B02 200% text zoom keeps form controls reachable and validat
   await page.addStyleTag({content:':root {font-size: 200%}'});
   await page.getByRole('button',{name:/My profile/}).click();const dialog=page.getByRole('dialog');
   const budget=dialog.getByRole('spinbutton',{name:'Budget per dish in dollars'});
-  await budget.fill('-1');await dialog.getByRole('button',{name:/Apply Filters/}).click();
+  await budget.fill('-1');await dialog.getByRole('button',{name:/Save changes/}).click();
   await expect(budget).toBeFocused();expect(await budget.evaluate((node:HTMLInputElement)=>node.validity.rangeUnderflow)).toBe(true);
   await expect(dialog).toBeVisible();
-  await budget.fill('20');const apply=dialog.getByRole('button',{name:/Apply Filters/});await apply.scrollIntoViewIfNeeded();await expect(apply).toBeInViewport();
+  await budget.fill('20');const apply=dialog.getByRole('button',{name:/Save changes/});await apply.scrollIntoViewIfNeeded();await expect(apply).toBeInViewport();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
