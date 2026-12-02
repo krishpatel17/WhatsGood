@@ -4,10 +4,13 @@ export function Dialog({
   title,
   onClose,
   children,
+  variant,
 }: {
   title: string;
   onClose: () => void;
   children: React.ReactNode;
+  /** "profile" gets the mustard tablecloth header; every other dialog keeps the plain one. */
+  variant?: "profile";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -25,7 +28,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={variant ? `modal modal-${variant}` : "modal"}
       aria-labelledby="dialog-title"
       onCancel={onClose}
       onKeyDown={(event) => {

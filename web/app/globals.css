@@ -1577,3 +1577,128 @@ legend .status-pill {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Profile, bolder pass: the home page's table brought into the dialog.
+   Mustard band + tablecloth edge for the header, a tile colour and a drawn
+   ingredient mark per group, and a printed-menu layout (course name left,
+   choices right) from 640px up. Only the profile dialog and /setup change.
+   --------------------------------------------------------------------------- */
+.pf-group.tone-coral { --pf-tone: var(--color-coral); --pf-ink: var(--color-text-primary); }
+.pf-group.tone-basil { --pf-tone: var(--color-basil); --pf-ink: var(--color-cream); }
+.pf-group.tone-mustard { --pf-tone: var(--color-mustard); --pf-ink: var(--color-text-primary); }
+.pf-group.tone-aubergine { --pf-tone: var(--color-aubergine); --pf-ink: var(--color-cream); }
+.pf-group.tone-cream { --pf-tone: var(--color-cream); --pf-ink: var(--color-text-primary); }
+
+.pf-legend {
+  align-items: center;
+  justify-content: flex-start;
+}
+.pf-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-card);
+  background: var(--pf-tone, var(--color-bg-elevated));
+  color: var(--pf-ink, var(--color-text-primary));
+}
+.pf-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pf-count {
+  margin-left: auto;
+}
+.pf-body {
+  min-width: 0;
+}
+.pf-hint {
+  margin-top: 0;
+}
+
+/* The printed menu: course names in a left column, choices beside them. */
+@media (min-width: 640px) {
+  .pf-group,
+  .pf-group + .pf-group {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .form-fields > .pf-group:first-child {
+    padding-top: 4px;
+  }
+  .pf-group {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: 24px;
+    align-items: start;
+  }
+  /* Still floated: a floated legend is an ordinary grid item, so it can take the left column. */
+  .pf-legend {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    width: auto;
+  }
+  .pf-count {
+    margin-left: 0;
+  }
+  .pf-legend + * {
+    clear: none;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Header: the hero's mustard and red-and-white tablecloth, at dialog scale. */
+.modal-profile {
+  max-width: 760px;
+  scroll-padding: 128px 0 132px;
+}
+.modal-profile .modal-head {
+  background: var(--color-mustard);
+  border-bottom: 0;
+  padding: 20px 24px 32px;
+}
+.modal-profile .modal-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: repeating-conic-gradient(var(--color-brand-primary) 0 25%, #ffffff 0 50%) 0 0 / 12px 12px;
+}
+.modal-profile .modal-head h2 {
+  font-family: var(--font-display-stack);
+  font-size: 32px;
+  line-height: 32px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.modal-profile .modal-head .icon-button {
+  background: var(--color-bg-primary);
+}
+.modal-profile .modal-body > form > .sub {
+  margin-top: 20px;
+  font-size: 16px;
+  color: var(--color-text-primary);
+}
+.modal-profile .form-footer .pf-summary:not(.empty) {
+  font-family: var(--font-display-stack);
+  font-size: 15px;
+  font-weight: 700;
+}
+@media (max-width: 440px) {
+  .modal-profile .modal-head h2 {
+    font-size: 26px;
+    line-height: 28px;
+  }
+}

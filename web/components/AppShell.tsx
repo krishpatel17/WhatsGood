@@ -85,6 +85,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {modal && (
         <Dialog
           title={modal === "profile" ? "Your profile" : "Scan the menu"}
+          variant={modal === "profile" ? "profile" : undefined}
           onClose={() => setModal(null)}
         >
           {modal === "profile" ? (

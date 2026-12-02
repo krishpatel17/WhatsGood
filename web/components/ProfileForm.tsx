@@ -69,25 +69,65 @@ function Check() {
   );
 }
 
+type Tone = "coral" | "basil" | "mustard" | "aubergine" | "cream";
+type IconName = "allergy" | "diet" | "budget" | "flavor" | "note";
+
+/**
+ * Small drawn ingredient marks for each group, in the app's FoodArt style. Decorative only: they never stand for
+ * safety, a medical claim or a dish attribute (no shields or check badges).
+ */
+function GroupIcon({ name }: { name: IconName }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    // A peanut in its shell.
+    allergy: (
+      <path d="M12 3.5c2.6 0 4.3 2 4.3 4.3 0 1.6-.8 2.4-.8 4.2s.8 2.6.8 4.2c0 2.3-1.7 4.3-4.3 4.3s-4.3-2-4.3-4.3c0-1.6.8-2.4.8-4.2s-.8-2.6-.8-4.2C7.7 5.5 9.4 3.5 12 3.5zM10.3 8h.01M13.7 8h.01M10.3 16h.01M13.7 16h.01" />
+    ),
+    // A leaf with its vein.
+    diet: <path d="M5 19c0-8 5.5-14 15-14 0 9.5-6 15-14 15M5 19l9-9" />,
+    // A price tag.
+    budget: <path d="M3.5 12.2 11.8 4h7.7a1 1 0 0 1 1 1v7.7l-8.3 8.3a1.4 1.4 0 0 1-2 0l-6.7-6.7a1.4 1.4 0 0 1 0-2.1zM16.3 8.2h.01" />,
+    // A chili pepper.
+    flavor: <path d="M14.5 6.5c-3 .5-4.5 3.5-5.5 7S6 19 3.5 19.5c5 2.5 13-1 14.5-7.5.5-2.5-1-5-3.5-5.5zM14.5 6.5c.2-1.5 1-2.6 2.5-3" />,
+    // A pencil.
+    note: <path d="m4 20 1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5 4 20zM13.5 7l3 3" />,
+  };
+  return (
+    <svg className="pf-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        {paths[name]}
+      </g>
+    </svg>
+  );
+}
+
 function Group({
   title,
   count,
   hint,
+  icon,
+  tone,
   children,
 }: {
   title: string;
   count?: string;
   hint?: string;
+  icon: IconName;
+  tone: Tone;
   children: React.ReactNode;
 }) {
   return (
-    <fieldset className="pf-group">
+    <fieldset className={`pf-group tone-${tone}`}>
       <legend className="pf-legend">
+        <span className="pf-badge">
+          <GroupIcon name={icon} />
+        </span>
         <span className="pf-title">{title}</span>
         {count && <span className="pf-count">{count}</span>}
       </legend>
-      {hint && <p className="pf-hint">{hint}</p>}
-      {children}
+      <div className="pf-body">
+        {hint && <p className="pf-hint">{hint}</p>}
+        {children}
+      </div>
     </fieldset>
   );
 }
@@ -95,12 +135,16 @@ function Group({
 function Chips({
   title,
   hint,
+  icon,
+  tone,
   options,
   value,
   onChange,
 }: {
   title: string;
   hint?: string;
+  icon: IconName;
+  tone: Tone;
   options: string[];
   value: string[];
   onChange: (v: string[]) => void;
@@ -109,6 +153,8 @@ function Chips({
     <Group
       title={title}
       hint={hint}
+      icon={icon}
+      tone={tone}
       count={value.length ? `${value.length} selected` : undefined}
     >
       <div className="chips">
@@ -232,6 +278,8 @@ export function ProfileForm({ onSaved }: { onSaved?: () => void }) {
           <fieldset disabled={busy} className="form-fields">
             <Chips
               title="Allergies"
+              icon="allergy"
+              tone="coral"
               hint="We skip dishes whose listed ingredients include these. Menus can leave things out, so still tell your server."
               options={ALLERGIES}
               value={p.allergies}
@@ -239,11 +287,13 @@ export function ProfileForm({ onSaved }: { onSaved?: () => void }) {
             />
             <Chips
               title="Diet"
+              icon="diet"
+              tone="basil"
               options={DIETS}
               value={p.diets}
               onChange={(diets) => setP({ ...p, diets })}
             />
-            <Group title="Budget per dish">
+            <Group title="Budget per dish" icon="budget" tone="mustard">
               <div className="budget-row">
                 {BUDGETS.map((b) => (
                   <button
@@ -283,11 +333,13 @@ export function ProfileForm({ onSaved }: { onSaved?: () => void }) {
             </Group>
             <Chips
               title="Flavors you like"
+              icon="flavor"
+              tone="aubergine"
               options={TASTES}
               value={p.tastes}
               onChange={(tastes) => setP({ ...p, tastes })}
             />
-            <Group title="Anything else?">
+            <Group title="Anything else?" icon="note" tone="cream">
               <textarea
                 rows={2}
                 maxLength={280}
