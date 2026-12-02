@@ -20,3 +20,16 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "whats-good-menus"
+
+# Per-IP limits kept in Cloudflare's memory (no D1 writes), checked before the D1 counters so spam can't burn
+# the account's daily D1 write allowance or model calls. Generous enough for many visitors sharing one campus IP.
+# period must be 10 or 60 seconds; namespace_id is any number unique within the account.
+[[ratelimits]]
+name = "PAID_IP_LIMITER"
+namespace_id = "4101"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "SIGNUP_IP_LIMITER"
+namespace_id = "4102"
+simple = { limit = 10, period = 60 }

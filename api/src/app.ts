@@ -10,7 +10,7 @@ import { restaurantRoutes } from "./restaurants/routes";
 import { recommendationRoutes } from "./feedback/routes";
 import { auditPicks } from "./audit/audit";
 import { adminOnly, type Auth, readAuth } from "./auth/access";
-import { DEFAULT_LIMITS, type Limits } from "./limits/limits";
+import { DEFAULT_LIMITS, type Limits, type EdgeLimiter } from "./limits/limits";
 import { requestSizeLimit } from "./http/input";
 
 export type Env = {
@@ -35,6 +35,9 @@ export type Env = {
   LLM_BRIDGE_URL?: string;
   LLM_BRIDGE_PROVIDER?: string;
   LLM_BRIDGE_MODEL?: string;
+  /** In-memory per-IP limits (wrangler.toml `ratelimits`), checked before any D1 write. */
+  PAID_IP_LIMITER?: RateLimit;
+  SIGNUP_IP_LIMITER?: RateLimit;
 };
 
 export type Deps = {
@@ -48,6 +51,8 @@ export type Deps = {
   hiddenRestaurantIds?: ReadonlySet<string>;
   /** Rate limits and caps; DEFAULT_LIMITS when unset. */
   limits?: Limits;
+  /** Cloudflare's in-memory per-IP limiters; absent in tests and plain local runs. */
+  edgeLimits?: { paid?: EdgeLimiter; signup?: EdgeLimiter };
 };
 
 export type AppEnv = { Bindings: Env; Variables: { deps: Deps; auth: Auth } };
@@ -65,6 +70,7 @@ export function depsFromEnv(env: Env | undefined): Partial<Deps> {
   return {
     db: env.DB, blobs: env.BUCKET, llm, fetch: (input, init) => fetch(input, init), apifyToken: env.APIFY_TOKEN,
     authSecret: env.PROFILE_TOKEN_SECRET, adminToken: env.ADMIN_TOKEN, ...(limits ? { limits } : {}),
+    edgeLimits: { paid: env.PAID_IP_LIMITER, signup: env.SIGNUP_IP_LIMITER },
     hiddenRestaurantIds: env.HIDDEN_RESTAURANT_IDS
       ? new Set(env.HIDDEN_RESTAURANT_IDS.split(",").map((id) => id.trim()).filter(Boolean))
       : undefined,

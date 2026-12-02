@@ -5,7 +5,7 @@ import { createProfile, getProfile, updateProfile } from "./repo";
 import { pendingRating } from "../feedback/prompt";
 import { deny, requireOwner } from "../auth/access";
 import { signProfileToken } from "../auth/token";
-import { limitsOf, rateLimit, windows } from "../limits/limits";
+import { clientIp, edgeLimit, limitsOf, rateLimit, windows } from "../limits/limits";
 
 export const profileRoutes = new Hono<AppEnv>()
   .post("/", async (c) => {
@@ -14,7 +14,8 @@ export const profileRoutes = new Hono<AppEnv>()
     if (!authSecret || authSecret.length < 16) deny(503, "Profiles are unavailable: the server has no PROFILE_TOKEN_SECRET.");
     const parsed = ProfileSchema.safeParse(await c.req.json().catch(() => ({})));
     if (!parsed.success) return c.json({ error: parsed.error.issues }, 400);
-    const ip = c.req.header("cf-connecting-ip") ?? "unknown";
+    const ip = clientIp(c);
+    await edgeLimit(c.get("deps").edgeLimits?.signup, `profiles:ip:${ip}`);
     await rateLimit(db, `profiles:ip:${ip}`, limitsOf(c).profileCreatesPerIpPerHour, windows.HOUR);
     const id = await createProfile(db, parsed.data);
     // The token is the only key to this profile; it is returned once, here.
