@@ -54,7 +54,7 @@ it('[manual] SHELL-R01 profile save closes its dialog and refreshes the shared p
   const dialog=screen.getByRole('dialog',{name:'Your profile'});
   await waitFor(()=>expect((within(dialog).getByRole('spinbutton') as HTMLInputElement).value).toBe('25'));
   fireEvent.change(within(dialog).getByRole('spinbutton'),{target:{value:'20'}});
-  fireEvent.click(within(dialog).getByRole('button',{name:/Apply Filters/}));
+  fireEvent.click(within(dialog).getByRole('button',{name:/Save changes/}));
   await waitFor(()=>expect(screen.queryByRole('dialog')).toBeNull());
   expect(update).toHaveBeenCalledWith('p1',expect.objectContaining({budget:20,allergies:['soy'],notes:'Keep'}));
   expect(load).toHaveBeenCalledTimes(3);expect(screen.getByLabelText('Profile set')).toBeTruthy();

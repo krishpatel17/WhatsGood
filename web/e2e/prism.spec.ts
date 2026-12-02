@@ -30,12 +30,13 @@ for (const width of [390, 1280]) {
     await dialog.getByRole("spinbutton").fill("20");
     const budgetBox = await dialog.getByRole("spinbutton").boundingBox();
     const footerBox = await dialog
-      .getByRole("button", { name: /Apply Filters/ })
+      .getByRole("button", { name: /Save changes/ })
       .boundingBox();
     expect(budgetBox!.y + budgetBox!.height).toBeLessThan(footerBox!.y);
     await expect(
-      dialog.getByRole("button", { name: /Apply Filters • Under \$20/ }),
+      dialog.getByRole("button", { name: /Save changes/ }),
     ).toBeEnabled();
+    await expect(dialog.getByTestId("profile-draft")).toContainText("under $20");
     await page.screenshot({
       path: testInfo.outputPath(`profile-${width}.png`),
       fullPage: false,
@@ -115,7 +116,7 @@ test("[ai] profile save reruns picks with the unchanged profile API contract", a
   await page.getByRole("button", { name: /My profile/ }).click();
   await expect(page.getByRole("spinbutton")).toHaveValue("25");
   await page.getByRole("spinbutton").fill("20");
-  await page.getByRole("button", { name: /Apply Filters/ }).click();
+  await page.getByRole("button", { name: /Save changes/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect.poll(() => recommendations).toBeGreaterThan(before);
   expect(budget).toBe(20);
