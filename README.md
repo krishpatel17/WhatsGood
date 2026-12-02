@@ -164,6 +164,19 @@ npx wrangler secret put DEEPSEEK_API_KEY
 npm run deploy
 ```
 
+New restaurants from diners:
+
+- Scanning or importing a menu for a new restaurant is one request (`POST /restaurants/scan` with `name` + `photo`, or `POST /restaurants/import` with `{ name, url }`). The restaurant is created only if its menu reads; a retake, a held menu or an error deletes it again with everything stored under it.
+- A diner's new restaurant stays out of the public list and search until an admin approves it. The diner who added it opens it by its link (`/results/?r=<id>`) as usual.
+- Review queue (needs `ADMIN_TOKEN`):
+
+```bash
+API=https://whats-good-api.openheart.workers.dev
+curl -s -H "X-Admin-Token: $ADMIN_TOKEN" $API/admin/restaurants/pending            # name, dishes, source, who added it
+curl -s -X POST -H "X-Admin-Token: $ADMIN_TOKEN" $API/admin/restaurants/<id>/approve # list it
+curl -s -X DELETE -H "X-Admin-Token: $ADMIN_TOKEN" $API/admin/restaurants/<id>       # reject: deletes it (unlisted ones only)
+```
+
 Access and cost limits (red-team findings 1 and 4):
 
 - Creating a profile returns a key (`<profileId>.<HMAC signature>` under `PROFILE_TOKEN_SECRET`). The web app keeps it in the browser and sends it as `Authorization: Bearer …`. Profiles, ratings, dismissals, pending ratings and picks need the owner's key; profile IDs are never put in URLs. Without `PROFILE_TOKEN_SECRET` no profile can be created; rotating it signs every diner out.

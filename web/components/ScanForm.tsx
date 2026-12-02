@@ -82,18 +82,15 @@ export function ScanForm() {
     try {
       // PDFs go up as they are; photos are converted to a JPEG the vision model can read.
       const photo = source === "photo" ? (isPdf(file!) ? file! : await toJpeg(file!)) : null;
-      if (!created.current || created.current.name !== name.trim()) {
-        const restaurant = await api.createRestaurant(
-          name.trim(),
-          source === "photo"
-            ? "Added from a menu photo"
-            : "Added from a menu link",
-        );
-        created.current = { name: name.trim(), id: restaurant.id };
-      }
-      const result = photo
-        ? await api.scan(created.current.id, photo)
-        : await api.importMenu(created.current.id, url);
+      // An existing restaurant (opened from its row) gets a new menu. A new one is created by the server only if
+      // its menu reads, so a failed scan never leaves an empty restaurant behind.
+      const result = created.current
+        ? photo
+          ? await api.scan(created.current.id, photo)
+          : await api.importMenu(created.current.id, url)
+        : photo
+          ? await api.scanNew(name.trim(), photo)
+          : await api.importNew(name.trim(), url);
       if (result.status !== "active") {
         setProblem(true);
         setStatus(
@@ -102,7 +99,9 @@ export function ScanForm() {
         );
         return;
       }
-      location.href = `/results/?r=${created.current.id}`;
+      const id = created.current?.id ?? (result as { id?: string }).id;
+      if (!id) throw new Error("Couldn’t open the new restaurant. Please try again.");
+      location.href = `/results/?r=${id}`;
     } catch (e) {
       setProblem(true);
       setStatus(

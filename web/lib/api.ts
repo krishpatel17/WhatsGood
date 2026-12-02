@@ -149,23 +149,34 @@ export const api = {
     call<{ recommendation: StoredRecommendation | null }>(
       `/profiles/${profileId}/pending-rating`,
     ),
-  scan: (r: string, photo: Blob) => {
-    const form = new FormData();
-    // A PDF keeps its type (a picked file may report none, so set it); photos arrive here as JPEG.
-    const pdf = photo.type === "application/pdf" || (photo instanceof File && /\.pdf$/i.test(photo.name));
-    form.append("photo", pdf ? new File([photo], "menu.pdf", { type: "application/pdf" }) : photo, pdf ? "menu.pdf" : "menu.jpg");
-    return fetch(`${API_URL}/restaurants/${r}/scan`, {
+  scan: (r: string, photo: Blob) => sendMenuFile(`/restaurants/${r}/scan`, photo),
+  /** A new restaurant and its first menu in one request: the server keeps nothing unless the menu reads. */
+  scanNew: (name: string, photo: Blob) => sendMenuFile("/restaurants/scan", photo, { name }),
+  importNew: (name: string, url: string) =>
+    call<{ status: string; message?: string; id: string }>("/restaurants/import", {
       method: "POST",
-      ...authInit(),
-      body: form,
-    }).then(async (res) => {
-      const body = await res.json();
-      if (!res.ok && body.status !== "retake")
-        throw new Error(body.error ?? "Could not read the menu. Try again.");
-      return body as { status: string; message?: string };
-    });
-  },
+      body: JSON.stringify({ name, url }),
+    }),
 };
+
+/** Uploads a menu photo or PDF. A retake comes back as a result; any other failure throws its message. */
+function sendMenuFile(path: string, photo: Blob, fields: Record<string, string> = {}) {
+  const form = new FormData();
+  for (const [k, v] of Object.entries(fields)) form.append(k, v);
+  // A PDF keeps its type (a picked file may report none, so set it); photos arrive here as JPEG.
+  const pdf = photo.type === "application/pdf" || (photo instanceof File && /\.pdf$/i.test(photo.name));
+  form.append("photo", pdf ? new File([photo], "menu.pdf", { type: "application/pdf" }) : photo, pdf ? "menu.pdf" : "menu.jpg");
+  return fetch(`${API_URL}${path}`, {
+    method: "POST",
+    ...authInit(),
+    body: form,
+  }).then(async (res) => {
+    const body = await res.json();
+    if (!res.ok && body.status !== "retake")
+      throw new Error(body.error ?? "Could not read the menu. Try again.");
+    return body as { status: string; message?: string; id?: string };
+  });
+}
 
 const KEY = "wg.profileId";
 const TOKEN_KEY = "wg.profileToken";

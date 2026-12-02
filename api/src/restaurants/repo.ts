@@ -49,3 +49,55 @@ export async function restaurantOwner(db: Db, id: string): Promise<string | null
   const row = await db.prepare("SELECT created_by FROM restaurants WHERE id = ?").bind(id).first<{ created_by: string | null }>();
   return row?.created_by ?? null;
 }
+
+/** Keeps a restaurant out of the public list and search until an admin approves it. */
+export async function unlistRestaurant(db: Db, id: string): Promise<void> {
+  await db.prepare("INSERT OR IGNORE INTO unlisted_restaurants (restaurant_id, created_at) VALUES (?, ?)").bind(id, nowIso()).run();
+}
+
+export async function unlistedRestaurantIds(db: Db): Promise<Set<string>> {
+  const { results } = await db.prepare("SELECT restaurant_id FROM unlisted_restaurants").all<{ restaurant_id: string }>();
+  return new Set(results.map((r) => r.restaurant_id));
+}
+
+/** Restaurants waiting for review, oldest first, with what an admin needs to judge them. */
+export async function pendingRestaurants(db: Db) {
+  const { results } = await db
+    .prepare(
+      `SELECT r.id, r.name, r.address, r.created_by, u.created_at AS added_at,
+         (SELECT COUNT(*) FROM dishes d JOIN menus m ON m.id = d.menu_id WHERE m.restaurant_id = r.id AND m.status = 'active') AS dish_count,
+         (SELECT m.source_type FROM menus m WHERE m.restaurant_id = r.id AND m.status = 'active' ORDER BY m.created_at DESC LIMIT 1) AS source_type,
+         (SELECT m.source_url FROM menus m WHERE m.restaurant_id = r.id AND m.status = 'active' ORDER BY m.created_at DESC LIMIT 1) AS source_url
+       FROM unlisted_restaurants u JOIN restaurants r ON r.id = u.restaurant_id
+       ORDER BY u.created_at`,
+    )
+    .all<{ id: string; name: string; address: string; created_by: string | null; added_at: string; dish_count: number; source_type: string | null; source_url: string | null }>();
+  return results;
+}
+
+/** Lists an unlisted restaurant. False when it was not waiting for review. */
+export async function approveRestaurant(db: Db, id: string): Promise<boolean> {
+  const waiting = await db.prepare("SELECT 1 AS ok FROM unlisted_restaurants WHERE restaurant_id = ?").bind(id).first();
+  if (!waiting) return false;
+  await db.prepare("DELETE FROM unlisted_restaurants WHERE restaurant_id = ?").bind(id).run();
+  return true;
+}
+
+/**
+ * Removes a restaurant and everything stored under it, children first (D1 enforces foreign keys). Used when a new
+ * restaurant's first menu fails (so a failed scan leaves nothing behind) and when an admin rejects an unlisted one.
+ */
+export async function deleteRestaurant(db: Db, id: string): Promise<void> {
+  const where = "WHERE restaurant_id = ?";
+  await db.batch([
+    db.prepare(`DELETE FROM ratings ${where}`).bind(id),
+    db.prepare(`DELETE FROM recommendations ${where}`).bind(id),
+    db.prepare(`DELETE FROM mentions ${where}`).bind(id),
+    db.prepare(`DELETE FROM reviews ${where}`).bind(id),
+    db.prepare(`DELETE FROM dishes ${where}`).bind(id),
+    db.prepare(`DELETE FROM menus ${where}`).bind(id),
+    db.prepare(`DELETE FROM menu_import_attempts ${where}`).bind(id),
+    db.prepare(`DELETE FROM unlisted_restaurants ${where}`).bind(id),
+    db.prepare("DELETE FROM restaurants WHERE id = ?").bind(id),
+  ]);
+}

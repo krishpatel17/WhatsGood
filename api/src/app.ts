@@ -10,6 +10,7 @@ import { restaurantRoutes } from "./restaurants/routes";
 import { recommendationRoutes } from "./feedback/routes";
 import { auditPicks } from "./audit/audit";
 import { adminOnly, type Auth, readAuth } from "./auth/access";
+import { approveRestaurant, deleteRestaurant, pendingRestaurants, unlistedRestaurantIds } from "./restaurants/repo";
 import { DEFAULT_LIMITS, type Limits, type EdgeLimiter } from "./limits/limits";
 import { requestSizeLimit } from "./http/input";
 
@@ -96,5 +97,18 @@ export function createApp(override: Partial<Deps> = {}) {
   app.route("/restaurants", restaurantRoutes);
   app.route("/recommendations", recommendationRoutes);
   app.get("/admin/audit", adminOnly, async (c) => c.json(await auditPicks(c.get("deps").db)));
+  // Review queue for restaurants diners added: list, approve (it joins the public list), or reject (deleted).
+  app.get("/admin/restaurants/pending", adminOnly, async (c) => c.json({ pending: await pendingRestaurants(c.get("deps").db) }));
+  app.post("/admin/restaurants/:id/approve", adminOnly, async (c) => {
+    if (!(await approveRestaurant(c.get("deps").db, c.req.param("id")))) return c.json({ error: "not waiting for review" }, 404);
+    return c.json({ id: c.req.param("id"), listed: true });
+  });
+  app.delete("/admin/restaurants/:id", adminOnly, async (c) => {
+    const { db } = c.get("deps");
+    // Only a restaurant still waiting for review can be rejected; listed ones are never deleted from here.
+    if (!(await unlistedRestaurantIds(db)).has(c.req.param("id"))) return c.json({ error: "not waiting for review" }, 404);
+    await deleteRestaurant(db, c.req.param("id"));
+    return c.json({ id: c.req.param("id"), deleted: true });
+  });
   return app;
 }
