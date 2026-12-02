@@ -86,6 +86,7 @@ export async function paidGate(c: Context<AppEnv>, task: PaidTask, profileId: st
   const deps = c.get("deps");
   const limits = limitsOf(c);
   if (!c.get("auth").admin) {
+    await edgeLimit(deps.edgeLimits?.paid, `paid:ip:${clientIp(c)}`);
     await rateLimit(deps.db, `paid:profile:${profileId}`, limits.profilePaidPerHour, HOUR);
     await rateLimit(deps.db, "paid:global", limits.globalPaidPerMinute, MINUTE);
   }
@@ -104,6 +105,23 @@ export function meteredLlm(llm: Llm, db: Db, dailyCap: number, perRequest: numbe
       return llm.json(req);
     },
   };
+}
+
+/** Cloudflare's in-memory rate limiter (a `ratelimits` binding): counts per key without touching D1. */
+export type EdgeLimiter = { limit(options: { key: string }): Promise<{ success: boolean }> };
+
+/** The caller's address as Cloudflare reports it. */
+export const clientIp = (c: Context<AppEnv>) => c.req.header("cf-connecting-ip") ?? "unknown";
+
+/**
+ * First line of defence for routes that can call the model or create rows: a per-IP limit kept in Cloudflare's
+ * memory, checked before any D1 counter is written. Spam is turned away without spending the account's daily D1
+ * writes (which every counter bump costs) or model calls. Skipped when the binding is absent (tests, local dev).
+ */
+export async function edgeLimit(limiter: EdgeLimiter | undefined, key: string, message = BUSY): Promise<void> {
+  if (!limiter) return;
+  const { success } = await limiter.limit({ key });
+  if (!success) deny(429, message);
 }
 
 /** Takes one Apify run from the daily cap, or rejects before Apify is called. */
