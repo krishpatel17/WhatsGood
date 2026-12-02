@@ -17,13 +17,13 @@ export type RecommendContext = PickContext & { quotes: Map<string, string[]> };
 export async function loadContext(db: Db, restaurantId: string, profile: Profile, exclude: readonly string[] = []): Promise<RecommendContext> {
   const menu: MenuDish[] = (await activeMenuDishes(db, restaurantId)).map((d) => ({ ...d, tags: JSON.parse(d.tags) }));
   const evidence = await loadEvidence(db, restaurantId);
-  const { allowed } = filterForProfile(menu, profile);
+  const { allowed, strict } = filterForProfile(menu, profile);
   // Reroll: dishes already shown stay allowed (so their flags still resolve) but are never offered again.
   // A dish listed twice (e.g. lunch and dinner) is one dish, so skipping one listing skips its twin too.
   const shown = menu.filter((d) => exclude.includes(d.id));
   const skip = new Set([...exclude, ...menu.filter((d) => shown.some((x) => sameDish(x.name, d.name))).map((d) => d.id)]);
   const fresh = allowed.filter((d) => !skip.has(d.id));
-  const plan = withRerollExplanation(capToFirstRound(planPicks(fresh, evidence), planPicks(allowed, evidence)), allowed.length, allowed.length - fresh.length);
+  const plan = withStrictDietNote(withRerollExplanation(capToFirstRound(planPicks(fresh, evidence), planPicks(allowed, evidence)), allowed.length, allowed.length - fresh.length), strict);
 
   const { results } = await db
     .prepare("SELECT dish_id, quote FROM mentions WHERE restaurant_id = ? AND dish_id IS NOT NULL AND sentiment > 0 ORDER BY sentiment DESC, id")
@@ -45,6 +45,22 @@ export async function loadContext(db: Db, restaurantId: string, profile: Profile
 function capToFirstRound(plan: Plan, firstRound: Plan): Plan {
   if (plan.maxPicks <= firstRound.maxPicks) return plan;
   return { ...plan, maxPicks: firstRound.maxPicks, explanation: firstRound.explanation };
+}
+
+const dietWords = (diets: readonly string[]) => diets.join(" and ");
+
+/**
+ * On a menu without dish descriptions, meat-free diets only get dishes the menu marks as plant-based, so the diner is
+ * told why the list is short (or empty) and to ask about the rest.
+ */
+function withStrictDietNote(plan: Plan, strict: readonly string[]): Plan {
+  if (!strict.length) return plan;
+  const diet = dietWords(strict);
+  if (plan.maxPicks === 0) {
+    return { ...plan, explanation: `This menu doesn’t describe its dishes and marks none as ${diet}, so we can’t pick for your diet here. Ask your server what fits.` };
+  }
+  const note = `This menu doesn’t describe its dishes, so for your ${diet} diet we only pick dishes it marks as ${diet === "pescatarian" ? "meat-free" : "plant-based"}. Ask your server about the rest.`;
+  return { ...plan, explanation: plan.explanation ? `${note} ${plan.explanation}` : note };
 }
 
 /** On a reroll, a short list is short because earlier picks were skipped, so say that instead. */
