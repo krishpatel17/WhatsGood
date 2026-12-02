@@ -1,7 +1,7 @@
 import type { IngredientTag } from "../menu/schema";
 import type { Diet, Profile } from "../profile/schema";
 import type { MenuDish, Pick } from "../recommend/types";
-import { ingredientsInReason, ingredientsNamed } from "./dish-words";
+import { ingredientsInReason, ingredientsNamed, plantMarked } from "./dish-words";
 
 const MEAT: IngredientTag[] = ["pork", "beef", "lamb", "poultry", "meat"];
 
@@ -53,17 +53,45 @@ export function dishFlags(dish: MenuDish, profile: Profile): Flag[] {
   return flags;
 }
 
+/** Diets that rule out meat, which an unclear dish name can hide. */
+const PLANT_DIETS: Diet[] = ["vegetarian", "vegan", "pescatarian"];
+/** Below this share of described dishes, a menu is treated as undescribed. */
+export const MIN_DESCRIBED_SHARE = 0.2;
+
+const described = (d: MenuDish) => (d.description ?? "").trim().length >= 8;
+
+/** True when too few of a menu's dishes say what is in them to judge an unclear dish name. */
+export function undescribedMenu(dishes: MenuDish[]): boolean {
+  return dishes.length > 0 && dishes.filter(described).length / dishes.length < MIN_DESCRIBED_SHARE;
+}
+
+/**
+ * The diner's meat-free diets that need confirming on this menu: none on a described menu. On an undescribed one,
+ * a dish only passes these diets if its name or section marks it as plant-based (or, for pescatarians, names fish).
+ */
+export function strictDiets(dishes: MenuDish[], profile: Profile): Diet[] {
+  const diets = profile.diets.filter((d) => PLANT_DIETS.includes(d));
+  return diets.length && undescribedMenu(dishes) ? diets : [];
+}
+
+function unconfirmed(dish: MenuDish, strict: Diet[]): string[] {
+  if (!strict.length || plantMarked(dish, strict.includes("vegan"))) return [];
+  const seafood = ingredientsNamed(dish).some((t) => t === "fish" || t === "shellfish");
+  return strict.filter((d) => !(d === "pescatarian" && seafood)).map((d) => `diet: ${d} (not marked on a menu without descriptions)`);
+}
+
 /** Restrictions only remove dishes; what is left carries flags for anything we can't confirm. */
 export function filterForProfile(dishes: MenuDish[], profile: Profile) {
   const allowed: (MenuDish & { flags: Flag[] })[] = [];
   const removed: { dish: MenuDish; reasons: string[] }[] = [];
+  const strict = strictDiets(dishes, profile);
   for (const dish of dishes) {
     const budget = overBudget(dish, profile);
-    const reasons = [...dishConflicts(dish, profile), ...(budget ? [budget] : [])];
+    const reasons = [...dishConflicts(dish, profile), ...unconfirmed(dish, strict), ...(budget ? [budget] : [])];
     if (reasons.length) removed.push({ dish, reasons });
     else allowed.push({ ...dish, flags: dishFlags(dish, profile) });
   }
-  return { allowed, removed };
+  return { allowed, removed, strict };
 }
 
 const BANNED = [/\ballergen[- ]free\b/i, /\bsafe(ly)?\b/i];

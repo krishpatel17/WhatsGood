@@ -26,7 +26,8 @@ const STATED: [IngredientTag, RegExp][] = [
 const IMPLIED: [IngredientTag, RegExp][] = [
   ["beef", /\b\w*burgers?\b/i],
   // Classic Roman pastas built on guanciale or pancetta; vegetarian versions exist.
-  ["pork", /\b(carbonara|amatriciana|gricia)\b/i],
+  // Classic mapo tofu is made with ground pork; vegetarian versions exist.
+  ["pork", /\b(carbonara|amatriciana|gricia|mapo)\b/i],
   // Fajitas are steak or chicken unless the name says garden or veggie (live case: los toltecos "FAJITA", 2026-12-02).
   ["meat", /\b(kabobs?|kebabs?|koft[ae]|doners?|gyros?|meatballs?|dogs?|fajitas?)\b/i],
   ["poultry", /\b(wings?|tenders?|nuggets?)\b/i],
@@ -63,4 +64,28 @@ export function ingredientsInReason(reason: string, dish: Pick<MenuDish, "name" 
     const hit = text.match(words);
     return hit ? [{ tag, word: hit[0].toLowerCase() }] : [];
   });
+}
+
+/**
+ * Words that mark a dish as plant-based in its name or menu section. Only used on menus that don't describe their
+ * dishes: there an unclear dish ("Taco Salad", "Mole Ranchero") can't be judged, so a vegetarian or vegan diet only
+ * gets dishes the menu itself marks. Stated words (cheese, eggs) are still checked separately for vegans.
+ */
+// Marked for both diets: vegetables, legumes and plant staples. "Garden" counts only before a dish word, so a
+// restaurant called East Garden doesn't make its house fried rice look plant-based (live check, 2026-12-02).
+const PLANT_MARKED = /\b(veggie|veg|vegan|plant[- ]based|garden (fajitas?|salads?|quesadillas?|burgers?|burritos?|wraps?|rolls?|pizzas?|omelet\w*|vegetables?|tacos?|bowls?)|vegetables?|verduras|tofu|bean curd|tempeh|seitan|falafel|portobello|mushrooms?|spinach|beans?|frijoles|guacamole|avocado|eggplant|chana|dal|aloo|hummus|fries|chips|salsa|plantains?|fruit|berry|berries)\b/i;
+// Vegetarian only: "vegetarian" itself (cheese and eggs are vegetarian), dairy and egg dishes, and sweets, which
+// usually hold egg or dairy a vegan can't eat.
+const VEGETARIAN_MARKED = /\b(vegetarian|vegetariano|cheese\w*|queso|paneer|saag|margherita|caprese|pancakes?|waffles?|french toast|ice cream|cookies?|desserts?|cakes?|churros?|flan|sopapillas?|elote)\b/i;
+// Plates that bundle sides or proteins; they pass only when explicitly marked vegetarian or vegan.
+const MIXED_PLATE = /\b(combos?|breakfeast|feast|samplers?|platters?|specials?)\b/i;
+const EXPLICIT = /\b(veggie|vegetarian|vegetariano|vegan|plant[- ]based)\b/i;
+
+export function plantMarked(dish: Pick<MenuDish, "name" | "section">, vegan = false): boolean {
+  // The main dish is before any side list: "TACO, RICE BEANS" is a taco, "Burger with fries" a burger.
+  const main = plain(dish.name).split(/,| with | w\/ | w\. | served /i)[0];
+  const section = plain(dish.section ?? "");
+  if (MIXED_PLATE.test(main) && !EXPLICIT.test(`${main} ${section}`)) return false;
+  const marked = (text: string) => PLANT_MARKED.test(text) || (!vegan && VEGETARIAN_MARKED.test(text));
+  return marked(main) || marked(section);
 }

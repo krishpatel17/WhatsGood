@@ -46,6 +46,8 @@ export function validatePicks(data: unknown, ctx: PickContext): { errors: string
   resolved.forEach((dish, i) => {
     if (!dish) return;
     if (ctx.exclude?.has(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" was already shown; pick a different dish from MENU`);
+    // Every dish the profile rules out (including ones only an undescribed menu's strict diet rule removes) is refused.
+    else if (!ctx.allowed.some((a) => a.id === dish.id)) errors.push(`item[${i}] "${picks[i].dish}" doesn't fit the user's profile; pick a dish from MENU`);
     else if (ctx.allowed.some((a) => a.id === dish.id) && !ctx.plan.candidates.includes(dish.id)) errors.push(`item[${i}] "${picks[i].dish}" was not offered; pick a dish from MENU`);
     const evidence = ctx.evidence.byDish.get(dish.id);
     if (evidence && evidence.avgSentiment <= 0 && picks[i].quotes.length > 0) errors.push(`item[${i}] "${picks[i].dish}" has no positive average sentiment; omit quotes and explain the menu fit`);
