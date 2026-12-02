@@ -1,5 +1,6 @@
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
+import { DeepSeekUnsupportedContent } from "../llm/deepseek";
 
 /** D1 refuses writes for the rest of the day once an account passes its daily row-write limit. */
 export const isD1LimitError = (err: unknown) =>
@@ -14,6 +15,8 @@ export const INTERNAL_MESSAGE = "Something went wrong on our side. Please try ag
  */
 export function handleError(err: Error, c: Context) {
   if (err instanceof HTTPException) return err.getResponse();
+  // A scanned PDF on a model that can't take PDF bytes: the diner can fix it with a photo, so say so.
+  if (err instanceof DeepSeekUnsupportedContent) return c.json({ error: err.message }, 422);
   if (isD1LimitError(err)) {
     console.error("D1 write limit reached:", err.message);
     return c.json({ error: D1_LIMIT_MESSAGE }, 503, { "Retry-After": "3600" });

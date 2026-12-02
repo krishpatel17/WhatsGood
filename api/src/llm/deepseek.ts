@@ -5,11 +5,18 @@ export const DEEPSEEK_URL = "https://api.deepseek.com/chat/completions";
 /** Override with DEEPSEEK_MODEL to pin a newer model without a code change. */
 export const DEEPSEEK_DEFAULT_MODEL = "deepseek-chat";
 export const DEEPSEEK_MAX_TOKENS = 8192;
+/** DeepSeek's image-capable chat model (V4.1 Flash, Sept 2026). Override with DEEPSEEK_VISION_MODEL. */
+export const DEEPSEEK_VISION_MODEL = "deepseek-flash";
 
-/** DeepSeek's chat models read text only; photo scans and PDF menus need a model that reads images. */
+/** Content DeepSeek can't take inline: images on a text-only model, and PDF bytes on any model. */
 export class DeepSeekUnsupportedContent extends Error {
-  constructor() {
-    super("DeepSeek can't read images or PDFs. Set ANTHROPIC_API_KEY to scan photos and PDF menus.");
+  readonly status = 422;
+  constructor(kind: "image" | "pdf" = "image") {
+    super(
+      kind === "pdf"
+        ? "This PDF looks like a scanned picture with no text we can read. Take a photo of the menu instead."
+        : "This model can't read images. Use a vision model to scan photos.",
+    );
   }
 }
 
@@ -20,10 +27,22 @@ function toText(content: LlmMessage["content"]): string {
   if (typeof content === "string") return content;
   return content
     .map((c: LlmContent) => {
-      if (c.type !== "text") throw new DeepSeekUnsupportedContent();
+      if (c.type !== "text") throw new DeepSeekUnsupportedContent(c.type);
       return c.text;
     })
     .join("\n\n");
+}
+
+type ChatPart = { type: "text"; text: string } | { type: "image_url"; image_url: { url: string; detail: "high" } };
+
+/** OpenAI-style content parts for deepseek-flash: images go inline as base64 data URLs. PDF bytes are not accepted. */
+function toParts(content: LlmMessage["content"]): string | ChatPart[] {
+  if (typeof content === "string" || content.every((c) => c.type === "text")) return toText(content);
+  return content.map((c): ChatPart => {
+    if (c.type === "text") return { type: "text", text: c.text };
+    if (c.type === "image") return { type: "image_url", image_url: { url: `data:${c.mediaType};base64,${c.data}`, detail: "high" } };
+    throw new DeepSeekUnsupportedContent("pdf");
+  });
 }
 
 /**
@@ -40,16 +59,20 @@ type ChatResponse = {
   usage?: { prompt_tokens?: number; completion_tokens?: number };
 };
 
-/** DeepSeek (OpenAI-compatible chat completions) implementation of the Llm interface, text only. */
-export function deepseekLlm(opts: { apiKey: string; model?: string; fetch?: typeof fetch }): Llm {
+/**
+ * DeepSeek (OpenAI-compatible chat completions) implementation of the Llm interface. Text only by default;
+ * with `vision` (deepseek-flash) user messages may also carry images.
+ */
+export function deepseekLlm(opts: { apiKey: string; model?: string; fetch?: typeof fetch; vision?: boolean }): Llm {
   const doFetch = opts.fetch ?? ((input, init) => fetch(input, init));
-  const model = opts.model || DEEPSEEK_DEFAULT_MODEL;
+  const model = opts.model || (opts.vision ? DEEPSEEK_VISION_MODEL : DEEPSEEK_DEFAULT_MODEL);
   return {
     model,
     async json(req: LlmRequest): Promise<LlmResponse> {
       const messages = [
         { role: "system", content: req.system + jsonInstruction(req.schema) },
-        ...req.messages.map((m) => ({ role: m.role, content: toText(m.content) })),
+        // Images are only allowed in user messages; assistant turns (earlier answers being retried) stay text.
+        ...req.messages.map((m) => ({ role: m.role, content: opts.vision && m.role === "user" ? toParts(m.content) : toText(m.content) })),
       ];
       const res = await doFetch(DEEPSEEK_URL, {
         method: "POST",
@@ -77,13 +100,15 @@ export function deepseekLlm(opts: { apiKey: string; model?: string; fetch?: type
   };
 }
 
+const pdfIn = (messages: LlmMessage[]) => messages.some((m) => typeof m.content !== "string" && m.content.some((c) => c.type === "pdf"));
+
 /** Text requests go to DeepSeek; image and PDF requests go to the vision model, or fail clearly without one. */
 export function routedLlm(text: Llm, vision: Llm | null): Llm {
   return {
     model: text.model,
     json(req) {
       if (!hasVisualContent(req.messages)) return text.json(req);
-      if (!vision) return Promise.reject(new DeepSeekUnsupportedContent());
+      if (!vision) return Promise.reject(new DeepSeekUnsupportedContent(pdfIn(req.messages) ? "pdf" : "image"));
       return vision.json(req);
     },
   };
