@@ -49,7 +49,7 @@ describe("US-08 Get my top 3 dishes", () => {
     expect(prompt).toContain("Best dan dan noodles in town");
     expect(prompt).toContain("mentions: 3");
     expect(prompt).toContain("I love noodles");
-    expect(prompt).toContain("Pick up to 2 dishes");
+    expect(prompt).toContain("Pick 3 dishes");
     expect(prompt).not.toContain("Secret Other Dish");
     // Dishes removed by restrictions are not offered to the model.
     expect(prompt).not.toContain("Vegetable Dumplings");
@@ -113,7 +113,7 @@ describe("US-08 Get my top 3 dishes", () => {
     expect(body.mode).toBe("llm");
     expect(body.picks.map((p) => p.name)).toEqual(["Dan Dan Noodles", "Cumin Lamb Noodles (Spicy)"]);
     expect(body.picks[0]).toMatchObject({ quotes: ["Best dan dan noodles in town"], mentionCount: 3 });
-    expect(body.explanation).toBe("Only 2 dishes that fit your profile have positive reviews.");
+    expect(body.explanation).toBe("Only 2 dishes that fit your profile have positive reviews, so the third pick is based on the menu.");
     const stored = db.raw.prepare("SELECT profile_id, restaurant_id, mode, picks FROM recommendations WHERE id = ?").get(body.recommendationId) as Record<string, string>;
     expect(stored).toMatchObject({ profile_id: profileId, restaurant_id: "r1", mode: "llm" });
     expect(JSON.parse(stored.picks)[0].name).toBe("Dan Dan Noodles");
@@ -181,6 +181,6 @@ describe("US-08 Get my top 3 dishes", () => {
     const fb = await app.request(`/restaurants/r1/fallback`, { headers });
     const body = (await fb.json()) as { mode: string; picks: { name: string; reason: null }[] };
     expect(body.mode).toBe("fallback");
-    expect(body.picks.map((p) => p.name)).toEqual(["Dan Dan Noodles", "Cumin Lamb Noodles (Spicy)"]);
+    expect(body.picks.map((p) => p.name)).toEqual(["Dan Dan Noodles", "Cumin Lamb Noodles (Spicy)", "Garlic Bok Choy Noodles"]);
   });
 });
