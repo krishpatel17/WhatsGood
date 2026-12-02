@@ -73,7 +73,7 @@ describe("DeepSeek provider", () => {
     expect(seen).toEqual(["scan", "pdf"]);
     expect(calls).toHaveLength(1);
 
-    await expect(routedLlm(deepseekLlm({ apiKey: KEY, fetch }), null).json(photo)).rejects.toThrow(/ANTHROPIC_API_KEY/);
+    await expect(routedLlm(deepseekLlm({ apiKey: KEY, fetch }), null).json(photo)).rejects.toThrow(/vision model/);
   });
 
   it("[ai] unit: selectLlm picks DeepSeek when its key is set, but a local bridge still wins", () => {
@@ -81,5 +81,51 @@ describe("DeepSeek provider", () => {
     expect(selectLlm({ deepseekApiKey: KEY, deepseekModel: "deepseek-v4-flash" }).model).toBe("deepseek-v4-flash");
     expect(llmPath(selectLlm({ deepseekApiKey: KEY, bridgeUrl: "http://127.0.0.1:8790", bridgeProvider: "claude" }))).toBe("claude-login-bridge");
     expect(llmPath(selectLlm({ apiKey: "sk-ant-test" }))).toBe("anthropic-api");
+  });
+});
+
+describe("DeepSeek vision (deepseek-flash)", () => {
+  it("[ai] DSV-01 unit: images are sent as base64 data-URL image_url parts to deepseek-flash, in JSON mode", async () => {
+    const { fetch, calls } = fakeDeepSeek({ body: ok('{"is_menu":false}') });
+    const photo = req({ messages: [{ role: "user", content: [{ type: "image", mediaType: "image/png", data: "iVBORw0K" }, { type: "text", text: "SOURCE TYPE: photo" }] }] });
+    const res = await deepseekLlm({ apiKey: KEY, fetch, vision: true }).json(photo);
+    expect(res.data).toEqual({ is_menu: false });
+    const body = JSON.parse(String(calls[0].init?.body));
+    expect(body.model).toBe("deepseek-flash");
+    expect(body.response_format).toEqual({ type: "json_object" });
+    expect(body.messages[1].content).toEqual([
+      { type: "image_url", image_url: { url: "data:image/png;base64,iVBORw0K", detail: "high" } },
+      { type: "text", text: "SOURCE TYPE: photo" },
+    ]);
+  });
+
+  it("[ai] DSV-02 unit: retried assistant turns stay text, and PDF bytes are refused with a take-a-photo message", async () => {
+    const { fetch, calls } = fakeDeepSeek({ body: ok("{}") });
+    const llm = deepseekLlm({ apiKey: KEY, fetch, vision: true });
+    await llm.json(req({ messages: [{ role: "user", content: [{ type: "image", mediaType: "image/jpeg", data: "AAAA" }] }, { role: "assistant", content: "{}" }, { role: "user", content: "fix it" }] }));
+    const sent = JSON.parse(String(calls[0].init?.body)).messages;
+    expect(sent[2]).toEqual({ role: "assistant", content: "{}" });
+    expect(sent[3]).toEqual({ role: "user", content: "fix it" });
+    const err = await llm.json(req({ messages: [{ role: "user", content: [{ type: "pdf", data: "AAAA" }] }] })).catch((e: Error) => e);
+    expect(err).toBeInstanceOf(DeepSeekUnsupportedContent);
+    expect(String(err)).toMatch(/Take a photo of the menu instead/);
+  });
+
+  it("[ai] DSV-03 unit: with only a DeepSeek key, photo scans route to deepseek-flash instead of failing", async () => {
+    const seen: string[] = [];
+    const fetch = (async (_url: string, init?: RequestInit) => {
+      seen.push(JSON.parse(String(init?.body)).model);
+      return Response.json({ choices: [{ message: { content: "{}" }, finish_reason: "stop" }], usage: {} });
+    }) as typeof globalThis.fetch;
+    const orig = globalThis.fetch;
+    globalThis.fetch = fetch;
+    try {
+      const llm = selectLlm({ deepseekApiKey: KEY });
+      await llm.json(req({ messages: [{ role: "user", content: [{ type: "image", mediaType: "image/jpeg", data: "AAAA" }] }] }));
+      await llm.json(req());
+    } finally {
+      globalThis.fetch = orig;
+    }
+    expect(seen).toEqual(["deepseek-flash", "deepseek-chat"]);
   });
 });

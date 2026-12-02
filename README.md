@@ -157,8 +157,9 @@ npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler secret put APIFY_TOKEN
 npx wrangler secret put PROFILE_TOKEN_SECRET   # e.g. openssl rand -base64 32
 npx wrangler secret put ADMIN_TOKEN            # e.g. openssl rand -base64 32
-# Optional, instead of or alongside ANTHROPIC_API_KEY: DeepSeek for text requests.
-# Photo scans and PDF menus still need ANTHROPIC_API_KEY.
+# Optional, instead of or alongside ANTHROPIC_API_KEY: DeepSeek. Text goes to deepseek-chat; photo scans go to
+# deepseek-flash (vision) unless ANTHROPIC_API_KEY is set. Text PDFs are read as text; scanned (picture-only)
+# PDFs still need ANTHROPIC_API_KEY, since DeepSeek's chat API takes no PDF bytes.
 npx wrangler secret put DEEPSEEK_API_KEY
 npm run deploy
 ```
