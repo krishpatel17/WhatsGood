@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api, type Picks, type Profile } from "../lib/api";
 import { PickCard } from "./PickCard";
+import { Dice } from "./Dice";
 import { PicksProgress } from "./PicksProgress";
 export function ResultsView({
   restaurantId,
@@ -61,7 +62,7 @@ export function ResultsView({
   if (generating)
     return (
       <section className="ai-loading-page" aria-label="Loading recommendations">
-        <PicksProgress />
+        <PicksProgress rolling={seen.length > 0} />
       </section>
     );
   if (error && !picks)
@@ -89,9 +90,16 @@ export function ResultsView({
               ? "More Picks for You"
               : "Top 3 Picks for You"}
         </h2>
-        <span className="section-note">
-          {picks.picks.length} {picks.picks.length === 1 ? "dish" : "dishes"}
-        </span>
+        {picks.picks.length > 0 ? (
+          <button type="button" className="reroll-pill" onClick={reroll} aria-label="Reroll for 3 different picks">
+            <Dice />
+            <span className="reroll-label" aria-hidden="true">Reroll</span>
+          </button>
+        ) : (
+          <span className="section-note">
+            {picks.picks.length} {picks.picks.length === 1 ? "dish" : "dishes"}
+          </span>
+        )}
       </div>
       {picks.mode === "fallback" && (
         <p className="notice">
@@ -122,18 +130,11 @@ export function ResultsView({
       {picks.picks.length > 0 && (
         <p className="art-note">Illustrations set the mood. They aren’t photos of the dish.</p>
       )}
-      {!generating && (picks.picks.length > 0 || seen.length > 0) && (
+      {seen.length > 0 && (
         <div className="reroll-actions">
-          {picks.picks.length > 0 && (
-            <button type="button" className="button" onClick={reroll}>
-              Show me 3 different picks
-            </button>
-          )}
-          {seen.length > 0 && (
-            <button type="button" className="button secondary" onClick={startOver}>
-              Start over
-            </button>
-          )}
+          <button type="button" className="button secondary" onClick={startOver}>
+            Start over
+          </button>
         </div>
       )}
       {picks.recommendationId && picks.picks.length > 0 && (

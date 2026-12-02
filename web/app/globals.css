@@ -665,6 +665,66 @@ button:disabled,
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+/* Reroll: a neutral chip (red is reserved for ordering actions and pick badges) with a pair of dice. */
+.reroll-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px 8px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  --dice-face: var(--color-bg-elevated);
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.reroll-pill .dice {
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reroll-pill:hover {
+  background: var(--color-border-hairline);
+  --dice-face: var(--color-border-hairline);
+}
+.reroll-pill:hover .dice {
+  transform: rotate(-14deg) translateY(-1px);
+}
+.reroll-pill:active {
+  transform: scale(0.98);
+}
+.section-heading:has(.reroll-pill) {
+  align-items: center;
+}
+/* Phones: the heading keeps its line and the control becomes a round dice button (same accessible name). */
+@media (max-width: 440px) {
+  .reroll-pill {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .reroll-pill .reroll-label {
+    display: none;
+  }
+}
+/* While a reroll is in flight the dice tumble in the progress card, in place of the spinner. */
+.dice-rolling {
+  flex: none;
+  color: var(--color-text-primary);
+  --dice-face: var(--color-bg-elevated);
+  animation: dice-tumble 900ms cubic-bezier(0.3, 0.7, 0.4, 1) infinite;
+}
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) translateY(0); }
+  35% { transform: rotate(160deg) translateY(-3px); }
+  70% { transform: rotate(300deg) translateY(0); }
+  100% { transform: rotate(360deg) translateY(0); }
+}
 .reroll-actions {
   display: flex;
   flex-wrap: wrap;
