@@ -21,6 +21,7 @@ async function toJpeg(file: File): Promise<Blob> {
     bitmap?.close();
   }
 }
+const isPdf = (f: File) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
 export function ScanForm() {
   const [name, setName] = useState("");
   const [source, setSource] = useState<"photo" | "url">("photo");
@@ -79,7 +80,8 @@ export function ScanForm() {
     setProblem(false);
     setStatus("Reading the menu…");
     try {
-      const photo = source === "photo" ? await toJpeg(file!) : null;
+      // PDFs go up as they are; photos are converted to a JPEG the vision model can read.
+      const photo = source === "photo" ? (isPdf(file!) ? file! : await toJpeg(file!)) : null;
       if (!created.current || created.current.name !== name.trim()) {
         const restaurant = await api.createRestaurant(
           name.trim(),
@@ -171,8 +173,8 @@ export function ScanForm() {
               </svg>
               <h3>{file ? file.name : "A clear photo is all it takes"}</h3>
               <p className="field-help">
-                Include dish names and prices. JPEG, PNG or a supported phone
-                photo.
+                Include dish names and prices. A JPEG, PNG or phone photo, or a
+                PDF of the menu.
               </p>
               <div className="upload-actions">
                 <label className="button secondary file-control">
@@ -188,10 +190,10 @@ export function ScanForm() {
                   />
                 </label>
                 <label className="button secondary file-control">
-                  Upload photo
+                  Upload photo or PDF
                   <input
                     type="file"
-                    accept="image/jpeg,image/png,image/heic,image/heif"
+                    accept="image/jpeg,image/png,image/heic,image/heif,application/pdf,.pdf"
                     onChange={(e) => {
                       setFile(e.target.files?.[0] ?? null);
                       setStatus("");

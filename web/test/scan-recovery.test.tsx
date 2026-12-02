@@ -10,7 +10,7 @@ it('[manual] SCAN-R01 an unreadable photo is actionable and never creates a rest
   const create=vi.spyOn(api,'createRestaurant');const scan=vi.spyOn(api,'scan');
   render(<ScanForm />);
   fireEvent.change(screen.getByRole('searchbox'),{target:{value:'Cafe'}});
-  fireEvent.change(screen.getByLabelText('Upload photo'),{target:{files:[new File(['bad'],'broken.png',{type:'image/png'})]}});
+  fireEvent.change(screen.getByLabelText('Upload photo or PDF'),{target:{files:[new File(['bad'],'broken.png',{type:'image/png'})]}});
   fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));
   expect((await screen.findByRole('alert')).textContent).toContain('Try a JPEG or PNG');
   expect(create).not.toHaveBeenCalled();expect(scan).not.toHaveBeenCalled();
@@ -35,7 +35,7 @@ it('[manual] SCAN-R03 a failed JPEG conversion releases the decoded image and se
   vi.spyOn(HTMLCanvasElement.prototype,'toBlob').mockImplementation(callback=>callback(null));
   const create=vi.spyOn(api,'createRestaurant');
   render(<ScanForm />);fireEvent.change(screen.getByRole('searchbox'),{target:{value:'Cafe'}});
-  fireEvent.change(screen.getByLabelText('Upload photo'),{target:{files:[new File(['png'],'menu.png',{type:'image/png'})]}});
+  fireEvent.change(screen.getByLabelText('Upload photo or PDF'),{target:{files:[new File(['png'],'menu.png',{type:'image/png'})]}});
   fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));await screen.findByRole('alert');
   expect(bitmap.close).toHaveBeenCalledOnce();expect(create).not.toHaveBeenCalled();
 });
@@ -50,4 +50,20 @@ it.each([
   const options=fetch.mock.calls[0][1]!;expect(options.method).toBe('POST');expect(options.headers).toBeUndefined();
   const attached=(options.body as FormData).get('photo') as File;
   expect(attached.name).toBe('menu.jpg');expect(attached.type).toBe('image/jpeg');expect(attached.size).toBe(photo.size);
+});
+it('[ai] SCAN-PDF01 a picked PDF is uploaded as a PDF, never converted to JPEG', async () => {
+  const bitmap=vi.fn();vi.stubGlobal('createImageBitmap',bitmap);
+  vi.spyOn(api,'createRestaurant').mockResolvedValue({id:'r9'} as never);
+  const scan=vi.spyOn(api,'scan').mockResolvedValue({status:'needs_review',message:'Held'});
+  render(<ScanForm />);fireEvent.change(screen.getByRole('searchbox'),{target:{value:'Cafe'}});
+  const pdf=new File(['%PDF-1.7'],'dinner.pdf',{type:'application/pdf'});
+  fireEvent.change(screen.getByLabelText('Upload photo or PDF'),{target:{files:[pdf]}});
+  fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));await screen.findByRole('alert');
+  expect(bitmap).not.toHaveBeenCalled();expect(scan).toHaveBeenCalledWith('r9',pdf);
+});
+it('[ai] SCAN-PDF02 api.scan sends a PDF with its PDF type and name', async () => {
+  const fetch=vi.spyOn(globalThis,'fetch').mockResolvedValue(Response.json({status:'active'},{status:201}));
+  await api.scan('r1',new File(['%PDF-1.7'],'Dinner Menu.PDF',{type:''}));
+  const sent=(fetch.mock.calls[0][1]!.body as FormData).get('photo') as File;
+  expect(sent.type).toBe('application/pdf');expect(sent.name).toBe('menu.pdf');
 });

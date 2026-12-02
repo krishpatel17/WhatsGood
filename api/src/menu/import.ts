@@ -10,6 +10,7 @@ import { MIN_PRICES, priceCount } from "./render";
 import { type Menu, MenuSchema } from "./schema";
 import { layoutItemCount, NO_DISHES, validateMenu } from "./validate";
 import { checkPdf } from "./pdf-check";
+import { ONE_CALL_PDF_CHARS, pdfPageTexts } from "./pdf-text";
 
 export const MAX_ATTEMPTS = 3;
 
@@ -152,14 +153,12 @@ export function importFailureMessage(failures: string[][]): string {
  * the dishes in page order. A page with no dishes is fine; if any page fails all its retries, or the
  * whole PDF yields nothing, the menu is not stored as active.
  */
-async function extractPdfPages(llm: Llm, src: FetchedSource, pages: { bytes: Uint8Array; note: string }[], check: Validate, log: OnAttempt, signal?: AbortSignal) {
+async function extractPdfPages(llm: Llm, contents: LlmContent[][], check: Validate, log: OnAttempt, signal?: AbortSignal) {
   const pageCheck: Validate = (data) => {
     const r = check(data);
     return r.menu && r.errors.length === 1 && r.errors[0] === NO_DISHES ? { menu: r.menu, errors: [] } : r;
   };
-  const runs = await mapLimited(pages, PDF_PAGE_CONCURRENCY, (page) =>
-    extractWithRetry(llm, [...sourceContent({ ...src, bytes: page.bytes }), { type: "text", text: page.note }], pageCheck, log, signal),
-  );
+  const runs = await mapLimited(contents, PDF_PAGE_CONCURRENCY, (content) => extractWithRetry(llm, content, pageCheck, log, signal));
   const usage: LlmUsage = { input_tokens: 0, output_tokens: 0 };
   for (const r of runs) {
     usage.input_tokens += r.usage.input_tokens;
@@ -178,13 +177,42 @@ async function extractPdfPages(llm: Llm, src: FetchedSource, pages: { bytes: Uin
  * and image menus without a legible OCR text (deps.ocr). Bulk imports set it; the app's own import route keeps PDF and image imports working.
  */
 export async function importMenu(deps: ImportDeps, input: { restaurantId: string; url: string; requireVerified?: boolean }, validate?: Validate): Promise<ImportResult> {
+  deps.signal?.throwIfAborted();
+  const src = await fetchSource(fetcherFor(deps), input.url);
+  return importSource(deps, { restaurantId: input.restaurantId, src, sourceUrl: input.url, requireVerified: input.requireVerified }, validate);
+}
+
+function fetcherFor(deps: ImportDeps): typeof fetch {
   const { signal } = deps;
-  signal?.throwIfAborted();
-  const fetcher: typeof fetch = signal ? (input, init) => {
+  return signal ? (input, init) => {
     signal.throwIfAborted();
     return deps.fetch(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, signal]) : signal });
   } : deps.fetch;
-  const src = await fetchSource(fetcher, input.url);
+}
+
+/** What the model reads for a text PDF: one call for a short menu, one per page (blank pages skipped) for a long one. */
+function pdfTextContents(src: FetchedSource, pages: string[]): LlmContent[][] {
+  const header: LlmContent = { type: "text", text: `SOURCE URL: ${src.url}\nSOURCE TYPE: pdf` };
+  const all = pages.join("\n\n");
+  if (pages.length <= 1 || all.length <= ONE_CALL_PDF_CHARS) return [[header, { type: "text", text: `PAGE TEXT:\n${all}` }]];
+  return pages
+    .map((text, i) => ({ text, i }))
+    .filter((p) => p.text.trim())
+    .map((p) => [header, { type: "text", text: `PAGE: ${p.i + 1} of ${pages.length}\nPAGE TEXT:\n${p.text}` }]);
+}
+
+/**
+ * Everything after the fetch, shared by link imports and uploaded PDFs (sourceUrl null). A text PDF is read as text,
+ * so a text-only model can import it and its dish names are checked against the printed words.
+ */
+export async function importSource(
+  deps: ImportDeps,
+  input: { restaurantId: string; src: FetchedSource; sourceUrl: string | null; requireVerified?: boolean },
+  validate?: Validate,
+): Promise<ImportResult> {
+  const { signal } = deps;
+  const { src } = input;
+  const fetcher = fetcherFor(deps);
   signal?.throwIfAborted();
   // Not a real PDF, or too many pages: rejected before it is stored or sent to the model.
   if (src.kind === "pdf") await checkPdf(src.bytes);
@@ -192,10 +220,11 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   await deps.blobs.put(snapshotKey, src.bytes, { httpMetadata: { contentType: src.contentType } });
   signal?.throwIfAborted();
 
-  const text = textOf(src);
+  const pdfText = src.kind === "pdf" ? await pdfPageTexts(src.bytes) : null;
+  const text = pdfText ? pdfText.join("\n") : textOf(src);
   // A web page with almost no menu text may post its menu as a picture: send its largest images too.
-  const html = text === null ? "" : new TextDecoder().decode(src.bytes);
-  const images = text !== null && priceCount(html) < MIN_PRICES ? await fetchMenuImages(fetcher, findPageImages(html, src.url)) : [];
+  const html = text === null || pdfText ? "" : new TextDecoder().decode(src.bytes);
+  const images = text !== null && !pdfText && priceCount(html) < MIN_PRICES ? await fetchMenuImages(fetcher, findPageImages(html, src.url)) : [];
   signal?.throwIfAborted();
   // The layout count comes from page text, which says nothing about a menu in an image.
   const layoutText = text === null || images.length ? null : text;
@@ -203,10 +232,15 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   const sourceText = await verifiableText(deps.ocr, src, text, images);
   signal?.throwIfAborted();
   const check = validate ?? validateMenu(layoutText === null ? null : layoutItemCount(layoutText), sourceText);
-  const log = attemptLogger(deps.db, input.restaurantId, input.url);
-  const pages = src.kind === "pdf" ? await pdfPageInputs(src.bytes) : [];
+  const log = attemptLogger(deps.db, input.restaurantId, input.sourceUrl);
+  const pages = src.kind === "pdf" && !pdfText ? await pdfPageInputs(src.bytes) : [];
   signal?.throwIfAborted();
-  const run = pages.length > 1 ? await extractPdfPages(deps.llm, src, pages, check, log, signal) : await extractWithRetry(deps.llm, [...images, ...sourceContent(src)], check, log, signal);
+  const contents = pdfText
+    ? pdfTextContents(src, pdfText)
+    : pages.length > 1
+      ? pages.map((page) => [...sourceContent({ ...src, bytes: page.bytes }), { type: "text", text: page.note } as LlmContent])
+      : [[...images, ...sourceContent(src)]];
+  const run = contents.length > 1 ? await extractPdfPages(deps.llm, contents, check, log, signal) : await extractWithRetry(deps.llm, contents[0], check, log, signal);
   signal?.throwIfAborted();
   // Missing prices (including market price) do not establish that an item is unavailable.
   // Keep them explicitly unknown; add-ons still aren't standalone dishes.
@@ -217,7 +251,7 @@ export async function importMenu(deps: ImportDeps, input: { restaurantId: string
   const status = dishes.length && !held ? "active" : "needs_review";
   const menuId = await storeMenu(deps.db, {
     restaurantId: input.restaurantId,
-    sourceUrl: input.url,
+    sourceUrl: input.sourceUrl,
     sourceType: src.kind,
     snapshotKey,
     status,

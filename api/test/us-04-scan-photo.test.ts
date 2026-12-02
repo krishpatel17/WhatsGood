@@ -18,7 +18,7 @@ describe("US-04 Scan a menu photo", () => {
     expect(validateUpload({ type: "image/png", size: 10 * MB })).toBeNull();
     expect(validateUpload({ type: "image/heic", size: 3 * MB })).toBeNull();
     expect(validateUpload({ type: "image/jpeg", size: 10 * MB + 1 })).toMatch(/10 MB/);
-    expect(validateUpload({ type: "application/pdf", size: MB })).toMatch(/JPEG, PNG or HEIC/);
+    expect(validateUpload({ type: "application/pdf", size: MB })).toBeNull();
     expect(validateUpload({ type: "image/gif", size: MB })).toMatch(/JPEG, PNG or HEIC/);
     expect(validateUpload({ type: "image/jpeg", size: 0 })).toMatch(/empty/);
   });

@@ -151,7 +151,9 @@ export const api = {
     ),
   scan: (r: string, photo: Blob) => {
     const form = new FormData();
-    form.append("photo", photo, "menu.jpg");
+    // A PDF keeps its type (a picked file may report none, so set it); photos arrive here as JPEG.
+    const pdf = photo.type === "application/pdf" || (photo instanceof File && /\.pdf$/i.test(photo.name));
+    form.append("photo", pdf ? new File([photo], "menu.pdf", { type: "application/pdf" }) : photo, pdf ? "menu.pdf" : "menu.jpg");
     return fetch(`${API_URL}/restaurants/${r}/scan`, {
       method: "POST",
       ...authInit(),
