@@ -266,4 +266,14 @@ describe("US-10 Guardrail: restrictions and budget", () => {
       expect(dishConflicts(dish(name, []), noPork), name).toEqual([]);
     }
   });
+
+  it("[ai] US10-R40 untagged Mexican meat dishes are kept from vegetarians; garden and vegetable versions stay (live: los toltecos)", () => {
+    const veg = profile({ diets: ["vegetarian"] });
+    for (const name of ["FAJITA", "TEXAN FAJITA", "Kids' Fajitas, Rice Beans", "Birria Tacos", "Tacos de Asada", "Lengua Burrito", "Tacos de Suadero", "Cabrito"]) {
+      expect(dishConflicts(dish(name, []), veg).length, name).toBeGreaterThan(0);
+    }
+    for (const name of ["GARDEN FAJITAS", "Vegetable Fajitas", "Veggie Fajita", "Portobello Fajitas", "Spinach Enchiladas", "Cheese Dip (Queso Dip)"]) {
+      expect(dishConflicts(dish(name, []), veg), name).toEqual([]);
+    }
+  });
 });
