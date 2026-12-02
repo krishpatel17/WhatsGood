@@ -8,7 +8,8 @@ const STATED: [IngredientTag, RegExp][] = [
   ["beef", /\b(beef|\w*steaks?|brisket|rib-?eye|sirloin|ny strip|filet mignon|carne|barbacoa|reuben|res|gelatin)\b/i],
   ["lamb", /\b(lamb|mutton|gosht|goshti)\b/i],
   ["poultry", /\b(chicken|turkey|duck|pollo|murgh|goose|quail|foie gras)\b/i],
-  ["meat", /\b(meat\w*|veal|ribs?|chops?|venison|carnivore|milanesa|franks?)\b/i],
+  // Mexican cuts and preparations that are always meat (birria is goat or beef, asada grilled beef, lengua tongue).
+  ["meat", /\b(meat\w*|veal|ribs?|chops?|venison|carnivore|milanesa|franks?|birria|asada|lengua|tripas?|suadero|cabeza|cecina|machaca|goat|cabrito|chivo)\b/i],
   ["fish", /\b(\w*fish|salmon|trout|tuna|cod|anchov\w+|sardines?|pescado|halibut|tilapia|sashimi|seafood|from the sea)\b/i],
   ["shellfish", /\b(shrimp|prawns?|crab|lobster|oysters?|clams?|mussels?|scallops?|calamari|camaron(es)?|mariscos|seafood|from the sea)\b/i],
   ["peanut", /\b(peanuts?|nutty|satay)\b/i],
@@ -26,12 +27,13 @@ const IMPLIED: [IngredientTag, RegExp][] = [
   ["beef", /\b\w*burgers?\b/i],
   // Classic Roman pastas built on guanciale or pancetta; vegetarian versions exist.
   ["pork", /\b(carbonara|amatriciana|gricia)\b/i],
-  ["meat", /\b(kabobs?|kebabs?|koft[ae]|doners?|gyros?|meatballs?|dogs?)\b/i],
+  // Fajitas are steak or chicken unless the name says garden or veggie (live case: los toltecos "FAJITA", 2026-12-02).
+  ["meat", /\b(kabobs?|kebabs?|koft[ae]|doners?|gyros?|meatballs?|dogs?|fajitas?)\b/i],
   ["poultry", /\b(wings?|tenders?|nuggets?)\b/i],
   ["fish", /\b(sushi|nigiri)\b/i],
 ];
 
-const PLANT_BASED = /\b(veggie|veg|vegetarian|vegan|plant[- ]based|beyond|impossible|no[-–\s]bull)\b/i;
+const PLANT_BASED = /\b(veggie|veg|vegetarian|vegan|plant[- ]based|beyond|impossible|no[-–\s]bull|garden|vegetables?|portobello)\b/i;
 
 // Strip accents so "Camarón" matches like "camaron".
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "");
