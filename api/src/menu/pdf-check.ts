@@ -18,7 +18,7 @@ export async function pdfPages(bytes: Uint8Array): Promise<number> {
 export async function checkPdf(bytes: Uint8Array): Promise<number> {
   // The header may follow a little junk, but must appear in the first kilobyte.
   const head = new TextDecoder("latin1").decode(bytes.subarray(0, 1024));
-  if (!head.includes("%PDF-")) deny(422, "That link did not return a readable PDF.");
+  if (!head.includes("%PDF-")) deny(422, "That isn’t a readable PDF. Check the file or link and try again.");
   const pages = await pdfPages(bytes);
   if (pages > MAX_PDF_PAGES) deny(413, `That PDF has ${pages} pages; menus are limited to ${MAX_PDF_PAGES}.`);
   return pages;

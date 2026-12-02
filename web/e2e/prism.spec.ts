@@ -122,17 +122,14 @@ test("[ai] profile save reruns picks with the unchanged profile API contract", a
   expect(budget).toBe(20);
   await expect(page.getByTestId("profile-summary")).toContainText("under $20");
 });
-test("[ai] hosted PDF import uses the existing URL endpoint", async ({
+test("[ai] hosted PDF import for a new restaurant sends its name and link together", async ({
   page,
 }) => {
   await mockApi(page);
   let imported: unknown;
-  await page.route(`${API}/restaurants`, (route) =>
-    route.fulfill({ json: { id: "r1" } }),
-  );
-  await page.route(`${API}/restaurants/r1/menu`, (route) => {
+  await page.route(`${API}/restaurants/import`, (route) => {
     imported = route.request().postDataJSON();
-    return route.fulfill({ json: { status: "active" } });
+    return route.fulfill({ json: { status: "active", id: "r1" } });
   });
   await page.goto("/scan/");
   await page
@@ -144,7 +141,7 @@ test("[ai] hosted PDF import uses the existing URL endpoint", async ({
     .fill("https://example.com/menu.pdf");
   await page.getByRole("button", { name: "Find What’s Good" }).click();
   await expect(page).toHaveURL(/\/results\/\?r=r1/);
-  expect(imported).toEqual({ url: "https://example.com/menu.pdf" });
+  expect(imported).toEqual({ name: "Test Noodle House", url: "https://example.com/menu.pdf" });
 });
 
 test("[ai] adding a menu to an existing restaurant reuses its ID", async ({

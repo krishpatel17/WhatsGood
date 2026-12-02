@@ -5,11 +5,13 @@ test('[manual] SCAN-B01 browser decodes PNG, resizes to 2400px, uploads JPEG and
   await mockApi(page);
   let creates=0;let uploads=0;
   await page.route(`${API}/restaurants`,route=>{creates++;return route.fulfill({json:{id:'r1'}});});
-  await page.route(`${API}/restaurants/r1/scan`,async route=>{
+  // A new restaurant and its photo go up together; the server creates it only when the menu reads.
+  await page.route(`${API}/restaurants/scan`,async route=>{
     uploads++;
     const request=route.request();
     const form=await new Request(request.url(),{method:'POST',headers:request.headers(),body:Uint8Array.from(request.postDataBuffer()!).buffer}).formData();
     const photo=form.get('photo') as File;
+    expect(form.get('name')).toBe('Photo Cafe');
     expect(photo.name).toBe('menu.jpg');expect(photo.type).toBe('image/jpeg');
     const bytes=Array.from(new Uint8Array(await photo.arrayBuffer()));
     expect(bytes.slice(0,2)).toEqual([255,216]);
@@ -20,7 +22,7 @@ test('[manual] SCAN-B01 browser decodes PNG, resizes to 2400px, uploads JPEG and
     expect(dimensions).toEqual([2400,1200]);
     if(uploads===1)return route.fulfill({status:422,json:{status:'retake',message:'Move closer and retake the photo'}});
     if(uploads===2)return route.fulfill({status:503,json:{error:'Photo upload unavailable. Try again.'}});
-    return route.fulfill({json:{status:'active'}});
+    return route.fulfill({json:{status:'active',id:'r1'}});
   });
   await page.goto('/scan/');
   const png=await page.evaluate(()=>{
@@ -35,7 +37,7 @@ test('[manual] SCAN-B01 browser decodes PNG, resizes to 2400px, uploads JPEG and
   await expect(page).toHaveURL(/\/scan\/$/);await expect(submit).toBeEnabled();
   await submit.click();await expect(page.locator('main').getByRole('alert')).toHaveText('Photo upload unavailable. Try again.');
   await expect(page).toHaveURL(/\/scan\/$/);await submit.click();await expect(page).toHaveURL(/\/results\/\?r=r1/);
-  expect(creates).toBe(1);expect(uploads).toBe(3);
+  expect(creates).toBe(0);expect(uploads).toBe(3);
 });
 for(const file of [{name:'corrupt.png',mimeType:'image/png'},{name:'unsupported.heic',mimeType:'image/heic'}]){
   test(`[manual] SCAN-B02 ${file.name} decode failure stops before network work`,async({page})=>{
@@ -48,19 +50,19 @@ for(const file of [{name:'corrupt.png',mimeType:'image/png'},{name:'unsupported.
     await expect(page.getByRole('button',{name:'Find What’s Good'})).toBeEnabled();
   });
 }
-test('[manual] SCAN-B03 failed URL import retries same restaurant and navigates only after active menu',async({page})=>{
+test('[manual] SCAN-B03 failed URL import creates nothing, retries with the same name and link, and navigates only after active menu',async({page})=>{
   await mockApi(page);let creates=0;let imports=0;
   await page.route(`${API}/restaurants`,route=>{creates++;return route.fulfill({json:{id:'r1'}});});
-  await page.route(`${API}/restaurants/r1/menu`,route=>{
-    imports++;expect(route.request().postDataJSON()).toEqual({url:'https://example.test/menu.pdf'});
-    return imports===1?route.fulfill({status:502,json:{error:'Menu could not be fetched. Try again.'}}):route.fulfill({json:{status:'active'}});
+  await page.route(`${API}/restaurants/import`,route=>{
+    imports++;expect(route.request().postDataJSON()).toEqual({name:'Cafe',url:'https://example.test/menu.pdf'});
+    return imports===1?route.fulfill({status:502,json:{error:'Menu could not be fetched. Try again.'}}):route.fulfill({json:{status:'active',id:'r1'}});
   });
   await page.goto('/scan/');await page.getByRole('searchbox').fill('Cafe');
   await page.getByRole('button',{name:'Web or PDF link'}).click();await page.getByLabel('Menu page or PDF URL').fill('https://example.test/menu.pdf');
   await page.getByRole('button',{name:'Find What’s Good'}).click();await expect(page.locator('main').getByRole('alert')).toContainText('Try again');
   await expect(page).toHaveURL(/\/scan\/$/);await expect(page.getByLabel('Menu page or PDF URL')).toHaveValue('https://example.test/menu.pdf');
   await page.getByRole('button',{name:'Find What’s Good'}).click();await expect(page).toHaveURL(/\/results\/\?r=r1/);
-  expect(creates).toBe(1);expect(imports).toBe(2);
+  expect(creates).toBe(0);expect(imports).toBe(2);
 });
 for(const width of [390,1280]){
   test(`[manual] A11Y-B01 dialog traps keyboard focus and preserves logical order at ${width}px`,async({page})=>{
