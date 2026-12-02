@@ -8,7 +8,8 @@ import { MenuSchema } from "./schema";
 import { validateMenu } from "./validate";
 
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-export const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/heic", "image/heif"];
+export const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/heic", "image/heif", "application/pdf"];
+export const PDF_TYPE = "application/pdf";
 /** Types the vision model reads directly. HEIC is converted to JPEG by the web app before upload. */
 export const VISION_TYPES = ["image/jpeg", "image/png"] as const;
 
@@ -17,9 +18,9 @@ export const RETAKE_MESSAGE = "We couldn't read a menu in that photo. Retake it 
 export const ScanSchema = MenuSchema.extend({ is_menu: z.boolean(), legible: z.boolean() });
 
 export function validateUpload(file: { type: string; size: number }): string | null {
-  if (!UPLOAD_TYPES.includes(file.type)) return "Upload a JPEG, PNG or HEIC photo.";
-  if (file.size === 0) return "The photo is empty.";
-  if (file.size > MAX_UPLOAD_BYTES) return "The photo must be 10 MB or smaller.";
+  if (!UPLOAD_TYPES.includes(file.type)) return "Upload a JPEG, PNG or HEIC photo, or a PDF.";
+  if (file.size === 0) return file.type === PDF_TYPE ? "The PDF is empty." : "The photo is empty.";
+  if (file.size > MAX_UPLOAD_BYTES) return file.type === PDF_TYPE ? "The PDF must be 10 MB or smaller." : "The photo must be 10 MB or smaller.";
   return null;
 }
 

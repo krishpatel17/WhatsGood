@@ -4,9 +4,9 @@ import type { AppEnv } from "../app";
 import { catalogExclusions } from "./catalog";
 import { createRestaurant, getRestaurant, listRestaurants, restaurantOwner } from "./repo";
 import { searchRestaurants } from "./search";
-import { scanMenu, validateUpload, VISION_TYPES } from "../menu/scan";
+import { PDF_TYPE, scanMenu, validateUpload, VISION_TYPES } from "../menu/scan";
 import { fetchReviews } from "../reviews/collect";
-import { importFailureMessage, importMenu } from "../menu/import";
+import { importFailureMessage, importMenu, importSource } from "../menu/import";
 import { extractMentions } from "../reviews/mentions";
 import { getProfile } from "../profile/repo";
 import { quickFallback, recommend } from "../recommend/service";
@@ -131,6 +131,16 @@ export const restaurantRoutes = new Hono<AppEnv>()
     if (!(photo instanceof File)) return c.json({ error: "Attach the photo as the 'photo' field." }, 400);
     const problem = validateUpload(photo);
     if (problem) return c.json({ error: problem }, 400);
+    if (photo.type === PDF_TYPE) {
+      // An uploaded PDF goes through the same checks and reader as a PDF link (page cap, text first, verified names).
+      await paidGate(c, "menu_import", profileId);
+      const deps = c.get("deps");
+      const bytes = new Uint8Array(await photo.arrayBuffer());
+      const src = { url: "uploaded PDF", kind: "pdf" as const, contentType: PDF_TYPE, bytes };
+      const result = await importSource(deps, { restaurantId: c.req.param("id"), src, sourceUrl: null });
+      if (result.status === "needs_review") return c.json({ ...result, error: importFailureMessage(result.failures) }, 422);
+      return c.json(result, 201);
+    }
     const mediaType = VISION_TYPES.find((t) => t === photo.type);
     if (!mediaType) return c.json({ error: "HEIC photos must be converted to JPEG before upload." }, 415);
     await paidGate(c, "menu_scan", profileId);
