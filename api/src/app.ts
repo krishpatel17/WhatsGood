@@ -84,7 +84,8 @@ export function depsFromEnv(env: Env | undefined): Partial<Deps> {
 export function createApp(override: Partial<Deps> = {}) {
   const app = new Hono<AppEnv>();
   app.onError(handleError);
-  app.use("*", cors());
+  // Browsers may reuse a passed preflight for 2 hours (Chrome's cap), so keyed requests skip the extra round trip.
+  app.use("*", cors({ origin: "*", maxAge: 7200 }));
   app.use("*", requestSizeLimit);
   app.use("*", async (c, next) => {
     c.set("deps", { ...depsFromEnv(c.env), ...override } as Deps);

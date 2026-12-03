@@ -3,6 +3,11 @@ main = "src/index.ts"
 compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
+# Smart Placement runs the Worker near the D1 database it reads on every request, so each query is a short round
+# trip instead of one from whichever edge the diner hit (a São Paulo edge was measured at ~0.5s for the list).
+[placement]
+mode = "smart"
+
 # Secrets (never committed): set with
 #   npx wrangler secret put ANTHROPIC_API_KEY
 #   npx wrangler secret put APIFY_TOKEN

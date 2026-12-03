@@ -7,6 +7,26 @@ import {
   type StoredRecommendation,
 } from "../lib/api";
 import { FoodArt, restaurantArt, tileClass } from "../components/FoodArt";
+const LIST_KEY = "wg.restaurantList";
+
+/** The restaurant list saved by the last visit, or null. Storage can be missing or blocked, so every access is guarded. */
+function readCachedList(): Restaurant[] | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LIST_KEY) ?? "null") as { results?: unknown } | null;
+    return Array.isArray(saved?.results) && saved.results.length ? (saved.results as Restaurant[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedList(results: Restaurant[]) {
+  try {
+    localStorage.setItem(LIST_KEY, JSON.stringify({ results, savedAt: Date.now() }));
+  } catch {
+    // A full or blocked storage only means the next visit waits for the API.
+  }
+}
+
 export default function Home() {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Restaurant[] | null>(null);
@@ -30,17 +50,22 @@ export default function Home() {
   }, []);
   useEffect(() => {
     let live = true;
-    setResults(null);
+    // The full list from the last visit shows at once while a fresh copy loads; searches always wait for the API.
+    const cached = q.trim() ? null : readCachedList();
+    setResults(cached);
     setError(false);
     const t = setTimeout(
       () =>
         api
           .search(q.trim())
           .then((r) => {
-            if (live) setResults(r.results);
+            if (!live) return;
+            setResults(r.results);
+            if (!q.trim()) writeCachedList(r.results);
           })
           .catch(() => {
-            if (live) setError(true);
+            // A saved list already on screen stays; the error only shows when there is nothing to show.
+            if (live && !cached) setError(true);
           }),
       q ? 200 : 0,
     );

@@ -141,11 +141,15 @@ export const restaurantRoutes = new Hono<AppEnv>()
     const offset = intParam(c.req.query("offset"), 0, Number.MAX_SAFE_INTEGER);
     if (limit === null || limit === 0 || offset === null) return c.json({ error: `limit must be 1-${MAX_PAGE_SIZE} and offset a whole number` }, 400);
     const { db, hiddenRestaurantIds } = c.get("deps");
-    const unlisted = await unlistedRestaurantIds(db);
-    const rows = (await listRestaurants(db)).filter((row) => !catalogExclusions.has(row.id) && !hiddenRestaurantIds?.has(row.id) && !unlisted.has(row.id));
+    // Two independent reads: in parallel, so the list costs one database round trip, not two.
+    const [unlisted, all] = await Promise.all([unlistedRestaurantIds(db), listRestaurants(db)]);
+    const rows = all.filter((row) => !catalogExclusions.has(row.id) && !hiddenRestaurantIds?.has(row.id) && !unlisted.has(row.id));
     const matches = q.data ? searchRestaurants(rows, q.data) : rows;
     const results = matches.slice(offset, offset + limit);
     const page = { results, total: matches.length, limit, offset, nextOffset: offset + limit < matches.length ? offset + limit : null };
+    // The list changes only when an admin adds or approves a restaurant, so browsers may reuse it for a minute and
+    // show a stale copy while refetching for ten more. Searches are cheap to repeat and are not cached.
+    if (!q.data) c.header("Cache-Control", "public, max-age=60, stale-while-revalidate=600");
     return c.json(matches.length ? page : { ...page, suggest: "scan_menu" });
   })
   .get("/:id", async (c) => {
