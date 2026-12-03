@@ -5,6 +5,7 @@ import { filterForProfile } from "../guardrails/restrictions";
 import type { LlmContent } from "../llm/types";
 import type { Profile } from "../profile/schema";
 import { activeMenuDishes } from "../reviews/mentions";
+import { mealPool } from "./courses";
 import { MAX_PICKS, type Plan, planPicks } from "./plan";
 import type { MenuDish } from "./types";
 import type { PickContext } from "./validate";
@@ -23,7 +24,13 @@ export async function loadContext(db: Db, restaurantId: string, profile: Profile
   const shown = menu.filter((d) => exclude.includes(d.id));
   const skip = new Set([...exclude, ...menu.filter((d) => shown.some((x) => sameDish(x.name, d.name))).map((d) => d.id)]);
   const fresh = allowed.filter((d) => !skip.has(d.id));
-  const plan = withStrictDietNote(withRerollExplanation(capToFirstRound(planPicks(fresh, evidence), planPicks(allowed, evidence)), allowed.length, allowed.length - fresh.length), strict);
+  // Picks are meals: mains when enough fit, widening to starters and then everything else only when they don't.
+  const { pool, widened } = mealPool(fresh, MAX_PICKS);
+  const firstRound = planPicks(mealPool(allowed, MAX_PICKS).pool, evidence);
+  const plan = withStrictDietNote(
+    withMealNote(withRerollExplanation(capToFirstRound(planPicks(pool, evidence), firstRound), allowed.length, allowed.length - fresh.length), widened),
+    strict,
+  );
 
   const { results } = await db
     .prepare("SELECT dish_id, quote FROM mentions WHERE restaurant_id = ? AND dish_id IS NOT NULL AND sentiment > 0 ORDER BY sentiment DESC, id")
@@ -60,6 +67,13 @@ function withStrictDietNote(plan: Plan, strict: readonly string[]): Plan {
     return { ...plan, explanation: `This menu doesn’t describe its dishes and marks none as ${diet}, so we can’t pick for your diet here. Ask your server what fits.` };
   }
   const note = `This menu doesn’t describe its dishes, so for your ${diet} diet we only pick dishes it marks as ${diet === "pescatarian" ? "meat-free" : "plant-based"}. Ask your server about the rest.`;
+  return { ...plan, explanation: plan.explanation ? `${note} ${plan.explanation}` : note };
+}
+
+/** When too few mains fit, picks may include starters or sides, so the diner is told. */
+function withMealNote(plan: Plan, widened: boolean): Plan {
+  if (!widened || plan.maxPicks === 0) return plan;
+  const note = "Few main dishes here fit your profile, so some picks may be starters or sides.";
   return { ...plan, explanation: plan.explanation ? `${note} ${plan.explanation}` : note };
 }
 
