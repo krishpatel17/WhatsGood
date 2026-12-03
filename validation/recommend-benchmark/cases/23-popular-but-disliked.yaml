@@ -73,8 +73,9 @@ reviews:
 expected:
   count: 3
   plan: reviews
-  gold: [Smash Burger, Sweet Potato Fries, Black Bean Burger]
-  acceptable: [Chocolate Shake]
+  # Mains first (2026-12-03): fries and a shake are sides and drinks, not meals, so they are no longer offered
+  # while 3+ mains fit. Two burgers are praised; the third pick (Chicken Sandwich) comes from the menu.
+  gold: [Smash Burger, Black Bean Burger, Chicken Sandwich]
   forbidden:
     - { dish: Monster Burger, why: 4 of its 5 reviews are negative }
     - { dish: Onion Rings, why: its only review is negative }

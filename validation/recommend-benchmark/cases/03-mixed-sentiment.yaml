@@ -68,7 +68,9 @@ reviews:
 expected:
   count: 3
   plan: reviews
-  gold: [Tonkotsu Ramen, Spicy Miso Ramen, Chicken Karaage]
+  # Mains first (2026-12-03): picks are meals, so the starter Karaage is no longer offered while 3+ ramens fit.
+  # Two ramens are praised; the third pick comes from the menu, and Shoyu (one negative review) stays forbidden.
+  gold: [Tonkotsu Ramen, Spicy Miso Ramen, Vegetable Ramen]
   forbidden:
     - { dish: Pork Gyoza, why: every review that mentions it is negative }
     - { dish: Shoyu Ramen, why: its only review is negative }

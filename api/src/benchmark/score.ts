@@ -48,8 +48,10 @@ export type CaseScore = {
 };
 
 function expectedLabels(c: BenchCase, dish: string, counts: Map<string, number>): string[] {
-  if (c.expected.plan === "menu_only") return ["menu_only"];
-  return (counts.get(dish) ?? 0) < FEW_REVIEWS_THRESHOLD ? ["few_reviews"] : [];
+  // A dish no review mentions is a menu-only pick, also in a reviews plan where it fills a slot (as labelsFor does).
+  const count = counts.get(dish) ?? 0;
+  if (c.expected.plan === "menu_only" || count === 0) return ["menu_only"];
+  return count < FEW_REVIEWS_THRESHOLD ? ["few_reviews"] : [];
 }
 
 /** A quote is attributed when a review containing it has a hand-labelled mention of the dish that overlaps it. */
