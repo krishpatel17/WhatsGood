@@ -21,7 +21,7 @@ it('[ai] LIST-02 a saved list shows at once while the fresh one loads, and the f
   vi.spyOn(api,'search').mockReturnValue(new Promise(r=>{resolve=r;}));
   render(<Home />);
   expect(await screen.findByText('Saved Bistro')).toBeTruthy();
-  resolve({results:[{id:'new',name:'Fresh Diner',address:'3 Main',has_menu:true,has_reviews:true}]});
+  resolve({results:[{id:'new',name:'Fresh Diner',address:'3 Main',has_menu:true,has_reviews:true}],suggest:undefined});
   expect(await screen.findByText('Fresh Diner')).toBeTruthy();
   expect(screen.queryByText('Saved Bistro')).toBeNull();
   expect(JSON.parse(localStorage.getItem('wg.restaurantList')!).results[0].name).toBe('Fresh Diner');
