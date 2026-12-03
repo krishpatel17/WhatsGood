@@ -1,4 +1,7 @@
-/** Seeded Charlottesville entries whose loaded menus do not offer a useful à la carte selection. */
+/**
+ * Seeded Charlottesville entries hidden from the list and search: menus without a useful à la carte selection, and
+ * (2026-12-03) counter-service fast-food chains, which aren't the sit-down "what should I order?" moment the app is for.
+ */
 export const catalogExclusions: ReadonlySet<string> = new Set([
   "9a224b90-4af4-454a-8f99-555476f4e651", // Applebee's
   "e62c6bc3-f24f-4b8c-9322-e1fb4e7e8b2c", // Aromas Cafe and Catering
@@ -14,4 +17,9 @@ export const catalogExclusions: ReadonlySet<string> = new Set([
   "afc40197-0069-40ea-9c22-61c3a142ec74", // Sticks Kebob Shop (second location)
   "5ab62811-604f-4c80-ab82-b9f10307ea66", // Szechuan Restaurant
   "48932ebf-e257-450c-a3c9-b7d9d9e8b12a", // Take It Away
+  // Fast-food and fast-casual chains.
+  "8a680b6c-e4b4-4b25-b0f0-03888cf919cc", // CAVA
+  "542ad1a1-116c-4922-8ff6-b7cd9ad1dcae", // Mezeh Mediterranean Grill
+  "578fefe1-2f8e-4dc8-92f2-75516dc38fa8", // Noodles & Company
+  "5bc20300-42bc-42fe-b375-b4f543e9df11", // Roots Natural Kitchen
 ]);
