@@ -70,11 +70,14 @@ export function userMessage(err: unknown, fallback: string): string {
   return err instanceof ApiError && err.fromServer && err.message.trim() ? err.message : fallback;
 }
 
-async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(API_URL + path, {
-    ...init,
-    headers: { "content-type": "application/json", ...auth(), ...init?.headers },
-  });
+/**
+ * `open`: a public read (the restaurant list, one restaurant). It goes out as a plain GET with no headers, which the
+ * browser sends straight away; a key or a JSON content type would make it wait for a CORS preflight round trip first.
+ * Other requests send the key, and a JSON content type only when they have a body.
+ */
+async function call<T>(path: string, init?: RequestInit, { open = false }: { open?: boolean } = {}): Promise<T> {
+  const headers = open ? {} : { ...(init?.body ? { "content-type": "application/json" } : {}), ...auth(), ...init?.headers };
+  const res = await fetch(API_URL + path, { ...init, ...(Object.keys(headers).length ? { headers } : {}) });
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
     const fromServer = typeof body?.error === "string";
@@ -94,20 +97,20 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ url }),
     }),
-  /** Every matching restaurant: the API pages its list (max 100 per page), so follow nextOffset. */
+  /** Every matching restaurant in one request (pages hold up to 500); nextOffset is still followed past that. */
   search: async (q: string) => {
     type Page = { results: Restaurant[]; suggest?: string; nextOffset?: number | null };
-    const first = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=100`);
+    const first = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=500`, undefined, { open: true });
     const results = [...first.results];
     let next = first.nextOffset ?? null;
     for (let pages = 1; next !== null && pages < 10; pages++) {
-      const page = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=100&offset=${next}`);
+      const page = await call<Page>(`/restaurants?q=${encodeURIComponent(q)}&limit=500&offset=${next}`, undefined, { open: true });
       results.push(...page.results);
       next = page.nextOffset ?? null;
     }
     return { results, suggest: first.suggest };
   },
-  restaurant: (id: string) => call<Restaurant>(`/restaurants/${id}`),
+  restaurant: (id: string) => call<Restaurant>(`/restaurants/${id}`, undefined, { open: true }),
   createProfile: (p: Profile) =>
     call<{ id: string; token: string }>("/profiles", {
       method: "POST",

@@ -16,7 +16,8 @@ export const MAX_AREA_CHARS = 80;
 export const MAX_ID_CHARS = 64;
 export const MAX_QUERY_CHARS = 100;
 export const DEFAULT_PAGE_SIZE = 50;
-export const MAX_PAGE_SIZE = 100;
+// The whole catalog (a few hundred rows, ~200 bytes each) fits one page, so the home list is a single request.
+export const MAX_PAGE_SIZE = 500;
 
 /** An absolute http(s) link: the only kind the API stores or hands to the web app. */
 export const httpUrl = z

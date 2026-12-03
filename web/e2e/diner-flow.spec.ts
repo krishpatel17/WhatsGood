@@ -52,14 +52,16 @@ test.describe("US-15 Rate my meal", () => {
 });
 
 test.describe("RT-01 profile key", () => {
-  test("[ai] e2e: every call sends the profile key and no URL carries the profile ID", async ({ page }) => {
+  test("[ai] e2e: every profile call sends the key, public reads send none, and no URL carries the profile ID", async ({ page }) => {
     const seen: { path: string; search: string; auth: string | undefined }[] = [];
     await mockApi(page, { onRequest: (url, auth) => seen.push({ path: url.pathname, search: url.search, auth }) });
     await page.goto("/results/?r=r1");
     await expect(page.getByTestId("results")).toHaveAttribute("data-mode", "llm");
-    expect(seen.map((r) => r.path)).toEqual(expect.arrayContaining(["/profiles/p1", "/restaurants/r1/fallback", "/restaurants/r1/recommend"]));
+    expect(seen.map((r) => r.path)).toEqual(expect.arrayContaining(["/profiles/p1", "/restaurants/r1/fallback", "/restaurants/r1/recommend", "/restaurants/r1"]));
+    // Public reads (the list, one restaurant) go out as plain GETs, so the browser needs no CORS preflight for them.
+    const isPublic = (path: string) => path === "/restaurants" || /^\/restaurants\/[^/]+$/.test(path);
     for (const r of seen) {
-      expect(r.auth).toBe(`Bearer ${TOKEN}`);
+      expect(r.auth, r.path).toBe(isPublic(r.path) ? undefined : `Bearer ${TOKEN}`);
       expect(r.search).not.toContain("profileId");
     }
   });
