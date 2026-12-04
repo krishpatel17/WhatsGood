@@ -4,7 +4,7 @@
 
 Pick a restaurant, take a menu photo, or upload a menu photo or PDF. Get up to three dishes for your preferences, with stored prices and checked review evidence. Thin evidence and fallback rankings are labelled.
 
-[How it works](#how-it-works) · [Run locally](#run-locally) · [Tests & metrics](#tests--metrics) · [Product validation](#product-validation)
+[Try the live app](https://whats-good.pages.dev/) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Tests & metrics](#tests--metrics) · [Product validation](#product-validation)
 
 ## How it works
 

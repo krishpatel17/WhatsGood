@@ -125,7 +125,7 @@ export default function Home() {
         </div>
         <aside className="scan-entry">
           <h2>Menu in hand?</h2>
-          <p>Start with a photo, web page or PDF link.</p>
+          <p>Take a photo or upload a menu photo or PDF.</p>
           <a href="/scan/" className="button">
             Scan the menu <span aria-hidden="true">→</span>
           </a>
@@ -227,7 +227,7 @@ export default function Home() {
         <div>
           <h3>Your menu. Your preferences.</h3>
           <p className="notice">
-            Can’t find your restaurant? Add a photo, web page or PDF link.
+            Can’t find your restaurant? Add a menu photo or PDF.
           </p>
         </div>
         <a href="/scan/" className="text-link">
