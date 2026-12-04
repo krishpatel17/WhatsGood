@@ -2,7 +2,7 @@
 
 **At the restaurant. Menu in hand. What should I order?**
 
-Pick a restaurant or import its menu. Get up to three dishes for your preferences, with stored prices and checked review evidence. Thin evidence and fallback rankings are labelled.
+Pick a restaurant, take a menu photo, or upload a menu photo or PDF. Get up to three dishes for your preferences, with stored prices and checked review evidence. Thin evidence and fallback rankings are labelled.
 
 [How it works](#how-it-works) · [Run locally](#run-locally) · [Tests & metrics](#tests--metrics) · [Product validation](#product-validation)
 
@@ -15,7 +15,7 @@ Pick a restaurant or import its menu. Get up to three dishes for your preference
 | Frontend · [`web/`](web/) | Backend · [`api/src/`](api/src/) |
 |---|---|
 | Next.js static export → Cloudflare Pages | Hono routes → Cloudflare Workers |
-| Restaurant search; shared profile and scanner dialogs; results and meal ratings | Menu URL/PDF/photo extraction; review collection and dish-mention mining |
+| Restaurant search; shared profile and menu upload dialogs; results and meal ratings | Photo and PDF menu extraction; review collection and dish-mention mining |
 | Photos resized to ≤2400px and converted to JPEG before upload | D1 stores structured records; R2 stores source files |
 | One loading card while model picks load (the plain ranking is shown only if they fail); stale responses are ignored | Menu, restriction, budget, quote-attribution and distinct-review-count checks |
 | Keyboard navigation, focus restoration and responsive layouts | Up to 3 validation attempts, then plain ranking without generated reasons/quotes |
@@ -166,7 +166,7 @@ npm run deploy
 
 New restaurants from diners:
 
-- Scanning or importing a menu for a new restaurant is one request (`POST /restaurants/scan` with `name` + `photo`, or `POST /restaurants/import` with `{ name, url }`). The restaurant is created only if its menu reads; a retake, a held menu or an error deletes it again with everything stored under it.
+- Uploading a photo or PDF for a new restaurant sends one request (`POST /restaurants/scan` with `name` and the file in `photo`). The restaurant is kept only if its menu reads. A retake, a held menu, or an error removes it and its associated data. The backend also retains URL import endpoints for scripts.
 - A diner's new restaurant stays out of the public list and search until an admin approves it. The diner who added it opens it by its link (`/results/?r=<id>`) as usual.
 - Review queue (needs `ADMIN_TOKEN`):
 

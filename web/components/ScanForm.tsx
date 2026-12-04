@@ -24,8 +24,6 @@ async function toJpeg(file: File): Promise<Blob> {
 const isPdf = (f: File) => f.type === "application/pdf" || /\.pdf$/i.test(f.name);
 export function ScanForm() {
   const [name, setName] = useState("");
-  const [source, setSource] = useState<"photo" | "url">("photo");
-  const [url, setUrl] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -73,7 +71,7 @@ export function ScanForm() {
       busy ||
       loading ||
       loadError ||
-      (source === "photo" && !file)
+      !file
     )
       return;
     setBusy(true);
@@ -81,21 +79,17 @@ export function ScanForm() {
     setStatus("Reading the menu…");
     try {
       // PDFs go up as they are; photos are converted to a JPEG the vision model can read.
-      const photo = source === "photo" ? (isPdf(file!) ? file! : await toJpeg(file!)) : null;
+      const menuFile = isPdf(file) ? file : await toJpeg(file);
       // An existing restaurant (opened from its row) gets a new menu. A new one is created by the server only if
       // its menu reads, so a failed scan never leaves an empty restaurant behind.
       const result = created.current
-        ? photo
-          ? await api.scan(created.current.id, photo)
-          : await api.importMenu(created.current.id, url)
-        : photo
-          ? await api.scanNew(name.trim(), photo)
-          : await api.importNew(name.trim(), url);
+        ? await api.scan(created.current.id, menuFile)
+        : await api.scanNew(name.trim(), menuFile);
       if (result.status !== "active") {
         setProblem(true);
         setStatus(
           result.message ??
-            "We couldn’t read every dish. Try another photo or menu link.",
+            "We couldn’t read every dish. Try another photo or PDF.",
         );
         return;
       }
@@ -140,84 +134,50 @@ export function ScanForm() {
           <legend>
             Menu source <span className="status-pill required">Required</span>
           </legend>
-          <div className="source-switch scan-switch" aria-label="Import method">
-            <button
-              type="button"
-              aria-pressed={source === "photo"}
-              onClick={() => setSource("photo")}
+          <div className="upload-zone">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
             >
-              Photo
-            </button>
-            <button
-              type="button"
-              aria-pressed={source === "url"}
-              onClick={() => setSource("url")}
-            >
-              Web or PDF link
-            </button>
+              <path d="M4 7h4l2-3h4l2 3h4v13H4z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <h3>{file ? file.name : "A clear photo is all it takes"}</h3>
+            <p className="field-help">
+              Include dish names and prices. A JPEG, PNG or phone photo, or a
+              PDF of the menu.
+            </p>
+            <div className="upload-actions">
+              <label className="button secondary file-control">
+                Take a photo
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/heic,image/heif"
+                  capture="environment"
+                  onChange={(e) => {
+                    setFile(e.target.files?.[0] ?? null);
+                    setStatus("");
+                  }}
+                />
+              </label>
+              <label className="button secondary file-control">
+                Upload photo or PDF
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/heic,image/heif,application/pdf,.pdf"
+                  onChange={(e) => {
+                    setFile(e.target.files?.[0] ?? null);
+                    setStatus("");
+                  }}
+                />
+              </label>
+            </div>
           </div>
-          {source === "photo" ? (
-            <div className="upload-zone">
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                aria-hidden="true"
-              >
-                <path d="M4 7h4l2-3h4l2 3h4v13H4z" />
-                <circle cx="12" cy="13" r="4" />
-              </svg>
-              <h3>{file ? file.name : "A clear photo is all it takes"}</h3>
-              <p className="field-help">
-                Include dish names and prices. A JPEG, PNG or phone photo, or a
-                PDF of the menu.
-              </p>
-              <div className="upload-actions">
-                <label className="button secondary file-control">
-                  Take a photo
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/heic,image/heif"
-                    capture="environment"
-                    onChange={(e) => {
-                      setFile(e.target.files?.[0] ?? null);
-                      setStatus("");
-                    }}
-                  />
-                </label>
-                <label className="button secondary file-control">
-                  Upload photo or PDF
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png,image/heic,image/heif,application/pdf,.pdf"
-                    onChange={(e) => {
-                      setFile(e.target.files?.[0] ?? null);
-                      setStatus("");
-                    }}
-                  />
-                </label>
-              </div>
-            </div>
-          ) : (
-            <div className="url-field">
-              <label htmlFor="menu-url">Menu page or PDF URL</label>
-              <input
-                id="menu-url"
-                type="url"
-                placeholder="https://restaurant.com/menu.pdf"
-                required
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-              />
-              <p className="field-help">
-                Paste a public web page, ordering page or PDF link. For a paper
-                menu, use a photo.
-              </p>
-            </div>
-          )}
         </fieldset>
       </fieldset>
       <div className="form-footer">
@@ -228,7 +188,7 @@ export function ScanForm() {
             loading ||
             loadError ||
             !name.trim() ||
-            (source === "photo" ? !file : !url.trim())
+            !file
           }
         >
           {busy ? (

@@ -1143,10 +1143,6 @@ legend .status-pill {
   height: 44px;
   padding: 8px;
 }
-.scan-switch {
-  width: fit-content;
-  margin-bottom: 24px;
-}
 .upload-zone {
   padding: 24px;
   background: var(--color-bg-elevated);
@@ -1184,11 +1180,6 @@ legend .status-pill {
 .file-control:focus-within {
   outline: 2px solid var(--color-text-primary);
   outline-offset: 3px;
-}
-.url-field label {
-  display: block;
-  margin: 16px 0 8px;
-  font-size: 14px;
 }
 .choices {
   display: grid;

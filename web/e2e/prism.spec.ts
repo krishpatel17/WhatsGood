@@ -47,8 +47,9 @@ for (const width of [390, 1280]) {
     await expect(profile).toBeFocused();
     await page.getByRole("button", { name: "Scan Menu", exact: true }).click();
     const scanner = page.getByRole("dialog", { name: "Scan the menu" });
-    await scanner.getByRole("button", { name: "Web or PDF link" }).click();
-    await expect(scanner.getByLabel("Menu page or PDF URL")).toBeVisible();
+    await expect(scanner.getByLabel("Take a photo")).toBeAttached();
+    await expect(scanner.getByLabel("Upload photo or PDF")).toBeAttached();
+    await expect(scanner.getByRole("button", { name: "Web or PDF link" })).toHaveCount(0);
     await page.screenshot({
       path: testInfo.outputPath(`scanner-${width}.png`),
       fullPage: false,
@@ -122,28 +123,6 @@ test("[ai] profile save reruns picks with the unchanged profile API contract", a
   expect(budget).toBe(20);
   await expect(page.getByTestId("profile-summary")).toContainText("under $20");
 });
-test("[ai] hosted PDF import for a new restaurant sends its name and link together", async ({
-  page,
-}) => {
-  await mockApi(page);
-  let imported: unknown;
-  await page.route(`${API}/restaurants/import`, (route) => {
-    imported = route.request().postDataJSON();
-    return route.fulfill({ json: { status: "active", id: "r1" } });
-  });
-  await page.goto("/scan/");
-  await page
-    .getByRole("searchbox", { name: "Restaurant name" })
-    .fill("Test Noodle House");
-  await page.getByRole("button", { name: "Web or PDF link" }).click();
-  await page
-    .getByLabel("Menu page or PDF URL")
-    .fill("https://example.com/menu.pdf");
-  await page.getByRole("button", { name: "Find What’s Good" }).click();
-  await expect(page).toHaveURL(/\/results\/\?r=r1/);
-  expect(imported).toEqual({ name: "Test Noodle House", url: "https://example.com/menu.pdf" });
-});
-
 test("[ai] adding a menu to an existing restaurant reuses its ID", async ({
   page,
 }) => {
@@ -153,15 +132,16 @@ test("[ai] adding a menu to an existing restaurant reuses its ID", async ({
     creates++;
     return route.fulfill({ json: { id: "duplicate" } });
   });
-  await page.route(`${API}/restaurants/r1/menu`, (route) =>
+  await page.route(`${API}/restaurants/r1/scan`, (route) =>
     route.fulfill({ json: { status: "active" } }),
   );
   await page.goto("/scan/?r=r1");
   await expect(page.getByRole("searchbox")).toHaveValue("Test Noodle House");
-  await page.getByRole("button", { name: "Web or PDF link" }).click();
-  await page
-    .getByLabel("Menu page or PDF URL")
-    .fill("https://example.com/menu.pdf");
+  await page.getByLabel("Upload photo or PDF").setInputFiles({
+    name: "menu.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.7"),
+  });
   await page.getByRole("button", { name: "Find What’s Good" }).click();
   await expect(page).toHaveURL(/\/results\/\?r=r1/);
   expect(creates).toBe(0);

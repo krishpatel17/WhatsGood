@@ -50,20 +50,6 @@ for(const file of [{name:'corrupt.png',mimeType:'image/png'},{name:'unsupported.
     await expect(page.getByRole('button',{name:'Find What’s Good'})).toBeEnabled();
   });
 }
-test('[manual] SCAN-B03 failed URL import creates nothing, retries with the same name and link, and navigates only after active menu',async({page})=>{
-  await mockApi(page);let creates=0;let imports=0;
-  await page.route(`${API}/restaurants`,route=>{creates++;return route.fulfill({json:{id:'r1'}});});
-  await page.route(`${API}/restaurants/import`,route=>{
-    imports++;expect(route.request().postDataJSON()).toEqual({name:'Cafe',url:'https://example.test/menu.pdf'});
-    return imports===1?route.fulfill({status:502,json:{error:'Menu could not be fetched. Try again.'}}):route.fulfill({json:{status:'active',id:'r1'}});
-  });
-  await page.goto('/scan/');await page.getByRole('searchbox').fill('Cafe');
-  await page.getByRole('button',{name:'Web or PDF link'}).click();await page.getByLabel('Menu page or PDF URL').fill('https://example.test/menu.pdf');
-  await page.getByRole('button',{name:'Find What’s Good'}).click();await expect(page.locator('main').getByRole('alert')).toContainText('Try again');
-  await expect(page).toHaveURL(/\/scan\/$/);await expect(page.getByLabel('Menu page or PDF URL')).toHaveValue('https://example.test/menu.pdf');
-  await page.getByRole('button',{name:'Find What’s Good'}).click();await expect(page).toHaveURL(/\/results\/\?r=r1/);
-  expect(creates).toBe(0);expect(imports).toBe(2);
-});
 for(const width of [390,1280]){
   test(`[manual] A11Y-B01 dialog traps keyboard focus and preserves logical order at ${width}px`,async({page})=>{
     await page.setViewportSize({width,height:900});await mockApi(page);await page.goto('/results/?r=r1');

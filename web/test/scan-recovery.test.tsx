@@ -16,17 +16,17 @@ it('[manual] SCAN-R01 an unreadable photo is actionable and never creates a rest
   expect(create).not.toHaveBeenCalled();expect(scan).not.toHaveBeenCalled();
   expect((screen.getByRole('button',{name:'Find What’s Good'}) as HTMLButtonElement).disabled).toBe(false);
 });
-it('[manual] SCAN-R02 a failed new-restaurant import creates nothing, keeps the input, and retries with the same name and link', async () => {
+it('[manual] SCAN-R02 a failed new-restaurant import creates nothing, keeps the file, and retries with the same name and PDF', async () => {
   const create=vi.spyOn(api,'createRestaurant');
-  const load=vi.spyOn(api,'importNew').mockRejectedValueOnce(new Error('Menu unavailable; try again')).mockResolvedValueOnce({status:'retake',message:'Use another menu link',id:''});
+  const load=vi.spyOn(api,'scanNew').mockRejectedValueOnce(new Error('Menu unavailable; try again')).mockResolvedValueOnce({status:'retake',message:'Use another PDF',id:''});
   render(<ScanForm />);fireEvent.change(screen.getByRole('searchbox'),{target:{value:' Cafe '}});
-  fireEvent.click(screen.getByRole('button',{name:'Web or PDF link'}));
-  fireEvent.change(screen.getByLabelText('Menu page or PDF URL'),{target:{value:'https://example.test/menu'}});
+  const pdf = new File(['%PDF-1.7'], 'menu.pdf', {type:'application/pdf'});
+  fireEvent.change(screen.getByLabelText('Upload photo or PDF'),{target:{files:[pdf]}});
   fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));await screen.findByRole('alert');
-  expect((screen.getByLabelText('Menu page or PDF URL') as HTMLInputElement).value).toBe('https://example.test/menu');
-  fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));await screen.findByText('Use another menu link');
+  expect(screen.getByRole('heading', {name:'menu.pdf'})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button',{name:'Find What’s Good'}));await screen.findByText('Use another PDF');
   expect(create).not.toHaveBeenCalled();
-  expect(load.mock.calls).toEqual([['Cafe','https://example.test/menu'],['Cafe','https://example.test/menu']]);
+  expect(load.mock.calls).toEqual([['Cafe',pdf],['Cafe',pdf]]);
 });
 it('[manual] SCAN-R03 a failed JPEG conversion releases the decoded image and sends no request', async () => {
   const bitmap={width:4800,height:2400,close:vi.fn()};

@@ -92,11 +92,6 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ name, address }),
     }),
-  importMenu: (r: string, url: string) =>
-    call<{ status: string; message?: string }>(`/restaurants/${r}/menu`, {
-      method: "POST",
-      body: JSON.stringify({ url }),
-    }),
   /** Every matching restaurant in one request (pages hold up to 500); nextOffset is still followed past that. */
   search: async (q: string) => {
     type Page = { results: Restaurant[]; suggest?: string; nextOffset?: number | null };
@@ -155,11 +150,6 @@ export const api = {
   scan: (r: string, photo: Blob) => sendMenuFile(`/restaurants/${r}/scan`, photo),
   /** A new restaurant and its first menu in one request: the server keeps nothing unless the menu reads. */
   scanNew: (name: string, photo: Blob) => sendMenuFile("/restaurants/scan", photo, { name }),
-  importNew: (name: string, url: string) =>
-    call<{ status: string; message?: string; id: string }>("/restaurants/import", {
-      method: "POST",
-      body: JSON.stringify({ name, url }),
-    }),
 };
 
 /** Uploads a menu photo or PDF. A retake comes back as a result; any other failure throws its message. */
